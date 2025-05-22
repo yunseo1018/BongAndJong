@@ -1,0 +1,27 @@
+using UnityEngine;
+
+public class EnemyBullet : MonoBehaviour
+{
+    public int dmage;
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        //#. 플레이어 공격!!
+        if (collision.CompareTag("Player"))
+        {
+            Debug.Log("플레이어 공격 성공!");
+            
+            PlayerHP playerHP = collision.GetComponent<PlayerHP>();
+            playerHP.TakeDamge(dmage);
+            Player player = collision.GetComponent<Player>();
+            player.ApplyKnockback(transform.position);
+            BulletPooler.instance.ReturnToPool(gameObject);
+        }
+        
+        //#. 땅에 맞아도 총알 삭제
+        if(collision.CompareTag("Ground") || collision.CompareTag("Floor"))
+        {
+            BulletPooler.instance.ReturnToPool(gameObject);
+        }
+    }
+}

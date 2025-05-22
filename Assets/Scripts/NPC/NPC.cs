@@ -1,0 +1,36 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class NPC : MonoBehaviour
+{
+    public static NPC npc;
+
+    [Header("Overlay Canvas 안에 있는 패널")]
+    [SerializeField] private RectTransform promptPanel; 
+    [SerializeField] private Text promptText;
+
+    void Awake()
+    {
+        npc = this;
+        promptPanel.gameObject.SetActive(false);
+    }
+
+    /// <summary>어디에서든 호출: 메시지와 월드 위치만 넘겨준다</summary>
+    public void ShowPrompt(string message, Vector3 worldPos)
+    {
+        // 1) 메시지 세팅
+        promptText.text = message;
+
+        // 2) 패널 위치에 월드 좌표 대입
+        promptPanel.position = worldPos;
+        
+        // 3) 켜기
+        promptPanel.gameObject.SetActive(true);
+    }
+
+    public void HidePrompt()
+    {
+        promptPanel.gameObject.SetActive(false);
+    }
+}
+

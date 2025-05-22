@@ -1,0 +1,279 @@
+using System.Collections;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    PlayerSkill playerSkill;
+    PlayerHP playerHP;
+    Rigidbody2D rigid;
+    Animator animator;
+    SpriteRenderer spriteRenderer;
+    Collider2D playerCollider;
+        
+    [Header("플레이어 속성")]
+    public float speed;
+    public float jumpPower;
+
+    [Header("점프 디테일")]
+    [SerializeField] private float fallMultiplier = 2.5f; //기본 점프 낙하 
+    [SerializeField] private float dropFallMultiplier = 2.5f; //플랫폼 낙하
+    [SerializeField] private float maxFallSpeed = -10f; //최대 낙하 속도 제한
+
+    //#. 체크 함수들
+    private bool canJump = true;
+    private bool isDroping = false;
+    private bool checkGroundBlocked = false;
+
+    [Header("Ground Detection(땅 탐지)")]
+    [SerializeField] private float groundCheckBlockTime = 0.2f;
+    [SerializeField] private float groundCheckDistance = 0.1f;
+    [SerializeField] private Transform groundCheackPoint;
+    [SerializeField] private LayerMask groundLayerMask;
+    [SerializeField] private string[] groundTags = { "Ground", "Floor" };
+
+    [Header("Platform Drop(플랫폼 통과)")]
+    [SerializeField] private float dropDuration = 0.5f;
+    [SerializeField] private LayerMask platformLayer;
+    private int originalLayer;
+
+    [Header("넉백 설정")]
+    [SerializeField] private float knockbackPower = 0.2f;
+    [SerializeField] private float knockbackTime = 0.5f;
+    private bool isknockback = false;
+
+    void Awake()
+    {
+        playerSkill = GetComponent<PlayerSkill>();
+        playerHP = GetComponent<PlayerHP>();
+        rigid = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        playerCollider = GetComponent<Collider2D>();
+
+        //#. 레이어 초기화
+        originalLayer = gameObject.layer;
+    }
+
+    void Update()
+    {
+        //#.플레이어가 죽으면 동작 금지
+        if (playerHP.isDead)
+        {
+            rigid.velocity = Vector2.zero;
+            Invoke("Reset", 2f);
+            return;
+        }
+
+        //#. 중력은 항상 적용
+        ApplyFallGravity();
+
+        //#.착지 체크·회전 고정도 항상
+        FixedRotation();
+        CheckGround();  
+
+        if (isknockback) return; //#. 넉백 중이면 리턴
+
+        // 스킬 시작 순간만 한 번 x속도 초기화
+        if (!playerSkill.useSkill)
+            rigid.velocity = new Vector2(0f, rigid.velocity.y);
+
+        if (playerSkill.useSkill) 
+        { 
+            Move();
+            Jump();
+        }
+
+        //#. 다운키 눌렀을 떄 플랫폼 통과
+        if (Input.GetKeyDown(KeyCode.DownArrow) && !isDroping)
+        {
+            TryDropThroughPlatform();
+        }
+    }
+
+    //#. 좌우 이동
+    void Move()
+    {
+        float moveInput = 0f;
+
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            moveInput = -1f;
+        }
+        else if (Input.GetKey(KeyCode.RightArrow))
+        {
+            moveInput = 1f;
+        }
+
+        if(moveInput != 0)
+        {
+            //#. localScale.x 로 방향 전환
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Sign(moveInput);
+            transform.localScale = scale;
+
+            //#. 플레이어의 몸통 콜라이더 offset 방향도 함께 반전
+            //#. 일단 이 코드는 플레이어 디자인 UI나오고 쓸지말지 결정! 지금은 보류
+            /*if(playerCollider is BoxCollider2D box)
+            {
+                Vector2 offset = box.offset;
+                offset.x = Mathf.Abs(offset.x) * moveInput;
+                box.offset = offset;
+            }*/
+        }
+
+        rigid.velocity = new Vector2(moveInput * speed, rigid.velocity.y);
+        animator.SetBool("isRun", moveInput != 0f);
+    }
+
+
+    //#. 점프
+    void Jump()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) && canJump)
+        {
+            rigid.velocity = new Vector2(rigid.velocity.x, jumpPower);
+            canJump = false;
+       
+            animator.SetBool("isJump", true);
+            animator.SetBool("isRun", false);
+
+            StartCoroutine(BlockGroundCheckTempoRarily());
+        }
+    }
+
+    //#. 중력 가속 디테일
+    void ApplyFallGravity()
+    {
+        Vector2 velocity = rigid.velocity;
+
+        //#. 플랫폼 낙하
+        if (isDroping)
+        {
+            velocity.y += Physics2D.gravity.y * (dropFallMultiplier - 1) * Time.deltaTime;
+        }
+        else// if (velocity.y < 0f)전체 점프중력 통일할지 내려올때만 할지 고민중! //#. 점프 낙하
+        {
+            velocity.y += Physics2D.gravity.y * (fallMultiplier - 1) * Time.deltaTime;
+        }
+
+        //#. 최대 낙하 속도 제한(너무 빨라지지 않도록)
+        if(velocity.y < maxFallSpeed)
+        {
+            velocity.y = maxFallSpeed;
+        }
+
+        rigid.velocity = velocity;
+    }
+
+    //#. 플레이어 뒤집어지는거 방지 코드
+    void FixedRotation()
+    {
+        transform.rotation = Quaternion.identity;
+    }
+
+    //#. 땅 착지 인식 레이더
+    void CheckGround()
+    {
+        //#. BlockGroundCheckTempoRarily 시간 기다리고 시작
+        if (checkGroundBlocked || isDroping) return;
+
+        RaycastHit2D hit = Physics2D.Raycast(groundCheackPoint.position, Vector2.down, groundCheckDistance, groundLayerMask);
+        Debug.DrawRay(groundCheackPoint.position, Vector2.down * 0.1f, Color.green);
+
+        if(hit.collider != null)
+        {
+            //#. 땅에 닿으면 플랫폼 Drop 애니메이션 false
+            animator.SetBool("isDrop", false);
+
+            //#. hit.normal.y :표면의 방향을 의미
+            // y값이 1에 가까우면 "수직 위쪽", 0이면 "벽", -1이면 "천장" -> 따라서 > 0.7은 수평에 가까운 평평한 바닥이라는 의미
+            bool isLandingSurface = hit.normal.y > 0.7f;
+
+            //#. 현재 y속도(=수직 속도)가 0보다 작거나 같으면 ->아래로 낙하 중
+            bool isFalling = rigid.velocity.y <= 0f;
+
+            if(isLandingSurface && isFalling)
+            {
+                //#. 태그가 Ground, Floor인지 확인
+                foreach( var tag in groundTags)
+                {
+                    if (hit.collider.CompareTag(tag))
+                    {
+                            canJump = true;
+                            animator.SetBool("isJump", false);
+
+                            return;               
+                    }
+                }
+            }
+        }
+    }
+
+    //#. 플랫폼 통과
+    void TryDropThroughPlatform()
+    {
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 1f, platformLayer);
+        Debug.DrawRay(transform.position, Vector2.down * 1f, Color.red, 1f);
+
+        if(hit.collider != null && hit.collider.CompareTag("Floor"))
+        {
+            StartCoroutine(DropThrough());
+            //#. 플랫폼 통과할때 Drop 애니메이션 true
+            animator.SetBool("isDrop", true);
+        }
+    }
+
+    //#. 레이어 교체하면서 충돌 무시
+    //#. 플랫폼 통과
+    IEnumerator DropThrough()
+    {
+        isDroping = true;
+        gameObject.layer = LayerMask.NameToLayer("PlatformDrop");
+        yield return new WaitForSeconds(dropDuration);
+        gameObject.layer = originalLayer;
+        isDroping = false;
+    }
+
+    //#. 예) 점프 후 올라가는 중에 땅에 스치듯 닿아도 착지로 오인하기 않기 위한 코드
+    //#. 점프하고 groundCheckBlockTime 시간 블락 이후 Raycast 쏘기 가능
+    IEnumerator BlockGroundCheckTempoRarily()
+    {
+        checkGroundBlocked = true;
+        yield return new WaitForSeconds(groundCheckBlockTime);
+        checkGroundBlocked = false;
+    }
+
+    //#. 넉백 호출
+    public void ApplyKnockback(Vector2 hitSource)
+    {
+        StartCoroutine(KnockbackRoutine(hitSource));
+    }
+
+    //#. 플레이어 넉백 루틴
+    IEnumerator KnockbackRoutine(Vector2 hitSource)
+    {
+        rigid.velocity = Vector2.zero;
+        isknockback = true;
+
+        //#. 색상 설정
+        spriteRenderer.color = new Color(1f, 0.3632075f, 0.3632075f, 1f);
+
+        //#. 넉백 방향 설정
+        int dir = transform.position.x - hitSource.x > 0 ? 1 : -1;
+        //#. 고민중! AddForce 할지 MovePosition 할지 
+        rigid.AddForce(new Vector2(dir * knockbackPower, 2f), ForceMode2D.Impulse);
+        //Vector2 target = rigid.position + new Vector2(dir * knockbackPower, 0f);
+        //rigid.MovePosition(target);
+
+        yield return new WaitForSeconds(knockbackTime);
+
+        spriteRenderer.color = Color.white;
+        isknockback = false;
+    }
+
+    //#. 다시 시작 
+    void Reset()
+    {
+        PlayerUIManager.instace.Replay();
+    }
+}

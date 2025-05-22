@@ -8,6 +8,8 @@ public class PlayerUIManager : MonoBehaviour
     public static PlayerUIManager instace = null;
 
     [Header("Scripts")]
+    public PlayerStats playerStats;
+    public UpgradeProgression progression;
     public PlayerHP playerHP;
     public StackManager StackHP;
     public Gold gold;
@@ -26,7 +28,13 @@ public class PlayerUIManager : MonoBehaviour
     public bool DecreaseMaxHealth = false;
     public int amount = 10;
 
-    [Header("스탯")]
+    [Header("현재 업그레이드 레벨")]
+    public int healthLevel = 0;
+    public int attackLevel = 0;
+    public int speedLevel = 0;
+    public int stackLevel = 0;
+
+    [Header("소지한 골드")]
     int totalGold = 0;
 
     void Awake()
@@ -65,7 +73,7 @@ public class PlayerUIManager : MonoBehaviour
             hpText.text = $"{playerHP.currentHealth} / {playerHP.maxHealth}";
         }
     }
-
+    
     //#. ParingHP 업데이트
     public void UpdateStackHpUI()
     {

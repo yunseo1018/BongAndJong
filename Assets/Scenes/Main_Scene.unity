@@ -11811,6 +11811,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68b013d73a5fe7a46b50d23907e068db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerStats: {fileID: 11400000, guid: 3248379f26f45a945924a38bcd881ae4, type: 2}
+  progression: {fileID: 11400000, guid: d48bfeafc76635b47b69ef5b31015e79, type: 2}
   playerHP: {fileID: 2072490191}
   StackHP: {fileID: 2100807660}
   gold: {fileID: 5238534783374921238, guid: 9ec381856bd912a42929e2324a6c5031, type: 3}
@@ -11824,6 +11826,10 @@ MonoBehaviour:
   IncreaseMaxHealth: 0
   DecreaseMaxHealth: 0
   amount: 10
+  healthLevel: 0
+  attackLevel: 0
+  speedLevel: 0
+  stackLevel: 0
 --- !u!1 &2147284439
 GameObject:
   m_ObjectHideFlags: 0

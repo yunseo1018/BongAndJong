@@ -9210,8 +9210,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 520
-  wallCheckDistance: 0.5
-  groundCheckDistance: 1
+  wallCheckDistance: 1
+  groundCheckDistance: 1.5
   laser: {fileID: 1308923350}
   projectilePrefab: {fileID: 8491890086741053229, guid: 7f625453c828a414dadd2973df62bf7c, type: 3}
   maxDetectRange: 6
@@ -11668,8 +11668,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 520
-  wallCheckDistance: 0.5
-  groundCheckDistance: 1
+  wallCheckDistance: 1
+  groundCheckDistance: 1.5
   attackPrepTime: 1
   attackSlashTime: 0.5
   attackMoveDistance: 1

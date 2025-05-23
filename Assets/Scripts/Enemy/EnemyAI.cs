@@ -246,7 +246,7 @@ public class EnemyAI : MonoBehaviour
     bool IsBlocked()
     {
         Vector2 wallDir = movingRight ? Vector2.right : Vector2.left;
-        Vector2 groundOffset = movingRight ? Vector2.right * 0.5f : Vector2.left * 0.5f;
+        Vector2 groundOffset = movingRight ? Vector2.right : Vector2.left; // 낭떠러지 검사 길이
         Vector2 groundOrigin = (Vector2)transform.position + groundOffset;
 
         RaycastHit2D wallHit  = Physics2D.Raycast(transform.position, wallDir, wallCheckDistance, groundLayer);

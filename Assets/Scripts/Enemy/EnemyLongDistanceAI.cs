@@ -220,25 +220,37 @@ public class EnemyLongDistanceAI : MonoBehaviour
         float curDist = Vector2.Distance(transform.position, player.position);
         if(curDist < minDetectRange)
         {
-            // 목표 위치: 현재 위치에서 x축으로만 minDetectRange 만큼 이동
-            float dir = Random.value > 0.5f ? 1f : -1f;
-            Vector2 targetPos = new Vector2(transform.position.x + dir * minDetectRange, transform.position.y);
+            // 랜덤 후퇴 방향
+            int dir = Random.value > 0.5f ? 1 : -1;
 
-            animator.SetBool("isWalking", true);
-
-            // 후퇴 중에는 항상 후퇴 방향 바라보기
-            if (dir > 0 && !movingRight) Flip();
-            if (dir < 0 && movingRight) Flip();
-
-            // 목표점 도달할 때까지 매 프레임 이동
-            while (Vector2.Distance(transform.position, targetPos) > 0.01f)
+            // 벽, 낭떠러지에 가까우면 후퇴안하고 바로 사격
+            if (IsBlockedInDir(dir))
             {
-                transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
-                yield return null;   // ← 반드시 매 반복마다 대기
+                animator.SetBool("isWalking", false);
+                Debug.Log("멈춰");
             }
+            else
+            {
+                // 목표 위치: 현재 위치에서 x축으로만 minDetectRange 만큼 이동
+                Vector2 targetPos = new Vector2(transform.position.x + dir * minDetectRange, transform.position.y);
 
-            transform.position = targetPos;
-            animator.SetBool("isWalking", false);
+                animator.SetBool("isWalking", true);
+
+                // 후퇴 중에는 항상 후퇴 방향 바라보기
+                if (dir > 0 && !movingRight) Flip();
+                if (dir < 0 && movingRight) Flip();
+
+                // 목표점 도달할 때까지 매 프레임 이동 + 이동하다가 벽을 만나면 멈추고 사격
+                while (Vector2.Distance(transform.position, targetPos) > 0.01f && !IsBlockedInDir(dir))
+                {
+                    transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
+                    yield return null;   // ← 반드시 매 반복마다 대기
+                }
+
+                //transform.position = targetPos;
+                //이걸 사용하면 목표까지 남은 0.01을 가는거고 없으면 목표 지점까지 0.01 모자른것!
+                animator.SetBool("isWalking", false);
+            }
         }
 
         // 3) 후퇴 완료 후, 다시 플레이어 바라보기
@@ -267,7 +279,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
             chargeTimer += Time.deltaTime;
             float rawT = Mathf.Clamp01(chargeTimer / chargeTime);
 
-            // 폭 이징(ease-in)
+            // 레이저 폭 이징(ease-in)
             float shrinkFinish = chargeTime - 1f;
             float t = Mathf.Clamp01(chargeTimer / shrinkFinish);
             float w = Mathf.Lerp(startWidth, endWidth, t * t);
@@ -374,11 +386,28 @@ public class EnemyLongDistanceAI : MonoBehaviour
         return hit.collider != null && hit.collider.CompareTag("Player");
     }
 
-    //#. 벽 & 바닥 체크 통합
+    //#. 공격할 때 벽 & 바닥 체크
+    bool IsBlockedInDir(int dir)
+    {
+        Vector2 wallDir = dir > 0 ? Vector2.right : Vector2.left;
+        Vector2 groundOrigin = (Vector2)transform.position + wallDir;
+        
+        // 벽 체크
+        RaycastHit2D wallHit = Physics2D.Raycast(transform.position, wallDir, wallCheckDistance, groundLayer);
+        // 낭떠러지 체크
+        RaycastHit2D groundHit = Physics2D.Raycast(groundOrigin, Vector2.down, groundCheckDistance, groundLayer);
+
+        Debug.DrawRay(transform.position, wallDir * wallCheckDistance, Color.red);
+        Debug.DrawRay(groundOrigin, Vector2.down * groundCheckDistance, Color.green);
+
+        return wallHit.collider != null || groundHit.collider == null;
+    }
+
+    //#. 순찰할 때벽 & 바닥 체크 통합
     bool IsBlocked()
     {
         Vector2 wallDir = movingRight ? Vector2.right : Vector2.left;
-        Vector2 groundOffset = movingRight ? Vector2.right * 0.5f : Vector2.left * 0.5f;
+        Vector2 groundOffset = movingRight ? Vector2.right: Vector2.left; // 낭떠러지 검사 길이
         Vector2 groundOrigin = (Vector2)transform.position + groundOffset;
 
         RaycastHit2D wallHit = Physics2D.Raycast(transform.position, wallDir, wallCheckDistance, groundLayer);

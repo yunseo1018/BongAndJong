@@ -12,11 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76de94c5170fcc84b8de26d5e897893d, type: 3}
   m_Name: UpgradeProgression
   m_EditorClassIdentifier: 
-  healthGainPerLevel: 
-  healthCostPerLevel: 
-  attackGainPerLevel: 
-  attackCostPerLevel: 
-  speedGainPerLevel: []
-  speedCostPerLevel: 
-  stackGainPerLevel: 
-  stackCostPerLevel: 
+  healthCostPerLevel: 64000000c80000002c01000090010000f4010000
+  attackCostPerLevel: 64000000c80000002c01000090010000f4010000
+  speedCostPerLevel: 64000000c80000002c01000090010000f4010000
+  stackCostPerLevel: 64000000c80000002c01000090010000f4010000

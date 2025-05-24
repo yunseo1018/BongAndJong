@@ -28,6 +28,10 @@ public class PlayerUIManager : MonoBehaviour
     public bool DecreaseMaxHealth = false;
     public int amount = 10;
 
+    [Header("레벨업 설정")]
+    public int maxLevel = 5;
+    public float attackGrowthRate = 0.2f;    // 레벨당 20% 증가
+
     [Header("현재 업그레이드 레벨")]
     public int healthLevel = 0;
     public int attackLevel = 0;

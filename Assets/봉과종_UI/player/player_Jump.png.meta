@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 17fdc074f539ee340bea6e1877bbbaa2
+guid: 2f24ea4bc78a9484e8355aed87741ef6
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,11 +110,11 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: player_jump_0
+      name: player_jump1_0
       rect:
         serializedVersion: 2
-        x: 60
-        y: 62
+        x: 3
+        y: 61
         width: 55
         height: 53
       alignment: 0
@@ -124,38 +124,17 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e740757f882ead5498f9f794199af1b2
-      internalID: -1160395262
+      spriteID: eaa6efc0ae467374ebc644b0135defac
+      internalID: 1702412603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_jump_1
+      name: player_jump1_1
       rect:
         serializedVersion: 2
-        x: 121
-        y: 63
-        width: 55
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9af4204df6f7cb944ae78bb9eca604fd
-      internalID: -623213744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: player_jump_2
-      rect:
-        serializedVersion: 2
-        x: 182
+        x: 64
         y: 61
         width: 55
         height: 54
@@ -166,20 +145,41 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 029011123bb0ec74aa8b5a18695baf5a
-      internalID: 2101389615
+      spriteID: 5e46684a68a675943a4b4ba25bfc4678
+      internalID: -1658731315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_jump_3
+      name: player_jump1_2
       rect:
         serializedVersion: 2
-        x: 243
+        x: 125
+        y: 62
+        width: 55
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4d591a3f71d42f4d99664150e4c95e6
+      internalID: -488630659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_jump1_3
+      rect:
+        serializedVersion: 2
+        x: 186
         y: 54
         width: 55
-        height: 61
+        height: 54
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,17 +187,17 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eea520202d85c6f488a29f76a19438e5
-      internalID: 1181523286
+      spriteID: e3de9d6f89578854faf93932c8d72025
+      internalID: 966052729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_jump_4
+      name: player_jump1_4
       rect:
         serializedVersion: 2
-        x: 4
+        x: 252
         y: 3
         width: 49
         height: 49
@@ -208,38 +208,17 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cf8cac65668a49468c1c2a7eba8a44a
-      internalID: -1247679404
+      spriteID: 75867629d55bb124daf0c6b02b77030d
+      internalID: -994396603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_jump_5
+      name: player_jump1_5
       rect:
         serializedVersion: 2
-        x: 309
-        y: 3
-        width: 49
-        height: 49
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bdd762fb5befed94e97ff804f8dd44ca
-      internalID: 35869187
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: player_jump_6
-      rect:
-        serializedVersion: 2
-        x: 370
+        x: 313
         y: 3
         width: 49
         height: 48
@@ -250,17 +229,38 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be7f5ef2d1f071a4b81e4cb53b896aeb
-      internalID: 736977278
+      spriteID: 5c33b676961b7ca498add2adf8a07dcb
+      internalID: 2140457026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_jump_7
+      name: player_jump1_6
       rect:
         serializedVersion: 2
-        x: 430
+        x: 374
+        y: 3
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0fc7bb9a02b5bb4bbd27c6ba2b2b2a1
+      internalID: 1167924760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_jump1_7
+      rect:
+        serializedVersion: 2
+        x: 434
         y: 3
         width: 50
         height: 50
@@ -271,8 +271,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fe47dd626d3329478e5b84ce963cc1c
-      internalID: -673401420
+      spriteID: a5d14d7a1943f38469a906bec48652ff
+      internalID: 1182632369
       vertices: []
       indices: 
       edges: []
@@ -288,14 +288,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      player_jump_0: -1160395262
-      player_jump_1: -623213744
-      player_jump_2: 2101389615
-      player_jump_3: 1181523286
-      player_jump_4: -1247679404
-      player_jump_5: 35869187
-      player_jump_6: 736977278
-      player_jump_7: -673401420
+      player_jump1_0: 1702412603
+      player_jump1_1: -1658731315
+      player_jump1_2: -488630659
+      player_jump1_3: 966052729
+      player_jump1_4: -994396603
+      player_jump1_5: 2140457026
+      player_jump1_6: 1167924760
+      player_jump1_7: 1182632369
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

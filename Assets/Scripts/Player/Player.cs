@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -11,6 +12,7 @@ public class Player : MonoBehaviour
     Collider2D playerCollider;
         
     [Header("플레이어 속성")]
+    public PlayerStats stats;
     public float speed;
     public float jumpPower;
 
@@ -121,7 +123,7 @@ public class Player : MonoBehaviour
             }*/
         }
 
-        rigid.velocity = new Vector2(moveInput * speed, rigid.velocity.y);
+        rigid.velocity = new Vector2(moveInput * stats.moveSpeed, rigid.velocity.y);
         animator.SetBool("isRun", moveInput != 0f);
     }
 

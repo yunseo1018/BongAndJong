@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -124,8 +124,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf74e9f5b48338741968cc57d63cbc1b
-      internalID: -1395963345
+      spriteID: a907d66ba01a9c34e9f17e7fd2faea26
+      internalID: -987002109
       vertices: []
       indices: 
       edges: []
@@ -145,8 +145,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19d4fc911c87ab945a6b83cf032c7796
-      internalID: 1305804677
+      spriteID: 8ec36f52e4e679b4d8476858e5a69966
+      internalID: -498296391
       vertices: []
       indices: 
       edges: []
@@ -166,8 +166,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f723802afc44604daaa6efc7165302f
-      internalID: -2016350408
+      spriteID: aef3b4b5c4085954fab654f9b40f7922
+      internalID: -737823506
       vertices: []
       indices: 
       edges: []
@@ -187,8 +187,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 514c7ef1aeffb91449e6ac42231b03f1
-      internalID: 140744861
+      spriteID: 641460c5d77c7624e9500b73493cf665
+      internalID: -798010463
       vertices: []
       indices: 
       edges: []
@@ -208,8 +208,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 771998fc1b62b8449b8adb77109d1125
-      internalID: 80622926
+      spriteID: 489a47e71f4cc304a95368bf0365e96b
+      internalID: -167885969
       vertices: []
       indices: 
       edges: []
@@ -229,8 +229,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 089268551e39fc4488c24947af07cb5d
-      internalID: 1546829275
+      spriteID: 697f3ca6c6974e24bac5ededc5992701
+      internalID: -848354127
       vertices: []
       indices: 
       edges: []
@@ -246,12 +246,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      enemy_idle_right_0: -1395963345
-      enemy_idle_right_1: 1305804677
-      enemy_idle_right_2: -2016350408
-      enemy_idle_right_3: 140744861
-      enemy_idle_right_4: 80622926
-      enemy_idle_right_5: 1546829275
+      enemy_idle_right_0: -987002109
+      enemy_idle_right_1: -498296391
+      enemy_idle_right_2: -737823506
+      enemy_idle_right_3: -798010463
+      enemy_idle_right_4: -167885969
+      enemy_idle_right_5: -848354127
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -26,12 +26,12 @@ public class PlayerUIManager : MonoBehaviour
     public GameObject stats;
     public bool OnOff = false;
 
-    [Header("HP_Tast")]
-    public bool damge = false;
-    public bool heal = false;
-    public bool IncreaseMaxHealth = false;
-    public bool DecreaseMaxHealth = false;
-    public int amount = 10;
+    //[Header("HP_Tast")]
+    //public bool damge = false;
+    //public bool heal = false;
+    //public bool IncreaseMaxHealth = false;
+    //public bool DecreaseMaxHealth = false;
+    //public int amount = 10;
 
     [Header("레벨업 설정")]
     public int maxLevel = 5;
@@ -52,7 +52,7 @@ public class PlayerUIManager : MonoBehaviour
 
 
     [Header("소지한 골드")]
-    int totalGold = 0;
+    public int totalGold = 0;
 
     void Awake()
     {
@@ -63,17 +63,18 @@ public class PlayerUIManager : MonoBehaviour
     void Start()
     {
         ApplyAllStats();
-        UpdateGlodUI(totalGold);
+        UpdateGlodUI(0);
     }
 
     void Update()
     {
         StatsPanel();
+        UpdateAllUI();
     }
 
     void StatsPanel()
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             stats.SetActive(!OnOff);
             OnOff = !OnOff;

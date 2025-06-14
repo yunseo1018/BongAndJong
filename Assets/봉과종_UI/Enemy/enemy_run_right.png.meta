@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b72296885ef48874cb9bedc42292c30c
+guid: e6689ab3c2be44a47a2d0a8bb63ab3e9
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,169 +110,169 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: enemy_move_right_0
+      name: enemy_run_right_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c6d7ff89d1d08b41a7f40a398e9795c
-      internalID: 992930973
+      spriteID: ffd3f6f56d93464498a8339b9f5c0159
+      internalID: 750825137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_1
+      name: enemy_run_right_1
       rect:
         serializedVersion: 2
-        x: 81
+        x: 93
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0947c9fe9be66814fa9ddbb80bda9db0
-      internalID: 1525473026
+      spriteID: 91b493a2051e573409422c686e861057
+      internalID: 1717183467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_2
+      name: enemy_run_right_2
       rect:
         serializedVersion: 2
-        x: 162
+        x: 186
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1969fb4939b028646902ae4f2a87e256
-      internalID: -1409601214
+      spriteID: 82b9454ccb207e04d8b4d7b20a54db15
+      internalID: -1951811915
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_3
+      name: enemy_run_right_3
       rect:
         serializedVersion: 2
-        x: 243
+        x: 279
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68a563ed8f2d425438c66119a7e241db
-      internalID: 1979515619
+      spriteID: f276949113f282941af9c8ef71f43830
+      internalID: 1587271704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_4
+      name: enemy_run_right_4
       rect:
         serializedVersion: 2
-        x: 324
+        x: 372
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c16676125b4d21f40a0ccc54756169b6
-      internalID: 1284540470
+      spriteID: d4cc0a1e86fc6cb41ba8afb87e2c7259
+      internalID: 224811755
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_5
+      name: enemy_run_right_5
       rect:
         serializedVersion: 2
-        x: 405
+        x: 465
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a65b76160f60bf24e9d9f9e0ed976d55
-      internalID: 177264570
+      spriteID: a48ad9ce3190e204098bb09b609762f6
+      internalID: 1187633327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_6
+      name: enemy_run_right_6
       rect:
         serializedVersion: 2
-        x: 486
+        x: 558
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 777fb55ca2f99fb43857e60be8bcfeb9
-      internalID: 385424600
+      spriteID: 504300f01b6e32e488e7655e0fb4bd84
+      internalID: 1530778920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy_move_right_7
+      name: enemy_run_right_7
       rect:
         serializedVersion: 2
-        x: 567
+        x: 651
         y: 0
-        width: 81
+        width: 93
         height: 81
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24b140f2cdc373e4185c03d2f3da68c3
-      internalID: -1388750148
+      spriteID: 20e0a9043f5a299439a2572a947a8e0c
+      internalID: -742653625
       vertices: []
       indices: 
       edges: []
@@ -288,14 +288,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      enemy_move_right_0: 992930973
-      enemy_move_right_1: 1525473026
-      enemy_move_right_2: -1409601214
-      enemy_move_right_3: 1979515619
-      enemy_move_right_4: 1284540470
-      enemy_move_right_5: 177264570
-      enemy_move_right_6: 385424600
-      enemy_move_right_7: -1388750148
+      enemy_run_right_0: 750825137
+      enemy_run_right_1: 1717183467
+      enemy_run_right_2: -1951811915
+      enemy_run_right_3: 1587271704
+      enemy_run_right_4: 224811755
+      enemy_run_right_5: 1187633327
+      enemy_run_right_6: 1530778920
+      enemy_run_right_7: -742653625
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

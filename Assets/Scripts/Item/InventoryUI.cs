@@ -9,7 +9,7 @@ public class InventoryUI : MonoBehaviour
 
     [Header("Panel")]
     public GameObject inventoryPanel;
-    private bool active = false;
+    [HideInInspector] public bool active = false;
 
     [Header("아이템")]
     public RectTransform selector; // 선택 외곽선 이미지
@@ -36,6 +36,7 @@ public class InventoryUI : MonoBehaviour
     {
         currentIndex = 0;
         MoveSelector();
+
         if (PlayerInventory.instance.items.Count > 0)
         {
             UpdateDetail(PlayerInventory.instance.items[0]);
@@ -83,11 +84,13 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    // 선택 동그라미
     void MoveSelector()
     {
         selector.position = itemSlots[currentIndex].position;
     }
 
+    // 현재 선택된 아이템 정보
     void UpdateDetail(ItemData item)
     {
         selectedSlotIcon.sprite = item.icon;
@@ -99,6 +102,7 @@ public class InventoryUI : MonoBehaviour
         itemTierText.text = item.tier.ToString(); // 등급: 일반, 희귀, 전설, ...
     }
 
+    // 빈공간
     void ClearDetail()
     {
         selectedSlotIcon.sprite = emptySlotSprite;
@@ -125,6 +129,7 @@ public class InventoryUI : MonoBehaviour
         MoveSelector();
     }
 
+    // 인벤토리 패널
     void InventoryPanel()
     {
         if (Input.GetKeyDown(KeyCode.Tab))

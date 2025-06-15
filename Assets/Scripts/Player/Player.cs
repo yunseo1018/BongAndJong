@@ -9,7 +9,6 @@ public class Player : MonoBehaviour
     Rigidbody2D rigid;
     Animator animator;
     SpriteRenderer spriteRenderer;
-    Collider2D playerCollider;
         
     [Header("플레이어 속성")]
     public PlayerStats stats;
@@ -50,7 +49,6 @@ public class Player : MonoBehaviour
         rigid = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        playerCollider = GetComponent<Collider2D>();
 
         //#. 레이어 초기화
         originalLayer = gameObject.layer;
@@ -79,7 +77,10 @@ public class Player : MonoBehaviour
         if (!playerSkill.useSkill)
             rigid.velocity = new Vector2(0f, rigid.velocity.y);
 
-        if (playerSkill.useSkill) 
+        bool inventory = InventoryUI.instance.active;
+
+        //#. 스킬 사용중이거나, 인벤토리 창 열었을때 행동 금지
+        if (playerSkill.useSkill && !inventory) 
         { 
             Move();
             Jump();
@@ -112,15 +113,6 @@ public class Player : MonoBehaviour
             Vector3 scale = transform.localScale;
             scale.x = Mathf.Sign(moveInput);
             transform.localScale = scale;
-
-            //#. 플레이어의 몸통 콜라이더 offset 방향도 함께 반전
-            //#. 일단 이 코드는 플레이어 디자인 UI나오고 쓸지말지 결정! 지금은 보류
-            /*if(playerCollider is BoxCollider2D box)
-            {
-                Vector2 offset = box.offset;
-                offset.x = Mathf.Abs(offset.x) * moveInput;
-                box.offset = offset;
-            }*/
         }
 
         rigid.velocity = new Vector2(moveInput * stats.moveSpeed, rigid.velocity.y);

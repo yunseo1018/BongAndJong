@@ -24,7 +24,13 @@ public class PlayerSkill : MonoBehaviour
 
     void Update()
     {
-        UseSkill();
+        bool inventory = InventoryUI.instance.active;
+
+        //#. 인벤토리 창 열었을때 행동 금지
+        if (!inventory)
+        {
+            UseSkill();
+        }
     }
 
     void UseSkill()

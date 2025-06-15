@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using UnityEditor.VersionControl;
 using UnityEngine;
 
-public class ShopItem : MonoBehaviour
+public class DropItem : MonoBehaviour
 {
     public ItemData itemData;
     public bool isPlayerInRange = false;
+    private bool positionFixed = false; // 한 번 정해지면 고정
 
     private void OnTriggerStay2D(Collider2D collision)
     {
@@ -14,7 +15,21 @@ public class ShopItem : MonoBehaviour
         {
             isPlayerInRange = true;
 
-            NPC.npc.ShowPrompt($"${itemData.price} 구매", transform.position + new Vector3(0f, 1.5f, 0));
+            if (!positionFixed)
+            {
+                Vector3 offset = Vector3.zero;
+
+                // 플레이어와 내 위치 비교 → 왼쪽/오른쪽 배치 결정
+                if (collision.transform.position.x < transform.position.x)
+                    offset = new Vector3(2.5f, 3f, 0); // 플레이어 왼쪽 → 패널 오른쪽
+                else
+                    offset = new Vector3(-2.5f, 3f, 0); // 플레이어 오른쪽 → 패널 왼쪽
+
+                Vector3 panelPos = transform.position + offset;
+
+                ItemNPC.npcItem.ShowPrompt(itemData, panelPos);
+                positionFixed = true; // 고정!
+            }
 
             if (isPlayerInRange && Input.GetKey(KeyCode.F))
             {
@@ -37,7 +52,11 @@ public class ShopItem : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isPlayerInRange = false;
+            positionFixed = false; // 다음 진입 시 재판단 가능하게
+
+            // NPC
             NPC.npc.HidePrompt();
+            ItemNPC.npcItem.HidePrompt();
         }
     }
 }

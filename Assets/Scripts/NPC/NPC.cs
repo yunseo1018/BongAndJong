@@ -5,9 +5,10 @@ public class NPC : MonoBehaviour
 {
     public static NPC npc;
 
-    [Header("Overlay Canvas 안에 있는 패널")]
+    [Header("NPC 패널")]
     [SerializeField] private RectTransform promptPanel; 
     [SerializeField] private Text promptText;
+
 
     void Awake()
     {

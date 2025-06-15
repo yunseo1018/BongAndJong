@@ -11,7 +11,7 @@ public class InventoryUI : MonoBehaviour
     public GameObject inventoryPanel;
     [HideInInspector] public bool active = false;
 
-    [Header("아이템")]
+    [Header("아이템 UI 요소")]
     public RectTransform selector; // 선택 외곽선 이미지
     public List<RectTransform> itemSlots;
     public Image selectedSlotIcon;     // 오른쪽 큰 이미지
@@ -20,7 +20,18 @@ public class InventoryUI : MonoBehaviour
     public Text itemDescText;
     public Text itemEffectText;
     public Text itemTierText;
+    public Text dropHintText;
+    public GameObject dropPanel;
 
+    [Header("드랍 관련")]
+    public Image fKeyFillImage; // 드랍 게이지 UI 이미지
+    public GameObject droppedItemPrefab; // 하나의 공용 프리팹
+    public Transform playerTransform;    // 드랍 위치 기준
+
+    [Header("드랍 시간")]
+    private float fKeyHoldTime = 0f;     // F 키 누른 시간
+    public float holdThreshold = 2f;     // 최소 누르는 시간 (초)
+    
     private int currentIndex = 0;
     private int rowSize = 3;
 
@@ -49,6 +60,25 @@ public class InventoryUI : MonoBehaviour
 
         if (!active) return;
 
+        // F 키 길게 누르기 처리
+        if (Input.GetKey(KeyCode.F))
+        {
+            fKeyHoldTime += Time.unscaledDeltaTime;
+            fKeyFillImage.fillAmount = fKeyHoldTime / holdThreshold; // 게이지 UI 업데이트
+
+            if (fKeyHoldTime >= holdThreshold && PlayerInventory.instance.items.Count > currentIndex)
+            {
+                DropCurrentItem();
+                fKeyHoldTime = 0f;
+            }
+        }
+        else
+        {
+            fKeyHoldTime = 0f;
+            fKeyFillImage.fillAmount = 1f;
+        }
+
+        // 방향키 이동
         int prevIndex = currentIndex;
 
         // 방향키 이동 시 "행 경계"를 고려하여 이동 제한
@@ -82,6 +112,7 @@ public class InventoryUI : MonoBehaviour
             else
                 ClearDetail();
         }
+
     }
 
     // 선택 동그라미
@@ -90,7 +121,7 @@ public class InventoryUI : MonoBehaviour
         selector.position = itemSlots[currentIndex].position;
     }
 
-    // 현재 선택된 아이템 정보
+    // 현재 선택된 아이템 정보(슬롯에 아이템이 있을때)
     void UpdateDetail(ItemData item)
     {
         selectedSlotIcon.sprite = item.icon;
@@ -100,9 +131,11 @@ public class InventoryUI : MonoBehaviour
         itemDescText.text = item.description;
         itemEffectText.text = item.effect;
         itemTierText.text = item.tier.ToString(); // 등급: 일반, 희귀, 전설, ...
+        //dropHintText.text = "내려놓기";
+        dropPanel.SetActive(true);
     }
 
-    // 빈공간
+    // 빈공간(슬롯에 아이템이 없을때)
     void ClearDetail()
     {
         selectedSlotIcon.sprite = emptySlotSprite;
@@ -111,6 +144,8 @@ public class InventoryUI : MonoBehaviour
         itemDescText.text = "";
         itemEffectText.text = "";
         itemTierText.text = "";
+        //dropHintText.text = "";
+        dropPanel.SetActive(false);
     }
 
     public void UpdateInventoryDisplay(List<ItemData> items)
@@ -129,6 +164,27 @@ public class InventoryUI : MonoBehaviour
         MoveSelector();
     }
 
+    // 현재 선택된 아이템을 플레이어 위치에 드랍
+    void DropCurrentItem()
+    {
+        if (PlayerInventory.instance.items.Count <= currentIndex) return;
+
+        ItemData itemToDrop = PlayerInventory.instance.items[currentIndex];
+
+        // 드랍 위치: 플레이어 앞
+        Vector3 dropPos = playerTransform.position + new Vector3(0f, 0.3f, 0f);
+
+        // 프리팹 생성 후 정보 전달
+        GameObject drop = Instantiate(droppedItemPrefab, dropPos, Quaternion.identity);
+        drop.GetComponent<DropItem>().itemData = itemToDrop;
+
+        // 인벤토리에서 제거
+        PlayerInventory.instance.items.RemoveAt(currentIndex);
+
+        // 인벤토리 갱신 (자동 정렬)
+        UpdateInventoryDisplay(PlayerInventory.instance.items);
+    }
+
     // 인벤토리 패널
     void InventoryPanel()
     {
@@ -140,7 +196,7 @@ public class InventoryUI : MonoBehaviour
             {
                 Time.timeScale = 0f;
 
-                // ✅ 선택 인덱스 초기화 및 UI 강제 갱신
+                // 선택 인덱스 초기화 및 UI 강제 갱신
                 currentIndex = 0;
                 MoveSelector();
 
@@ -161,4 +217,6 @@ public class InventoryUI : MonoBehaviour
             }
         }
     }
+
+
 }

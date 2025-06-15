@@ -9,6 +9,13 @@ public class DropItem : MonoBehaviour
     public bool isPlayerInRange = false;
     private bool positionFixed = false; // 한 번 정해지면 고정
 
+    private void Start()
+    {
+        // 드랍된 아이템의 아이콘 적용
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        sr.sprite = itemData.icon;
+    }
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))

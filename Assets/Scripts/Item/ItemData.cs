@@ -8,10 +8,11 @@ public enum ItemTier { 일반, 희귀, 전설, 고대 }
 [System.Serializable]
 public class ItemStat
 {
-    public float attackPower;
-    public float critChance;
-    public float attackSpeed;
-    public float skillDamage;
+    public float attackPower; //공격력
+    public float critChance;  //치명타
+    public float attackSpeed; //공격속도
+    public float skillDamage; //스킬데미지
+    public float defense;     //방어력
 }
 
 [CreateAssetMenu(fileName = "NewItem", menuName = "Game/Item")]

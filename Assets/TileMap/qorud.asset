@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: qorud
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 21300000, guid: ec7de9f6e5195f74ab52cf306f839654, type: 3}
+  m_Sprite: {fileID: 21300000, guid: dfa1a374bb3db5c4a9da15ece1e87956, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

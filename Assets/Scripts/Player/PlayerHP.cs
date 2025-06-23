@@ -23,10 +23,24 @@ public class PlayerHP : MonoBehaviour
     {
         if(isDead) return;
 
-        currentHealth -= damge;
+        // 방어력 누적 계산
+        float defense = 0f;
+        foreach (var item in PlayerInventory.instance.items)
+        {
+            if (item.stat != null)
+                defense += item.stat.defense;
+        }
+
+        // 데미지 계산
+        float finalDamage = damge * (1f - defense);
+        int intDamage = Mathf.RoundToInt(finalDamage);
+
+        // 데미지 적용
+        currentHealth -= intDamage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
         PlayerUIManager.instace.UpdatePlayerHpUI();
-        ShowDamageText_OnPlayer(damge);
+        ShowDamageText_OnPlayer(intDamage);
 
         if (currentHealth <= 0 )
         {

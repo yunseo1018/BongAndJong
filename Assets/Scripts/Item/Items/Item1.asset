@@ -17,12 +17,17 @@ MonoBehaviour:
   icon: {fileID: 1969419600, guid: eb675ec25daa03a44affa0cd4fbae5b4, type: 3}
   description: "\uB208\uACFC \uB538\uC744 \uC783\uC740 \uC0AC\uB78C\uC774 \uC4F0\uB358
     \uC9C0\uD321\uC774"
-  effect: "\uC2A4\uD0AC \uB370\uBBF8\uC9C0 20% \uC0C1\uC2B9"
+  effect: "\uACF5\uACA9\uB825 20% \uC0C1\uC2B9"
   tier: 0
   price: 250
   synergyTypes: 00000000
   stat:
-    attackPower: 0
+    attackPower: 0.2
     critChance: 0
     attackSpeed: 0
+    moveSpeed: 0
     skillDamage: 0
+    coolTime: 0
+    increaseHealth: 0
+    defense: 0
+    increaseStack: 0

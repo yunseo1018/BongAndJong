@@ -5,10 +5,62 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PlayerStats", menuName = "Stats/PlayerStats")]
 public class PlayerStats : ScriptableObject
 {
-    [Header("기본 스탯")]
-    public int health = 100;        //체력
-    public int attackPower = 10;    //공격력
-    public int stackLimit = 100;      //스택 최대량
-    public float moveSpeed = 5f;    //이동 속도
+    [Header("체력")]
+    public int baseHealth;
+    public int totalHealth;        //체력
 
+    [Header("공격력")]
+    public int baseAttackPower;
+    public int totalAttackPower;    //공격력
+
+    [Header("스택")]
+    public int baseStackLimit;
+    public int totalStackLimit;      //스택 최대량
+
+    [Header("이동속도")]
+    public float baseMoveSpeed;
+    public float totalMoveSpeed;    //이동 속도
+
+    [Header("치명타")]
+    public float baseCritChance;
+    public float totalCritChance;
+
+    [Header("방어력")]
+    public float baseDefense;
+    public float totalDefense;
+
+    public void ApplyItemStats(List<ItemData> items)
+    {
+        // 초기화
+        totalHealth = baseHealth;
+        totalAttackPower = baseAttackPower;
+        totalMoveSpeed = baseMoveSpeed;
+        totalStackLimit = baseStackLimit;
+        totalCritChance = baseCritChance;
+        totalDefense = baseDefense;
+
+        Debug.Log("호출");
+
+        float attackMultiplier = 1f;
+
+        // 아이템 스탯 누적
+        foreach (var item in items)
+        {
+            if(item.stat == null) continue;
+
+            totalHealth += Mathf.RoundToInt(item.stat.increaseHealth);
+            totalAttackPower += Mathf.RoundToInt(item.stat.attackPower);
+            totalCritChance += item.stat.critChance;
+            totalMoveSpeed += item.stat.attackSpeed;
+            totalStackLimit += Mathf.RoundToInt(item.stat.increaseStack);   
+            totalDefense += item.stat.defense;
+
+            // 지수 증가 → 공격력은 누적 배율 적용
+            attackMultiplier *= (1f + item.stat.attackPower);
+        }
+
+
+        // 지수 증가 계산 적용 (ex. 20% → *1.2)
+        totalAttackPower = Mathf.RoundToInt(baseAttackPower * attackMultiplier);
+    }
 }

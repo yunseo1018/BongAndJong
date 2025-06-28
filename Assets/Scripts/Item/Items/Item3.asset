@@ -22,6 +22,10 @@ MonoBehaviour:
   synergyTypes: 07000000
   stat:
     attackPower: 0
-    critChance: 0
+    critChance: 0.1
     attackSpeed: 0
+    moveSpeed: 0
     skillDamage: 0
+    coolTime: 0
+    increaseHealth: 0
+    defense: 0

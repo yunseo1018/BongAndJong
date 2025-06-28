@@ -32,14 +32,15 @@ public class EnemyLongDistanceAI : MonoBehaviour
     public GameObject projectilePrefab;       // 발사할 총알 프리팹
 
     [Header("원거리 공격 설정")]
-    public float maxDetectRange = 4f;  // 플레이어가 이 거리 내에 있어야 장전 시작
+    public float maxDetectRange = 4f;   // 플레이어가 이 거리 내에 있어야 장전 시작
     public float minDetectRange = 2f;
     public float chargeTime = 2f;       // 레이저 충전 시간
     public float chargeTimer = 0f;
     public float projectileRange = 8f;  // 총알 사거리
-    public float projectileSpeed = 10f;      // 총알 속도
+    public float projectileSpeed = 10f; // 총알 속도
     public float cooldownTime = 3f;     // 발사 후 재시전 대기시간
-    public LayerMask targetLayer;             // 플레이어 레이어만 검사
+    public LayerMask targetLayer;       // 플레이어 레이어만 검사
+    public Transform laserPosition;
     
     [Header("장전 레이저 넓이")]
     public float startWidth = 0.5f;
@@ -212,6 +213,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
         //laser.enabled = true;
         rb.velocity = Vector2.zero;
         animator.SetBool("isWalking", false);
+        
 
         // 한 사이클당 방향 고정
         fireDirection = (player.position.x > transform.position.x) ? 1 : -1;
@@ -260,8 +262,9 @@ public class EnemyLongDistanceAI : MonoBehaviour
 
         // 사격 방향 고정 & origin 갱신(초기화)
         fireDirection = faceRight ? 1 : -1;
-        Vector3 origin = transform.position;
+        Vector3 origin = laserPosition.position;
         laser.enabled = true;
+        animator.SetTrigger("AtackReady");
 
         // 4) 2초간 장전 (레이저 이징)
         while (chargeTimer < chargeTime)
@@ -297,6 +300,8 @@ public class EnemyLongDistanceAI : MonoBehaviour
 
             yield return null;
         }
+
+        animator.SetTrigger("Atack");
 
         // 5) 총알 발사
         if (!hasFired)

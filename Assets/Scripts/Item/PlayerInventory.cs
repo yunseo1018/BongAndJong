@@ -21,7 +21,10 @@ public class PlayerInventory : MonoBehaviour
     {
         if(items.Count >= maxSlots) return false;
        
-        items.Add(newItem); ;
+        items.Add(newItem); 
+
+        // 아이템 스탯 적용
+        PlayerUIManager.instace.playerStats.ApplyItemStats(items);
         InventoryUI.instance.UpdateInventoryDisplay(items);
         return true;
     }

@@ -11,8 +11,12 @@ public class ItemStat
     public float attackPower; //공격력
     public float critChance;  //치명타
     public float attackSpeed; //공격속도
+    public float moveSpeed;   //이동속도
     public float skillDamage; //스킬데미지
+    public float coolTime;    //쿨타임 감소
+    public float increaseHealth; //체력 증가 
     public float defense;     //방어력
+    public float increaseStack; //스택 증가
 }
 
 [CreateAssetMenu(fileName = "NewItem", menuName = "Game/Item")]

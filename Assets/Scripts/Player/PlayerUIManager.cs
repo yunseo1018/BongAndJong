@@ -26,13 +26,6 @@ public class PlayerUIManager : MonoBehaviour
     public GameObject stats;
     public bool OnOff = false;
 
-    //[Header("HP_Tast")]
-    //public bool damge = false;
-    //public bool heal = false;
-    //public bool IncreaseMaxHealth = false;
-    //public bool DecreaseMaxHealth = false;
-    //public int amount = 10;
-
     [Header("레벨업 설정")]
     public int maxLevel = 5;
     public int baseHealth = 100;
@@ -88,22 +81,20 @@ public class PlayerUIManager : MonoBehaviour
     // 공통 함수 초기화
     void ApplyAllStats()
     {
-        // health
-        int hp = baseHealth + healthIncrement * (healthLevel - 1);
-        playerStats.health = hp;
-        playerHP.maxHealth = hp;
+        var inv = PlayerInventory.instance.items;
 
-        // attack
-        float atkF = baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1);
-        playerStats.attackPower = Mathf.RoundToInt(atkF);
+        // 업그레이드 기반 스탯 계산
+        playerStats.baseHealth = baseHealth + healthIncrement * (healthLevel - 1);
+        playerStats.baseAttackPower = Mathf.RoundToInt(baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1));
+        playerStats.baseMoveSpeed = baseSpeed + speedIncrement * (speedLevel - 1);
+        playerStats.baseStackLimit = baseStack + stackIncrement * (stackLevel - 1);
 
-        // stackLimit
-        int sl = baseStack + stackIncrement * (stackLevel - 1);
-        playerStats.stackLimit = sl;
-        stackHP.maxStackHP = sl;
+        // 아이템 기반 합산
+        playerStats.ApplyItemStats(inv);
 
-        // moveSpeed
-        playerStats.moveSpeed = baseSpeed + speedIncrement * (speedLevel - 1);
+        // UI, 실제 적용
+        playerHP.maxHealth = playerStats.totalHealth;
+        stackHP.maxStackHP = playerStats.totalStackLimit;
     }
 
     // 체력 증가
@@ -120,11 +111,12 @@ public class PlayerUIManager : MonoBehaviour
         healthLevel++;
 
         // 레벨1→2: +10, 2→3: +10, ...
-        int newHp = baseHealth + healthIncrement * (healthLevel - 1);
-        int deltaHp = newHp - playerHP.maxHealth; // 증가량만 전달
-        playerStats.health = newHp;
-        playerHP.IncreaseMaxHealth(deltaHp);
-
+        //int newHp = baseHealth + healthIncrement * (healthLevel - 1);
+        //int deltaHp = newHp - playerHP.maxHealth; // 증가량만 전달
+        //playerStats.totalHealth = newHp;
+        //playerHP.IncreaseMaxHealth(playerStats.totalHealth);
+        ApplyAllStats();
+        playerHP.IncreaseMaxHealth(playerStats.totalHealth - playerHP.maxHealth);
         UpdateAllUI();
     }
 
@@ -141,10 +133,10 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         attackLevel++;
 
-        // 지수 증가: 10 * 1.05^(level-1)
-        float atkF = baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1);
-        playerStats.attackPower = Mathf.RoundToInt(atkF);
-
+        //// 지수 증가: 10 * 1.05^(level-1)
+        //float atkF = baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1);
+        //playerStats.totalAttackPower = Mathf.RoundToInt(atkF);
+        ApplyAllStats();
         UpdateAllUI();
     }
 
@@ -161,10 +153,10 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         stackLevel++;
 
-        int newStack = baseStack + stackIncrement * (stackLevel - 1);
-        playerStats.stackLimit = newStack;
-        stackHP.maxStackHP = newStack;
-
+        //int newStack = baseStack + stackIncrement * (stackLevel - 1);
+        //playerStats.totalStackLimit = newStack;
+        //stackHP.maxStackHP = newStack;
+        ApplyAllStats();
         UpdateAllUI();
     }
 
@@ -181,9 +173,9 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         speedLevel++;
 
-        float ms = baseSpeed + speedIncrement * (speedLevel - 1);
-        playerStats.moveSpeed = ms;
-
+        //float ms = baseSpeed + speedIncrement * (speedLevel - 1);
+        //playerStats.totalMoveSpeed = ms;
+        ApplyAllStats();
         UpdateAllUI();
     }
 
@@ -232,27 +224,4 @@ public class PlayerUIManager : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
-    //public void Tast()
-    //{
-    //    if (damge)
-    //    {
-    //        playerHP.TakeDamge(amount);
-    //    }
-    //    if (heal)
-    //    {
-    //        playerHP.Heal(amount);
-    //    }
-    //    if (IncreaseMaxHealth)
-    //    {
-    //        playerHP.IncreaseMaxHealth(amount);
-    //    }
-    //    if (DecreaseMaxHealth)
-    //    {
-    //        playerHP.DecreaseMaxHealth(amount);
-    //    }
-    //    damge = false;
-    //    heal = false;
-    //    IncreaseMaxHealth = false;
-    //    DecreaseMaxHealth = false;
-    //}
 }

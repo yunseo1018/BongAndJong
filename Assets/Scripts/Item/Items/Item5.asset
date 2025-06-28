@@ -24,4 +24,8 @@ MonoBehaviour:
     attackPower: 0
     critChance: 0
     attackSpeed: 0
+    moveSpeed: 0
     skillDamage: 0
+    coolTime: 0
+    increaseHealth: 10
+    defense: 0

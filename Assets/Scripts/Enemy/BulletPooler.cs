@@ -42,7 +42,7 @@ public class BulletPooler : MonoBehaviour
 
         //#. 위치, 회전 세팅
         go.transform.position = position;
-        float angle = direction > 0 ? -90f : 90f;
+        float angle = direction > 0 ? 180f : 0f;
         go.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         go.SetActive(true);
 

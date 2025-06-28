@@ -16,7 +16,7 @@ MonoBehaviour:
   itemName: "\uAC11\uC8FC"
   icon: {fileID: 1054176805, guid: 4b4e1d603c812df47afcc16db47a7df9, type: 3}
   description: "\uACE0\uB824 \uAC11\uC637"
-  effect: "\uBC1B\uB294 \uD53C\uD574 10%\uAC10\uC18C"
+  effect: "\uBC1B\uB294 \uD53C\uD574 15%\uAC10\uC18C"
   tier: 2
   price: 1000
   synergyTypes: 05000000
@@ -24,4 +24,8 @@ MonoBehaviour:
     attackPower: 0
     critChance: 0
     attackSpeed: 0
+    moveSpeed: 0
     skillDamage: 0
+    coolTime: 0
+    increaseHealth: 0
+    defense: 0.15

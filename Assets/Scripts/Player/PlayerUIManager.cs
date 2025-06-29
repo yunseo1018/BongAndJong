@@ -79,7 +79,7 @@ public class PlayerUIManager : MonoBehaviour
     }
 
     // 공통 함수 초기화
-    void ApplyAllStats()
+    public void ApplyAllStats()
     {
         var inv = PlayerInventory.instance.items;
 
@@ -91,10 +91,6 @@ public class PlayerUIManager : MonoBehaviour
 
         // 아이템 기반 합산
         playerStats.ApplyItemStats(inv);
-
-        // UI, 실제 적용
-        playerHP.maxHealth = playerStats.totalHealth;
-        stackHP.maxStackHP = playerStats.totalStackLimit;
     }
 
     // 체력 증가
@@ -116,8 +112,6 @@ public class PlayerUIManager : MonoBehaviour
         //playerStats.totalHealth = newHp;
         //playerHP.IncreaseMaxHealth(playerStats.totalHealth);
         ApplyAllStats();
-        playerHP.IncreaseMaxHealth(playerStats.totalHealth - playerHP.maxHealth);
-        UpdateAllUI();
     }
 
     // 공격력 증가
@@ -137,7 +131,6 @@ public class PlayerUIManager : MonoBehaviour
         //float atkF = baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1);
         //playerStats.totalAttackPower = Mathf.RoundToInt(atkF);
         ApplyAllStats();
-        UpdateAllUI();
     }
 
     // 스택량 증가
@@ -157,7 +150,6 @@ public class PlayerUIManager : MonoBehaviour
         //playerStats.totalStackLimit = newStack;
         //stackHP.maxStackHP = newStack;
         ApplyAllStats();
-        UpdateAllUI();
     }
 
     // 스피드 증가
@@ -176,7 +168,6 @@ public class PlayerUIManager : MonoBehaviour
         //float ms = baseSpeed + speedIncrement * (speedLevel - 1);
         //playerStats.totalMoveSpeed = ms;
         ApplyAllStats();
-        UpdateAllUI();
     }
 
     //#. PlayerHP 업데이트

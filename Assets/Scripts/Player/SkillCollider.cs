@@ -16,7 +16,7 @@ public class SkillCollider : MonoBehaviour
             playerStats = PlayerUIManager.instace.playerStats;
 
         // 시작할 때 한 번만 현재 공격력을 저장
-        initialAttackPower = playerStats.totalAttackPower;
+        initialAttackPower = playerStats.baseAttackPower;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -27,7 +27,7 @@ public class SkillCollider : MonoBehaviour
         // (2) 현재 공격력 증가분
         int deltaDmg = playerStats.totalAttackPower - initialAttackPower; // 예 12 - 10 = (2 + 5) 
         if(deltaDmg < 0) deltaDmg = 0; // 마이너스 안되게 안전장치
-        
+
         // (3) 최종 데미지
         int finalDmg = baseDmg + deltaDmg;
 

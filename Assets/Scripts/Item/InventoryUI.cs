@@ -60,12 +60,19 @@ public class InventoryUI : MonoBehaviour
 
         if (!active) return;
 
+        ItemDropButton();
+        Joystick();
+    }
+
+    void ItemDropButton()
+    {
         // F 키 길게 누르기 처리
         if (Input.GetKey(KeyCode.F))
         {
             fKeyHoldTime += Time.unscaledDeltaTime;
             fKeyFillImage.fillAmount = fKeyHoldTime / holdThreshold; // 게이지 UI 업데이트
 
+            // ItemDrop
             if (fKeyHoldTime >= holdThreshold && PlayerInventory.instance.items.Count > currentIndex)
             {
                 DropCurrentItem();
@@ -77,7 +84,10 @@ public class InventoryUI : MonoBehaviour
             fKeyHoldTime = 0f;
             fKeyFillImage.fillAmount = 1f;
         }
+    }
 
+    void Joystick()
+    {
         // 방향키 이동
         int prevIndex = currentIndex;
 
@@ -112,7 +122,6 @@ public class InventoryUI : MonoBehaviour
             else
                 ClearDetail();
         }
-
     }
 
     // 선택 동그라미
@@ -181,8 +190,12 @@ public class InventoryUI : MonoBehaviour
         // 인벤토리에서 제거
         PlayerInventory.instance.items.RemoveAt(currentIndex);
 
+        // UI 갱신(체력, 스택 최대량 등등..)
+        PlayerUIManager.instace.playerStats.ApplyItemStats(PlayerInventory.instance.items);
+
         // 인벤토리 갱신 (자동 정렬)
         UpdateInventoryDisplay(PlayerInventory.instance.items);
+
     }
 
     // 인벤토리 패널

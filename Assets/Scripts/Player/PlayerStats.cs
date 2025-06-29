@@ -39,8 +39,6 @@ public class PlayerStats : ScriptableObject
         totalCritChance = baseCritChance;
         totalDefense = baseDefense;
 
-        Debug.Log("호출");
-
         float attackMultiplier = 1f;
 
         // 아이템 스탯 누적
@@ -62,5 +60,9 @@ public class PlayerStats : ScriptableObject
 
         // 지수 증가 계산 적용 (ex. 20% → *1.2)
         totalAttackPower = Mathf.RoundToInt(baseAttackPower * attackMultiplier);
+
+        // UI 적용
+        PlayerUIManager.instace.playerHP.IncreaseMaxHealth(totalHealth - PlayerUIManager.instace.playerHP.currentHealth);
+        PlayerUIManager.instace.stackHP.maxStackHP = totalStackLimit;
     }
 }

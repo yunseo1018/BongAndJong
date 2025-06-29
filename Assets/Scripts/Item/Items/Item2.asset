@@ -29,3 +29,4 @@ MonoBehaviour:
     coolTime: 0
     increaseHealth: 30
     defense: 0
+    increaseStack: 30

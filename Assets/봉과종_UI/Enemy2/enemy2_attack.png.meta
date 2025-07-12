@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c8348f44cf5764a45ad58f2b13b61388
+guid: 36e651e909ff87046b86d82e73cf1d94
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: enemy2_attack_0
+      name: enemy2_attack1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +124,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a49c615769bb5c4498fe3819abb97ae
-      internalID: 1293811567
+      spriteID: ad1d78d5ab40ca84a9d44392538ef215
+      internalID: -1106564641
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_1
+      name: enemy2_attack1_1
       rect:
         serializedVersion: 2
         x: 73
@@ -145,14 +145,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 354bec9d9e55bd141b3728ae416659c5
-      internalID: 1227372447
+      spriteID: e40c2859cd17f7a4cbc4245326515e8f
+      internalID: 1996616292
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_2
+      name: enemy2_attack1_2
       rect:
         serializedVersion: 2
         x: 146
@@ -166,14 +166,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f22e619d090d5c4499c3c9c80759d74
-      internalID: 1759042671
+      spriteID: 869482dec7b87ed4aa5678afba90bdcd
+      internalID: -1743775715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_3
+      name: enemy2_attack1_3
       rect:
         serializedVersion: 2
         x: 219
@@ -187,14 +187,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4553cdcab28d5b64b8fdd2612c48e0f5
-      internalID: -1477641142
+      spriteID: f340aceddacfeb54ca1dd2b9495f7491
+      internalID: -1683611978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_4
+      name: enemy2_attack1_4
       rect:
         serializedVersion: 2
         x: 292
@@ -208,14 +208,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98d428660f0bd0246a77e684b501d301
-      internalID: -1195608480
+      spriteID: ef9da12740cbf714d9afb4bf371e4e2f
+      internalID: -1615711928
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_5
+      name: enemy2_attack1_5
       rect:
         serializedVersion: 2
         x: 365
@@ -229,14 +229,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1458e7ea582f4ad409e6010ac5ccbab7
-      internalID: 1832924804
+      spriteID: 5ecf8e45b0824b945806b6e9b0bb9baf
+      internalID: -1868761616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_6
+      name: enemy2_attack1_6
       rect:
         serializedVersion: 2
         x: 438
@@ -250,14 +250,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 703cd7467073a4348b092cebb23d346a
-      internalID: -2030768209
+      spriteID: 829ef039f38b65d40a4adbb9631faf59
+      internalID: 1801157977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: enemy2_attack_7
+      name: enemy2_attack1_7
       rect:
         serializedVersion: 2
         x: 511
@@ -271,8 +271,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 919fb9abf567a874694f6f3541cb60e7
-      internalID: -854819744
+      spriteID: 6af770f80cf93d14388324a1ec67c85c
+      internalID: -1980825313
       vertices: []
       indices: 
       edges: []
@@ -288,14 +288,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      enemy2_attack_0: 1293811567
-      enemy2_attack_1: 1227372447
-      enemy2_attack_2: 1759042671
-      enemy2_attack_3: -1477641142
-      enemy2_attack_4: -1195608480
-      enemy2_attack_5: 1832924804
-      enemy2_attack_6: -2030768209
-      enemy2_attack_7: -854819744
+      enemy2_attack1_0: -1106564641
+      enemy2_attack1_1: 1996616292
+      enemy2_attack1_2: -1743775715
+      enemy2_attack1_3: -1683611978
+      enemy2_attack1_4: -1615711928
+      enemy2_attack1_5: -1868761616
+      enemy2_attack1_6: 1801157977
+      enemy2_attack1_7: -1980825313
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -251,7 +251,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 23
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 23
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -310,8 +310,8 @@ Tilemap:
   - first: {x: -4, y: -1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 21
-      m_TileSpriteIndex: 4294967295
+      m_TileIndex: 28
+      m_TileSpriteIndex: 22
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -421,12 +421,12 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: e41b015b43eb90143892c116b8546205, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 11d814e8a6b2b6b489fdf2aaca686169, type: 2}
-  - m_RefCount: 2
-    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: dfa408c03a48f004980c8381d782cce9, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: d4292ebdb62d24949a518aa6d9b80f97, type: 2}
   - m_RefCount: 1
@@ -435,6 +435,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 5ae5cc8b6e1832a42ae1a3af801adcd3, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: c7787e57cd83c534e8b8ba72d86d5a96, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: c0488b7fd519d164386cff30e31bbc29, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: -7516653739194389164, guid: e85c6e02fda4a004b84664f435ad4d73, type: 3}
@@ -480,6 +482,10 @@ Tilemap:
     m_Data: {fileID: 21300000, guid: 4e29362c93e81a54cb32937d2ad7283a, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 21300000, guid: dfa1a374bb3db5c4a9da15ece1e87956, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 21300000, guid: ab531dc3c8ab49a42bf52090c3c364a3, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 21300000, guid: c0e7051d49591ac47bff937551189448, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 29
     m_Data:
@@ -575,7 +581,7 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
---- !u!114 &1990777676371170674
+--- !u!114 &7165218115235148626
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

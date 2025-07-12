@@ -21,15 +21,24 @@ public class SkillCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // (1) 스킬 고유 기본 데미지
-        int baseDmg = damge;
+        //// (1) 스킬 고유 기본 데미지
+        //int baseDmg = damge;
 
-        // (2) 현재 공격력 증가분
-        int deltaDmg = playerStats.totalAttackPower - initialAttackPower; // 예 12 - 10 = (2 + 5) 
-        if(deltaDmg < 0) deltaDmg = 0; // 마이너스 안되게 안전장치
+        //// (2) 현재 공격력 증가분
+        //int deltaDmg = playerStats.totalAttackPower - initialAttackPower; // 예 12 - 10 = (2 + 5) 
+        //if(deltaDmg < 0) deltaDmg = 0; // 마이너스 안되게 안전장치
 
-        // (3) 최종 데미지
-        int finalDmg = baseDmg + deltaDmg;
+        //// (3) 최종 데미지
+        //int finalDmg = baseDmg + deltaDmg;
+
+        // (1) 현재 총 공격력 = 스탯에서 가져온다
+        int totalAttack = playerStats.totalAttackPower;
+
+        // (2) 최종 데미지 = 스킬 고유 데미지 + 현재 공격력
+        int finalDmg = damge + totalAttack;
+
+        Debug.Log($"Skill BaseDamage: {damge}, TotalAttack: {totalAttack}, FinalDamage: {finalDmg}");
+
 
         //#. 근접 Enemy
         if (collision.CompareTag("Enemy"))

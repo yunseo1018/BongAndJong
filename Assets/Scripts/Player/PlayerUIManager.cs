@@ -106,11 +106,6 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         healthLevel++;
 
-        // 레벨1→2: +10, 2→3: +10, ...
-        //int newHp = baseHealth + healthIncrement * (healthLevel - 1);
-        //int deltaHp = newHp - playerHP.maxHealth; // 증가량만 전달
-        //playerStats.totalHealth = newHp;
-        //playerHP.IncreaseMaxHealth(playerStats.totalHealth);
         ApplyAllStats();
     }
 
@@ -127,9 +122,6 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         attackLevel++;
 
-        //// 지수 증가: 10 * 1.05^(level-1)
-        //float atkF = baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1);
-        //playerStats.totalAttackPower = Mathf.RoundToInt(atkF);
         ApplyAllStats();
     }
 
@@ -146,9 +138,6 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         stackLevel++;
 
-        //int newStack = baseStack + stackIncrement * (stackLevel - 1);
-        //playerStats.totalStackLimit = newStack;
-        //stackHP.maxStackHP = newStack;
         ApplyAllStats();
     }
 
@@ -165,8 +154,6 @@ public class PlayerUIManager : MonoBehaviour
         totalGold -= cost;
         speedLevel++;
 
-        //float ms = baseSpeed + speedIncrement * (speedLevel - 1);
-        //playerStats.totalMoveSpeed = ms;
         ApplyAllStats();
     }
 

@@ -245,6 +245,17 @@ public class EnemyLongDistanceAI : MonoBehaviour
                 // 목표점 도달할 때까지 매 프레임 이동 + 이동하다가 벽을 만나면 멈추고 사격
                 while (Vector2.Distance(transform.position, targetPos) > 0.01f && !IsBlockedInDir(dir))
                 {
+                    // 넉백 당하면 즉시 후퇴 취소하고 공격, 달리기 중지
+                    if (IsStunned())
+                    {
+                        laser.enabled = false;
+                        isAttacking = false;
+                        currentState = EnemyLongState.Idle;
+                        animator.SetBool("isWalking", false);
+                        StartCoroutine(IdleWait());
+                        yield break;
+                    }
+
                     transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
                     yield return null;   // ← 반드시 매 반복마다 대기
                 }
@@ -264,11 +275,12 @@ public class EnemyLongDistanceAI : MonoBehaviour
         fireDirection = faceRight ? 1 : -1;
         Vector3 origin = laserPosition.position;
         laser.enabled = true;
-        animator.SetTrigger("AtackReady");
 
+        animator.SetTrigger("AtackReady");
         // 4) 2초간 장전 (레이저 이징)
         while (chargeTimer < chargeTime)
         {
+
             //#. 넉백을 당했을땐 공격 취소
             if (IsStunned())
             {
@@ -302,7 +314,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
         }
 
         animator.SetTrigger("Atack");
-
+        
         // 5) 총알 발사
         if (!hasFired)
         {

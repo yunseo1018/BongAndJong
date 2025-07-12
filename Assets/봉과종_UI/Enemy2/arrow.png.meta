@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 6368f6a502afd704f88e471082afade3
+guid: e4971f627f10f2b4da540b0ca30c8b08
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: arrow_0
+      name: arrow1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +124,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30f96bd382700194babaa1aeeab52b98
-      internalID: 1142174950
+      spriteID: e05c2e39f4ba2404499de919795a9ea1
+      internalID: 2067089898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: arrow_1
+      name: arrow1_1
       rect:
         serializedVersion: 2
         x: 57
@@ -145,14 +145,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a45cd82c678966d43aaa0562ce319ccc
-      internalID: -1604608329
+      spriteID: d14ec1df7f6c6a149a7f52f7a2893999
+      internalID: -1676858311
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: arrow_2
+      name: arrow1_2
       rect:
         serializedVersion: 2
         x: 114
@@ -166,14 +166,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c712ff68d47b7b459f3c88354ad8543
-      internalID: 1646781452
+      spriteID: 7031a9c6e6d6fb34a870e242966c89b5
+      internalID: 1612846102
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: arrow_3
+      name: arrow1_3
       rect:
         serializedVersion: 2
         x: 171
@@ -187,8 +187,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed25ce5016fbab7409dd909f89dd9db5
-      internalID: 1836517879
+      spriteID: dfea29b5b669ce2459320398321005c3
+      internalID: 1514180400
       vertices: []
       indices: 
       edges: []
@@ -204,10 +204,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      arrow_0: 1142174950
-      arrow_1: -1604608329
-      arrow_2: 1646781452
-      arrow_3: 1836517879
+      arrow1_0: 2067089898
+      arrow1_1: -1676858311
+      arrow1_2: 1612846102
+      arrow1_3: 1514180400
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

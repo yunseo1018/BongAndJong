@@ -46,12 +46,12 @@ public class PlayerStats : ScriptableObject
         {
             if(item.stat == null) continue;
 
-            totalHealth += Mathf.RoundToInt(item.stat.increaseHealth);
-            totalAttackPower += Mathf.RoundToInt(item.stat.attackPower);
-            totalCritChance += item.stat.critChance;
-            totalMoveSpeed += item.stat.attackSpeed;
-            totalStackLimit += Mathf.RoundToInt(item.stat.increaseStack);   
-            totalDefense += item.stat.defense;
+            totalHealth      += Mathf.RoundToInt(item.stat.increaseHealth);
+            totalStackLimit  += Mathf.RoundToInt(item.stat.increaseStack);   
+            //totalAttackPower += Mathf.RoundToInt(item.stat.attackPower);
+            totalCritChance  += item.stat.critChance;
+            totalMoveSpeed   += item.stat.attackSpeed;
+            totalDefense     += item.stat.defense;
 
             // 지수 증가 → 공격력은 누적 배율 적용
             attackMultiplier *= (1f + item.stat.attackPower);

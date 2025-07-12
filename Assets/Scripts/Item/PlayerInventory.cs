@@ -17,6 +17,7 @@ public class PlayerInventory : MonoBehaviour
             Destroy(gameObject);
     }
 
+    // #. ¾ÆÀÌÅÛ ¸Ô±â
     public bool AddItem(ItemData newItem)
     {
         if(items.Count >= maxSlots) return false;

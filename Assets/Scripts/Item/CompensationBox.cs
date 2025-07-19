@@ -1,0 +1,147 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CompensationBox : MonoBehaviour
+{
+    Animator animator;
+
+    [Header("Setting")]
+    public string boxName;
+    public Vector3 showPos;
+    public bool isOpen = false;
+    public bool isUse = false;
+
+    [Header("Gold")]
+    [SerializeField] private float tossForceMin = 3f;   // 최소 튀어오르는 힘
+    [SerializeField] private float tossForceMax = 5f;   // 최대 튀어오르는 힘
+
+    [Header("Item")]
+    [SerializeField] private GameObject itemPrefab;
+    [SerializeField] private ItemData[] itemDatas;
+    [SerializeField] private float dropSpacing = 1.5f;
+    Transform dropPoint;
+
+    void Awake()
+    {
+        dropPoint = gameObject.GetComponent<Transform>();
+        animator = GetComponent<Animator>();
+
+        isUse = false;
+    }
+
+    void Update()
+    {
+        //#. 사용
+        if (isOpen && Input.GetKeyDown(KeyCode.F))
+        {
+            animator.SetTrigger("isOpen");
+            CompensationItem();
+            NPC.npc.HidePrompt();
+            isUse = true;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            if (isUse) return; // 2중 사용 금지
+
+            isOpen = true;
+            NPC.npc.ShowPrompt("살펴보기", transform.position + showPos);
+        }
+    }
+
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            isOpen = false;
+            NPC.npc.HidePrompt();
+        }
+    }
+
+    void CompensationItem()
+    {
+        if (isUse) return; // 2중 사용 금지
+
+        switch(boxName)
+        {
+            case "GoldBox":
+                GoldDrop();
+                break;
+            case "ItemBox":
+                ItemDrop();
+                break;
+        }
+    }
+
+    void GoldDrop()
+    {
+        int goldCount = Random.Range(5, 11);
+        for (int i = 0; i < goldCount; i++)
+        {
+            float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;
+            float force = Random.Range(tossForceMin, tossForceMax);
+            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+
+            // 풀에서 꺼내고 위치·힘 설정
+            GoldPooler.instance.Spawn(transform.position, dir * force);
+        }
+    }
+
+    void ItemDrop()
+    {
+        List<ItemData> dropList = new List<ItemData>();
+        List<int> usedIndices = new List<int>();
+
+        // 1. 드롭할 아이템 3개 랜덤 선택 (중복 없이)
+        while (dropList.Count < 3)
+        {
+            int rand = Random.Range(0, itemDatas.Length);
+            if (usedIndices.Contains(rand)) continue;
+
+            usedIndices.Add(rand);
+            dropList.Add(itemDatas[rand]);
+        }
+
+        // 2. 아이템 프리팹 3개 생성
+        for (int i = 0; i < dropList.Count; i++)
+        {
+            Vector3 start = dropPoint.position;
+            Vector3 end = dropPoint.position + Vector3.right * (i - 1) * dropSpacing;
+
+            GameObject itemObj = Instantiate(itemPrefab, start, Quaternion.identity);
+
+            // 3. 해당 오브젝트에 ItemData 적용
+            DropItem item = itemObj.GetComponent<DropItem>();
+            item.itemData = dropList[i];
+
+            //4. 아이템 상자에서 튀어나오는 연출 
+            StartCoroutine(MoveWithArc(itemObj.transform, start, end, 1.2f, 1f));
+        }
+    }
+
+    IEnumerator MoveWithArc(Transform obj, Vector3 start, Vector3 end, float height, float duration)
+    {
+        float elapsed = 0f;
+
+        while(elapsed < duration)
+        {
+            float t = elapsed / duration;
+            float yOffset = 4 * height * t * (1 - t); //포물선
+
+            obj.position = Vector3.Lerp(start, end, t) + Vector3.up * yOffset;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        obj.position = end;
+
+        Rigidbody2D rb = obj.GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Static;
+    }
+}

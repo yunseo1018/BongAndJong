@@ -9,7 +9,7 @@ public class DropItem : MonoBehaviour
     public bool isPlayerInRange = false;
     private bool positionFixed = false; // 한 번 정해지면 고정
 
-    private void Start()
+    void Start()
     {
         // 드랍된 아이템의 아이콘 적용
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
@@ -38,7 +38,7 @@ public class DropItem : MonoBehaviour
                 positionFixed = true; // 고정!
             }
 
-            if (isPlayerInRange && Input.GetKey(KeyCode.F))
+            if (isPlayerInRange && Input.GetKeyDown(KeyCode.F))
             {
                 if (PlayerUIManager.instace.totalGold >= itemData.price)
                 {

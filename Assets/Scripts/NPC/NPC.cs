@@ -31,6 +31,7 @@ public class NPC : MonoBehaviour
 
     public void HidePrompt()
     {
+        if (promptPanel == null) return;
         promptPanel.gameObject.SetActive(false);
     }
 }

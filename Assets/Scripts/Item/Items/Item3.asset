@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itmeId: 3
   itemName: "\uB3D9\uC0C1"
-  icon: {fileID: 626918169, guid: c4d2ccab0c2ad7e47853b6e31a7ac7c2, type: 3}
+  icon: {fileID: -106074302, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
   description: "\uC5EC\uB798\uC0C1, \uBCF4\uBA74 \uB9C8\uC74C\uC774 \uCC28\uBD84\uD574\uC9C4\uB2E4."
   effect: "\uCE58\uBA85\uD0C0 10% \uC0C1\uC2B9"
   tier: 2
@@ -29,3 +29,4 @@ MonoBehaviour:
     coolTime: 0
     increaseHealth: 0
     defense: 0
+    increaseStack: 0

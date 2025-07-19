@@ -48,9 +48,15 @@ public class InventoryUI : MonoBehaviour
         currentIndex = 0;
         MoveSelector();
 
-        if (PlayerInventory.instance.items.Count > 0)
+        if (PlayerInventory.instance != null &&
+            PlayerInventory.instance.items != null &&
+            PlayerInventory.instance.items.Count > 0)
         {
             UpdateDetail(PlayerInventory.instance.items[0]);
+        }
+        else
+        {
+            ClearDetail();
         }
     }
 

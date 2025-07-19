@@ -38,6 +38,7 @@ public class ItemNPC : MonoBehaviour
 
     public void HidePrompt()
     {
+        if (itemNpcPanel == null) return;
         itemNpcPanel.gameObject.SetActive(false);
     }
 }

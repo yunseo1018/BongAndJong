@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itmeId: 4
   itemName: "\uAC11\uC8FC"
-  icon: {fileID: 1054176805, guid: 4b4e1d603c812df47afcc16db47a7df9, type: 3}
+  icon: {fileID: 394070542, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
   description: "\uACE0\uB824 \uAC11\uC637"
   effect: "\uBC1B\uB294 \uD53C\uD574 15%\uAC10\uC18C"
   tier: 2
@@ -29,3 +29,4 @@ MonoBehaviour:
     coolTime: 0
     increaseHealth: 0
     defense: 0.15
+    increaseStack: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itmeId: 1
   itemName: "\uB204\uAD70\uAC00\uC758 \uC9C0\uD321\uC774"
-  icon: {fileID: 1969419600, guid: eb675ec25daa03a44affa0cd4fbae5b4, type: 3}
+  icon: {fileID: 100070139, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
   description: "\uB208\uACFC \uB538\uC744 \uC783\uC740 \uC0AC\uB78C\uC774 \uC4F0\uB358
     \uC9C0\uD321\uC774"
   effect: "\uACF5\uACA9\uB825 20% \uC0C1\uC2B9"

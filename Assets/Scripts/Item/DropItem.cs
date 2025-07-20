@@ -16,6 +16,23 @@ public class DropItem : MonoBehaviour
         sr.sprite = itemData.icon;
     }
 
+    void Update()
+    {
+        if (isPlayerInRange && Input.GetKeyDown(KeyCode.F))
+        {
+            if (PlayerUIManager.instace.totalGold >= itemData.price)
+            {
+                PlayerUIManager.instace.totalGold -= itemData.price;
+                PlayerInventory.instance.AddItem(itemData);
+
+                Debug.Log($"{itemData.itemName} 구매 완료!");
+                Destroy(gameObject); // 아이템 제거
+            }
+            else
+                Debug.Log("돈이 모자름..");
+        }
+    }
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
@@ -37,20 +54,6 @@ public class DropItem : MonoBehaviour
                 ItemNPC.npcItem.ShowPrompt(itemData, panelPos);
                 positionFixed = true; // 고정!
             }
-
-            if (isPlayerInRange && Input.GetKeyDown(KeyCode.F))
-            {
-                if (PlayerUIManager.instace.totalGold >= itemData.price)
-                {
-                    PlayerUIManager.instace.totalGold -= itemData.price;
-                    PlayerInventory.instance.AddItem(itemData);
-
-                    Debug.Log($"{itemData.itemName} 구매 완료!");
-                    Destroy(gameObject); // 아이템 제거
-                }
-                else
-                    Debug.Log("돈이 모자름..");
-            }
         }
     }
 
@@ -62,7 +65,6 @@ public class DropItem : MonoBehaviour
             positionFixed = false; // 다음 진입 시 재판단 가능하게
 
             // NPC
-            NPC.npc.HidePrompt();
             ItemNPC.npcItem.HidePrompt();
         }
     }

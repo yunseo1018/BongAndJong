@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 public class PlayerUIManager : MonoBehaviour
 {
-    public static PlayerUIManager instace = null;
+    public static PlayerUIManager instace;
 
     [Header("Scripts")]
     public PlayerStats playerStats;
@@ -21,10 +21,6 @@ public class PlayerUIManager : MonoBehaviour
     public Text hpText;
     public Text stackHpText;
     public Text goldText;
-
-    [Header("Panel")]
-    public GameObject stats;
-    public bool OnOff = false;
 
     [Header("레벨업 설정")]
     public int maxLevel = 5;
@@ -61,21 +57,7 @@ public class PlayerUIManager : MonoBehaviour
 
     void Update()
     {
-        StatsPanel();
         UpdateAllUI();
-    }
-
-    void StatsPanel()
-    {
-        if (Input.GetKeyDown(KeyCode.LeftShift))
-        {
-            stats.SetActive(!OnOff);
-            OnOff = !OnOff;
-            if (OnOff)
-                Time.timeScale = 0f;
-            else
-                Time.timeScale = 1f;
-        }
     }
 
     // 공통 함수 초기화

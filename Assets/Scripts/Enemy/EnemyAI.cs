@@ -101,7 +101,8 @@ public class EnemyAI : MonoBehaviour
         if (currentState == EnemyState.Die || isAttacking) return;
 
         // 2) 플레이어와의 거리 & 동일 층 여부 계산
-        float distance = Vector2.Distance(transform.position, player.position);
+        float distance = Vector2.Distance(transform.position, player.position); // x + y 거리 계산
+        float distanceX = Mathf.Abs(transform.position.x - player.position.x); // x 거리 계산(공격만 사용)
         bool sameFloor = IsSameFloor();
 
         // 3) “추격 중”인데 층이 달라졌거나 범위 밖으로 나가면 → 즉시 Idle 전환
@@ -113,8 +114,9 @@ public class EnemyAI : MonoBehaviour
         }
 
         // 4) 공격 범위 & 동일 층 → Attack
-        if (distance <= attackRange && sameFloor)   
+        if (distanceX <= attackRange && sameFloor)   
         {
+            Debug.Log("Attack");
             currentState = EnemyState.Attack;
             hasSpottedPlayer = true;    //플레이어 감지 시작
             return;
@@ -309,9 +311,10 @@ public class EnemyAI : MonoBehaviour
         {
             if (playerHP.isDead) yield break; //#.플레이어 죽으면 공격중단!
 
-            float distance = Vector2.Distance(transform.position ,player.position);
+            float distance = Vector2.Distance(transform.position ,player.position);  // x + y 거리 계산
+            float distanceX = Mathf.Abs(transform.position.x - player.position.x); // x 거리 계산(공격만 사용)
             // 이 조건중 하나라도 해당되면 공격 중단
-            if (distance > attackRange || !IsSameFloor() || IsStunned())
+            if (distanceX > attackRange || !IsSameFloor() || IsStunned())
             {
                 //Debug.Log("플레이어를 놓침");
                 isAttacking = false;

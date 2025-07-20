@@ -124,8 +124,15 @@ public class EnemyLongDistanceAI : MonoBehaviour
         float distance = Vector2.Distance(transform.position, player.position);
         bool sameFloor = IsSameFloor();
 
+        // 3) “추격 중”인데 층이 달라졌거나 범위 밖으로 나가면 → 즉시 Idle 전환
+        if (currentState == EnemyLongState.Chase && (!sameFloor || distance > chaseRange))
+        {
+            currentState = EnemyLongState.Idle;
+            StartCoroutine(IdleWait());
+            return;
+        }
 
-        // 3) 공격 범위 & 동일 층 → Attack
+        // 4) 공격 범위 & 동일 층 → Attack
         if (IsPlayerInSight() && sameFloor && !isAttacking && !isCooldown)
         {
             currentState = EnemyLongState.Attack;
@@ -134,7 +141,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
             return;
         }
 
-        // 4) 추격 범위 & 동일 층 → Chase
+        // 5) 추격 범위 & 동일 층 → Chase
         if (distance <= chaseRange && sameFloor && !isCooldown)
         {
             currentState = EnemyLongState.Chase; 
@@ -142,7 +149,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
             return;
         }
 
-        // 5) 플레이어를 한 번이라도 봐야지만, 순찰 시작 → Patrol  
+        // 6) 플레이어를 한 번이라도 봐야지만, 순찰 시작 → Patrol  
         if (hasSpottedPlayer && currentState != EnemyLongState.Patrol && currentState != EnemyLongState.Idle)
         {
             StartCoroutine(IdleWait());
@@ -193,6 +200,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
 
         //#. 계속 추격
         animator.SetBool("isWalking", true);
+        
         //#. 플레이어 방향 알기!
         Vector2 direction = (player.position - transform.position).normalized;
 
@@ -214,7 +222,6 @@ public class EnemyLongDistanceAI : MonoBehaviour
         rb.velocity = Vector2.zero;
         animator.SetBool("isWalking", false);
         
-
         // 한 사이클당 방향 고정
         fireDirection = (player.position.x > transform.position.x) ? 1 : -1;
 
@@ -255,7 +262,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
                         StartCoroutine(IdleWait());
                         yield break;
                     }
-
+                    
                     transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
                     yield return null;   // ← 반드시 매 반복마다 대기
                 }

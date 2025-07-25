@@ -116,7 +116,7 @@ public class CompensationBox : MonoBehaviour
             GameObject itemObj = Instantiate(itemPrefab, start, Quaternion.identity);
 
             // 3. 해당 오브젝트에 ItemData 적용
-            DropItem item = itemObj.GetComponent<DropItem>();
+            Item item = itemObj.GetComponent<Item>();
             item.itemData = dropList[i];
 
             //4. 아이템 상자에서 튀어나오는 연출 

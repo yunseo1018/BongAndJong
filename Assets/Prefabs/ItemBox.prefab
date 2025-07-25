@@ -168,3 +168,9 @@ MonoBehaviour:
   boxName: ItemBox
   showPos: {x: -0.1, y: -1.5, z: 0}
   isOpen: 0
+  isUse: 0
+  tossForceMin: 3
+  tossForceMax: 5
+  itemPrefab: {fileID: 7831417262734313533, guid: dc98e5a6eae9c99479eb6cd0529bfddc, type: 3}
+  itemDatas: []
+  dropSpacing: 1.5

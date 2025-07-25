@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: PlayerStats
   m_EditorClassIdentifier: 
   baseHealth: 100
-  totalHealth: 100
-  baseAttackPower: 0
-  totalAttackPower: 0
+  baseAttackPower: 10
   baseStackLimit: 100
-  totalStackLimit: 100
   baseMoveSpeed: 5
-  totalMoveSpeed: 5
   baseCritChance: 0
-  totalCritChance: 0
   baseDefense: 0
+  totalHealth: 100
+  totalAttackPower: 10
+  totalStackLimit: 100
+  totalMoveSpeed: 5
+  totalCritChance: 0
   totalDefense: 0

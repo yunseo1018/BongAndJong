@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using UnityEditor.VersionControl;
 using UnityEngine;
 
-public class DropItem : MonoBehaviour
+public class Item : MonoBehaviour
 {
     public ItemData itemData;
     public bool isPlayerInRange = false;
+    public int itemID; //#. 0: Drop 1: Box
     private bool positionFixed = false; // 한 번 정해지면 고정
 
     void Start()
@@ -20,16 +21,7 @@ public class DropItem : MonoBehaviour
     {
         if (isPlayerInRange && Input.GetKeyDown(KeyCode.F))
         {
-            if (PlayerUIManager.instace.totalGold >= itemData.price)
-            {
-                PlayerUIManager.instace.totalGold -= itemData.price;
-                PlayerInventory.instance.AddItem(itemData);
-
-                Debug.Log($"{itemData.itemName} 구매 완료!");
-                Destroy(gameObject); // 아이템 제거
-            }
-            else
-                Debug.Log("돈이 모자름..");
+            CaseItem();
         }
     }
 
@@ -51,7 +43,7 @@ public class DropItem : MonoBehaviour
 
                 Vector3 panelPos = transform.position + offset;
 
-                ItemNPC.npcItem.ShowPrompt(itemData, panelPos);
+                ItemNPC.npcItem.ShowPrompt(itemData, panelPos, itemID);
                 positionFixed = true; // 고정!
             }
         }
@@ -66,6 +58,34 @@ public class DropItem : MonoBehaviour
 
             // NPC
             ItemNPC.npcItem.HidePrompt();
+        }
+    }
+
+    public void CaseItem()
+    {
+        switch (itemID)
+        {
+            case 0: //#. DropItem
+                if (PlayerUIManager.instace.totalGold >= itemData.price)
+                {
+                    PlayerUIManager.instace.totalGold -= itemData.price;
+                    PlayerInventory.instance.AddItem(itemData);
+
+                    Debug.Log($"{itemData.itemName} 구매 완료!");
+                    Destroy(gameObject); // 아이템 제거
+                }
+                else
+                {
+                    Debug.Log("돈이 모자름..");
+                }
+                break;
+            case 1: //#. BoxItem
+                PlayerInventory.instance.AddItem(itemData);
+                Debug.Log($"{itemData.itemName} 구매 완료!");
+                GameObject[] items = GameObject.FindGameObjectsWithTag("BoxItem");
+                foreach (GameObject item in items) 
+                    Destroy(item); // 보기 3개중 선택하면 아이템 제거
+                break;
         }
     }
 }

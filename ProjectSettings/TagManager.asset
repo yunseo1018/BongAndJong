@@ -8,6 +8,7 @@ TagManager:
   - Floor
   - Enemy
   - Enemy_2
+  - BoxItem
   layers:
   - Default
   - TransparentFX

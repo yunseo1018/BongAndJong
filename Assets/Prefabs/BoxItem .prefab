@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 542626565303273328}
   - component: {fileID: 2651330950304340178}
   m_Layer: 0
-  m_Name: Item
-  m_TagString: Untagged
+  m_Name: 'BoxItem '
+  m_TagString: BoxItem
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,3 +173,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: fe77df1737d24184bb630005ebb9b88a, type: 2}
   isPlayerInRange: 0
+  itemID: 1

@@ -86,6 +86,13 @@ public class Player : MonoBehaviour
             Jump();
         }
 
+        //#. 플랙폼 통과할때 C + DownArrow 조건 추가하고 싶을때 사용
+        //bool drop = false;
+        //if(Input.GetKey(KeyCode.C))
+        //    drop = true;
+        //else if (Input.GetKeyUp(KeyCode.C))
+        //    drop = false;
+
         //#. 다운키 눌렀을 떄 플랫폼 통과
         if (Input.GetKeyDown(KeyCode.DownArrow) && !isDroping)
         {

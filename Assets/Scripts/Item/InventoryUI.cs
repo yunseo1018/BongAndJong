@@ -191,7 +191,7 @@ public class InventoryUI : MonoBehaviour
 
         // 프리팹 생성 후 정보 전달
         GameObject drop = Instantiate(droppedItemPrefab, dropPos, Quaternion.identity);
-        drop.GetComponent<DropItem>().itemData = itemToDrop;
+        drop.GetComponent<Item>().itemData = itemToDrop;
 
         // 인벤토리에서 제거
         PlayerInventory.instance.items.RemoveAt(currentIndex);

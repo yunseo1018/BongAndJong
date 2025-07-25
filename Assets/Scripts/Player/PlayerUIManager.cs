@@ -25,12 +25,14 @@ public class PlayerUIManager : MonoBehaviour
     [Header("레벨업 설정")]
     public int maxLevel = 5;
     public int baseHealth = 100;
-    public int healthIncrement = 10;
     public int baseAttack = 10;
-    public float attackGrowthRate = 0.05f;  // 5%
     public int baseStack = 100;
-    public int stackIncrement = 10;
     public float baseSpeed = 5f;
+
+    [Header("레벨업 증가값")]
+    public int healthIncrement = 10;
+    public float attackIncrement = 0.05f;  // 5%
+    public int stackIncrement = 10;
     public float speedIncrement = 0.02f;
 
     [Header("현재 업그레이드 레벨")]
@@ -65,11 +67,11 @@ public class PlayerUIManager : MonoBehaviour
     {
         var inv = PlayerInventory.instance.items;
 
-        // 업그레이드 기반 스탯 계산
+        // 상점 업그레이드 기반 스탯 계산
         playerStats.baseHealth = baseHealth + healthIncrement * (healthLevel - 1);
-        playerStats.baseAttackPower = Mathf.RoundToInt(baseAttack * Mathf.Pow(1f + attackGrowthRate, attackLevel - 1));
-        playerStats.baseMoveSpeed = baseSpeed + speedIncrement * (speedLevel - 1);
-        playerStats.baseStackLimit = baseStack + stackIncrement * (stackLevel - 1);
+        playerStats.baseStackLimit = baseStack +  stackIncrement * (stackLevel - 1);
+        playerStats.baseAttackPower = Mathf.RoundToInt(baseAttack * Mathf.Pow(1f + attackIncrement, attackLevel - 1));
+        playerStats.baseMoveSpeed = baseSpeed * Mathf.Pow(1f + speedIncrement, speedLevel - 1);
 
         // 아이템 기반 합산
         playerStats.ApplyItemStats(inv);

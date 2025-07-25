@@ -75,7 +75,8 @@ public class PlayerHP : MonoBehaviour
         if (isDead) return;
 
         maxHealth -= amount;
-        maxHealth = Mathf.Max(100, maxHealth);
+        currentHealth -= amount;
+        maxHealth = Mathf.Max(1, maxHealth);
         currentHealth = Mathf.Min(currentHealth, maxHealth);
         PlayerUIManager.instace.UpdatePlayerHpUI();
     }

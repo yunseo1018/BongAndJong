@@ -14755,13 +14755,13 @@ MonoBehaviour:
   goldText: {fileID: 1205146018}
   maxLevel: 5
   baseHealth: 100
-  healthIncrement: 10
   baseAttack: 10
-  attackGrowthRate: 0.2
   baseStack: 100
-  stackIncrement: 10
   baseSpeed: 5
-  speedIncrement: 0.02
+  healthIncrement: 10
+  attackIncrement: 0.2
+  stackIncrement: 10
+  speedIncrement: 0.2
   healthLevel: 1
   attackLevel: 1
   speedLevel: 1
@@ -14985,8 +14985,8 @@ SceneRoots:
   - {fileID: 1105743447}
   - {fileID: 1567860972}
   - {fileID: 1328562689}
-  - {fileID: 1335099623}
   - {fileID: 1467247254}
+  - {fileID: 1335099623}
   - {fileID: 836446282}
   - {fileID: 690056381}
   - {fileID: 1631701953}

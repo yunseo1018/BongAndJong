@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.VersionControl;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Item : MonoBehaviour
 {
@@ -10,19 +12,33 @@ public class Item : MonoBehaviour
     public int itemID; //#. 0: Drop 1: Box
     private bool positionFixed = false; // 한 번 정해지면 고정
 
+    [Header("Item PickUp")]
+    public Collider2D coll;
+    public Image fKeyImage;
+    public float fKeyHoldTimer;
+    public float HoldTime = 3;
+    public int itemIndex;
+
     void Start()
     {
+        coll = GetComponent<Collider2D>();
+
         // 드랍된 아이템의 아이콘 적용
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         sr.sprite = itemData.icon;
+
+        fKeyImage = ItemNPC.npcItem.fKeyImages[itemIndex];
+    }
+
+    void OnEnable()
+    {
+        Invoke("CollEnable", 1f);
     }
 
     void Update()
     {
-        if (isPlayerInRange && Input.GetKeyDown(KeyCode.F))
-        {
-            CaseItem();
-        }
+        PickUpItemKey();
+        
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -30,6 +46,7 @@ public class Item : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isPlayerInRange = true;
+            fKeyImage.color = new Color(1, 1, 1, 1);
 
             if (!positionFixed)
             {
@@ -53,6 +70,7 @@ public class Item : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            fKeyImage.color = new Color(1, 1, 1, 0);
             isPlayerInRange = false;
             positionFixed = false; // 다음 진입 시 재판단 가능하게
 
@@ -61,14 +79,65 @@ public class Item : MonoBehaviour
         }
     }
 
-    public void CaseItem()
+    void PickUpItemKey()
+    {
+        // ShopItem
+        if (isPlayerInRange && itemID == 0)
+        {
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                GetItem();
+            }
+
+        }
+
+        // BoxItem
+        if (isPlayerInRange && itemID == 1)
+        {
+            if (Input.GetKey(KeyCode.F))
+            {
+                fKeyHoldTimer += Time.deltaTime;
+                fKeyImage.fillAmount = fKeyHoldTimer / HoldTime;
+
+                if (fKeyHoldTimer >= HoldTime)
+                {
+                    PlayerManager.instace.ItemSell(itemData); //아이템 판매 가격 Get
+                    DestroyItem(); // 3초 이상 누르면 파괴
+                    fKeyHoldTimer = 0f;
+                    fKeyImage.fillAmount = 1f;
+                }
+            }
+            else if (Input.GetKeyUp(KeyCode.F))
+            {
+                // 아주 짧게 눌렀을 경우만 줍기
+                if (fKeyHoldTimer > 0f && fKeyHoldTimer <= 0.1f)
+                {
+                    fKeyImage.fillAmount = 1f;
+                    GetItem(); // 줍기
+                    return;
+                }
+
+                // 그 외는 아무 것도 안 함 (취소)
+                fKeyHoldTimer = 0f;
+                fKeyImage.fillAmount = 1f;
+            }
+        }
+        else
+        {
+            // 영역을 벗어난 경우에도 초기화만
+            fKeyHoldTimer = 0f;
+            fKeyImage.fillAmount = 1f;
+        }
+    }
+
+    public void GetItem()
     {
         switch (itemID)
         {
             case 0: //#. DropItem
-                if (PlayerUIManager.instace.totalGold >= itemData.price)
+                if (PlayerManager.instace.totalGold >= itemData.price)
                 {
-                    PlayerUIManager.instace.totalGold -= itemData.price;
+                    PlayerManager.instace.totalGold -= itemData.price;
                     PlayerInventory.instance.AddItem(itemData);
 
                     Debug.Log($"{itemData.itemName} 구매 완료!");
@@ -82,10 +151,20 @@ public class Item : MonoBehaviour
             case 1: //#. BoxItem
                 PlayerInventory.instance.AddItem(itemData);
                 Debug.Log($"{itemData.itemName} 구매 완료!");
-                GameObject[] items = GameObject.FindGameObjectsWithTag("BoxItem");
-                foreach (GameObject item in items) 
-                    Destroy(item); // 보기 3개중 선택하면 아이템 제거
+                DestroyItem(); // 보기 3개중 선택하면 아이템 제거
                 break;
         }
+    }
+
+    void DestroyItem()
+    {
+        GameObject[] items = GameObject.FindGameObjectsWithTag("BoxItem");
+        foreach (GameObject item in items)
+            Destroy(item);
+    }
+
+    void CollEnable()
+    {
+        coll.enabled = true;
     }
 }

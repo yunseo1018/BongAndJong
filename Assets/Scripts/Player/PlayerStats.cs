@@ -60,12 +60,12 @@ public class PlayerStats : ScriptableObject
         totalMoveSpeed = baseMoveSpeed * moveSpeedMultiplier;
 
         // 체력/스택 UI 적용
-        int diff = totalHealth - PlayerUIManager.instace.playerHP.maxHealth;
+        int diff = totalHealth - PlayerManager.instace.playerHP.maxHealth;
         if (diff > 0)
-            PlayerUIManager.instace.playerHP.IncreaseMaxHealth(diff);
+            PlayerManager.instace.playerHP.IncreaseMaxHealth(diff);
         else if(diff < 0)
-            PlayerUIManager.instace.playerHP.DecreaseMaxHealth(-diff);
+            PlayerManager.instace.playerHP.DecreaseMaxHealth(-diff);
 
-        PlayerUIManager.instace.stackHP.maxStackHP = totalStackLimit;
+        PlayerManager.instace.stackHP.maxStackHP = totalStackLimit;
     }
 }

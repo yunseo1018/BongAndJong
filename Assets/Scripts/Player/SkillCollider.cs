@@ -38,7 +38,7 @@ public class SkillCollider : MonoBehaviour
         //int finalDmg = damge + totalAttack;
 
         //Debug.Log($"Skill BaseDamage: {damge}, TotalAttack: {totalAttack}, FinalDamage: {finalDmg}");
-        var stats = PlayerUIManager.instace.playerStats;
+        var stats = PlayerManager.instace.playerStats;
 
         float ratio = stats.attackMultiplier;
         int finalDmg = Mathf.RoundToInt(damge * ratio);

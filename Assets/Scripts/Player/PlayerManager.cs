@@ -4,9 +4,9 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 
-public class PlayerUIManager : MonoBehaviour
+public class PlayerManager : MonoBehaviour
 {
-    public static PlayerUIManager instace;
+    public static PlayerManager instace;
 
     [Header("Scripts")]
     public PlayerStats playerStats;
@@ -163,6 +163,7 @@ public class PlayerUIManager : MonoBehaviour
         totalGold += goldValue;
         goldText.text = totalGold.ToString() ;
     }
+    
 
     //#. 전체 UI 업데이트
     public void UpdateAllUI()
@@ -179,6 +180,30 @@ public class PlayerUIManager : MonoBehaviour
 
         // 골드 텍스트
         goldText.text = totalGold.ToString();
+    }
+
+    //#. 아이템별 가격에 맞게 판매하기
+    public void ItemSell(ItemData data)
+    {
+        int sellPrice = 0;
+
+        switch (data.tier)
+        {
+            case ItemTier.일반:
+                sellPrice = 350;
+                break;
+            case ItemTier.희귀:
+                sellPrice = 422;
+                break;
+            case ItemTier.전설:
+                sellPrice = 545;
+                break;
+            case ItemTier.고대:
+                sellPrice = 700;
+                break;
+        }
+
+        UpdateGlodUI(sellPrice);
     }
 
     public void Replay()

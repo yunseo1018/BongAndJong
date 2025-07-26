@@ -118,6 +118,7 @@ public class CompensationBox : MonoBehaviour
             // 3. 해당 오브젝트에 ItemData 적용
             Item item = itemObj.GetComponent<Item>();
             item.itemData = dropList[i];
+            item.itemIndex = i;
 
             //4. 아이템 상자에서 튀어나오는 연출 
             StartCoroutine(MoveWithArc(itemObj.transform, start, end, 1.2f, 1f));
@@ -138,7 +139,6 @@ public class CompensationBox : MonoBehaviour
             elapsed += Time.deltaTime;
             yield return null;
         }
-
         obj.position = end;
 
         Rigidbody2D rb = obj.GetComponent<Rigidbody2D>();

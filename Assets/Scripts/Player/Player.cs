@@ -275,6 +275,6 @@ public class Player : MonoBehaviour
     //#. 다시 시작 
     void Reset()
     {
-        PlayerUIManager.instace.Replay();
+        PlayerManager.instace.Replay();
     }
 }

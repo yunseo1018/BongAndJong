@@ -8,7 +8,7 @@ public class StackManager : MonoBehaviour
 
     void Start()
     {
-        PlayerUIManager.instace.UpdateStackHpUI();
+        PlayerManager.instace.UpdateStackHpUI();
     }
     
     void Update()
@@ -20,28 +20,28 @@ public class StackManager : MonoBehaviour
     {
         currentStackHP += 20;
         currentStackHP = Mathf.Clamp(currentStackHP, 0, maxStackHP);
-        PlayerUIManager.instace.UpdateStackHpUI();
+        PlayerManager.instace.UpdateStackHpUI();
     }
 
     public void Paring()
     {
         currentStackHP += 20;
         currentStackHP = Mathf.Clamp(currentStackHP, 0, maxStackHP);
-        PlayerUIManager.instace.UpdateStackHpUI();
+        PlayerManager.instace.UpdateStackHpUI();
     }
 
     public void Kill()
     {
         currentStackHP += 10;
         currentStackHP = Mathf.Clamp(currentStackHP, 0, maxStackHP);
-        PlayerUIManager.instace.UpdateStackHpUI();
+        PlayerManager.instace.UpdateStackHpUI();
     }
 
     public void Boom()
     {
         currentStackHP -= 25;
         currentStackHP = Mathf.Clamp(currentStackHP, 0, maxStackHP);
-        PlayerUIManager.instace.UpdateStackHpUI();
+        PlayerManager.instace.UpdateStackHpUI();
     }
 
     //#. 최대 스택 증가
@@ -50,7 +50,7 @@ public class StackManager : MonoBehaviour
         maxStackHP += amount;
         currentStackHP += amount;
         currentStackHP = Mathf.Clamp(currentStackHP, 0, maxStackHP);
-        PlayerUIManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instace.UpdatePlayerHpUI();
     }
 
     //테스트

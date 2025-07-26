@@ -15,7 +15,7 @@ public class PlayerHP : MonoBehaviour
     {
         maxHealth = baseMaxHealth;
         currentHealth = maxHealth;
-        PlayerUIManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instace.UpdatePlayerHpUI();
     }
 
     //#. 데미지 처리
@@ -39,7 +39,7 @@ public class PlayerHP : MonoBehaviour
         currentHealth -= intDamage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
-        PlayerUIManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instace.UpdatePlayerHpUI();
         ShowDamageText_OnPlayer(intDamage);
 
         if (currentHealth <= 0 )
@@ -55,7 +55,7 @@ public class PlayerHP : MonoBehaviour
 
         currentHealth += amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        PlayerUIManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instace.UpdatePlayerHpUI();
     }
 
     //#. 최대 체력 증가
@@ -66,7 +66,7 @@ public class PlayerHP : MonoBehaviour
         maxHealth += amount;
         currentHealth += amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        PlayerUIManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instace.UpdatePlayerHpUI();
     }
 
     //#. 최대 체력 감소
@@ -78,7 +78,7 @@ public class PlayerHP : MonoBehaviour
         currentHealth -= amount;
         maxHealth = Mathf.Max(1, maxHealth);
         currentHealth = Mathf.Min(currentHealth, maxHealth);
-        PlayerUIManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instace.UpdatePlayerHpUI();
     }
     
     //#. 사망

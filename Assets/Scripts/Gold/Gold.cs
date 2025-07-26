@@ -79,7 +79,7 @@ public class Gold : MonoBehaviour
     void GiveGold()
     {
         int goldValue = Random.Range(goldMinValue, goldMaxValue);
-        PlayerUIManager.instace.UpdateGlodUI(goldValue);
+        PlayerManager.instace.UpdateGlodUI(goldValue);
     }
 
     IEnumerator DelayCollider()

@@ -94,7 +94,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7831417262734313533}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -174,3 +174,8 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: fe77df1737d24184bb630005ebb9b88a, type: 2}
   isPlayerInRange: 0
   itemID: 1
+  coll: {fileID: 0}
+  fKeyImage: {fileID: 0}
+  fKeyHoldTimer: 0
+  HoldTime: 3
+  itemIndex: 0

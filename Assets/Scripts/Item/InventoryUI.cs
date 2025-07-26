@@ -20,7 +20,7 @@ public class InventoryUI : MonoBehaviour
     public Text itemDescText;
     public Text itemEffectText;
     public Text itemTierText;
-    public Text dropHintText;
+    public Text itemDestroyText;
     public GameObject dropPanel;
 
     [Header("드랍 관련")]
@@ -34,6 +34,7 @@ public class InventoryUI : MonoBehaviour
     
     private int currentIndex = 0;
     private int rowSize = 3;
+    private int sellPrice = 0;
 
     void Awake()
     {
@@ -139,6 +140,7 @@ public class InventoryUI : MonoBehaviour
     // 현재 선택된 아이템 정보(슬롯에 아이템이 있을때)
     void UpdateDetail(ItemData item)
     {
+        sellPrice = ItemNPC.npcItem.ItemSellText(item); // 아이템 판매 가격 가져오기
         selectedSlotIcon.sprite = item.icon;
         selectedSlotIcon.color = (item.icon != null) ? Color.white : new Color(1, 1, 1, 0.3f);
 
@@ -146,7 +148,7 @@ public class InventoryUI : MonoBehaviour
         itemDescText.text = item.description;
         itemEffectText.text = item.effect;
         itemTierText.text = item.tier.ToString(); // 등급: 일반, 희귀, 전설, ...
-        //dropHintText.text = "내려놓기";
+        itemDestroyText.text = $"파괴하기 ($ {sellPrice})";
         dropPanel.SetActive(true);
     }
 
@@ -159,7 +161,7 @@ public class InventoryUI : MonoBehaviour
         itemDescText.text = "";
         itemEffectText.text = "";
         itemTierText.text = "";
-        //dropHintText.text = "";
+        itemDestroyText.text = "";
         dropPanel.SetActive(false);
     }
 
@@ -185,19 +187,22 @@ public class InventoryUI : MonoBehaviour
         if (PlayerInventory.instance.items.Count <= currentIndex) return;
 
         ItemData itemToDrop = PlayerInventory.instance.items[currentIndex];
-
+        
+        PlayerManager.instace.ItemSell(itemToDrop); // 아이템 판매하기
+        
+        // #. 아래 주석들 나중에 인벤토리 9개 꽉찼을때 아이템 교체할때 사용하깇
         // 드랍 위치: 플레이어 앞
-        Vector3 dropPos = playerTransform.position + new Vector3(0f, 0.3f, 0f);
+        //Vector3 dropPos = playerTransform.position + new Vector3(0f, 0.3f, 0f);
 
-        // 프리팹 생성 후 정보 전달
-        GameObject drop = Instantiate(droppedItemPrefab, dropPos, Quaternion.identity);
-        drop.GetComponent<Item>().itemData = itemToDrop;
+        //// 프리팹 생성 후 정보 전달
+        //GameObject drop = Instantiate(droppedItemPrefab, dropPos, Quaternion.identity);
+        //drop.GetComponent<Item>().itemData = itemToDrop;
 
         // 인벤토리에서 제거
         PlayerInventory.instance.items.RemoveAt(currentIndex);
 
         // UI 갱신(체력, 스택 최대량 등등..)
-        PlayerUIManager.instace.playerStats.ApplyItemStats(PlayerInventory.instance.items);
+        PlayerManager.instace.playerStats.ApplyItemStats(PlayerInventory.instance.items);
 
         // 인벤토리 갱신 (자동 정렬)
         UpdateInventoryDisplay(PlayerInventory.instance.items);

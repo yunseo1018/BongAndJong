@@ -13793,7 +13793,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 179.95953, y: -30.740997}
+  m_AnchoredPosition: {x: 179.95947, y: -30.740997}
   m_SizeDelta: {x: 251.0649, y: 61.482}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1910562266
@@ -14941,34 +14941,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ItemBox
       objectReference: {fileID: 0}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemPrefab
-      value: 
-      objectReference: {fileID: 7831417262734313533, guid: dc98e5a6eae9c99479eb6cd0529bfddc, type: 3}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemDatas.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemDatas.Array.data[0]
-      value: 
-      objectReference: {fileID: 11400000, guid: fe77df1737d24184bb630005ebb9b88a, type: 2}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemDatas.Array.data[1]
-      value: 
-      objectReference: {fileID: 11400000, guid: 5910a299b203bbf4db5119671dadab61, type: 2}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemDatas.Array.data[2]
-      value: 
-      objectReference: {fileID: 11400000, guid: 6e8f80fbec5a6b948bbe160e3a61663e, type: 2}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemDatas.Array.data[3]
-      value: 
-      objectReference: {fileID: 11400000, guid: 96942976ddb8fe04787923c8b7082a71, type: 2}
-    - target: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
-      propertyPath: itemDatas.Array.data[4]
-      value: 
-      objectReference: {fileID: 11400000, guid: 85545783b983a564992483277e2aa48c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

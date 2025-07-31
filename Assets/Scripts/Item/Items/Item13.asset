@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe07878a2f9470449f31e7ed9e35bee, type: 3}
   m_Name: Item13
   m_EditorClassIdentifier: 
-  itmeId: 13
-  itemName: "\uC800\uC8FC\uC778\uD615"
-  icon: {fileID: -260900654, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
-  description: "\uC99D\uC624\uC640 \uBCF5\uC218\uAC00 \uB2F4\uAE34 \uC800\uC8FC \uC778\uD615"
+  itmeId: 12
+  itemName: "\uB2E4\uBB38\uCC9C\uC655"
+  icon: {fileID: 137801087, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
+  description: "\uC0AC\uCC9C\uC655\uC911 \uBD81\uBC29\uC744 \uC9C0\uD0A4\uB294 \uB2E4\uBB38\uCC9C\uC655\uC758
+    \uD798\uC774 \uAE43\uB4E0 \uC778\uD615"
   effect: "\uB9C8\uBC95\uB825 10% \uC99D\uAC00"
   tier: 3
   price: 1500

@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe07878a2f9470449f31e7ed9e35bee, type: 3}
   m_Name: Item1
   m_EditorClassIdentifier: 
-  itmeId: 1
-  itemName: "\uB204\uAD70\uAC00\uC758 \uC9C0\uD321\uC774"
-  icon: {fileID: 100070139, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
-  description: "\uB208\uACFC \uB538\uC744 \uC783\uC740 \uC0AC\uB78C\uC774 \uC4F0\uB358
-    \uC9C0\uD321\uC774"
-  effect: "\uACF5\uACA9\uB825 20% \uC0C1\uC2B9"
+  itmeId: 0
+  itemName: "\uCCAD\uB8E1 \uC5EC\uC758\uC8FC"
+  icon: {fileID: -1919000318, guid: 9b54f2a45814ddc41ad0eb0ce677d669, type: 3}
+  description: "\uCCAD\uB8E1\uC758 \uAE30\uC6B4\uC774 \uAE43\uB4E0 \uC5EC\uC758\uC8FC.
+    \uBC88\uAC1C\uC758 \uD798\uC744 \uB2E4\uB8EC\uB2E4"
+  effect: "\uCE58\uBA85\uD0C0 10%, 2%\uD655\uB960\uB85C \uAC10\uC804"
   tier: 0
   price: 250
-  synergyTypes: 00000000
+  synergyTypes: 0000000006000000
   stat:
     attackPower: 0.2
     critChance: 0

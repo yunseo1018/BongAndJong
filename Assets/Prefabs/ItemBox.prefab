@@ -169,6 +169,7 @@ MonoBehaviour:
   showPos: {x: -0.1, y: -1.5, z: 0}
   isOpen: 0
   isUse: 0
+  goldPooler: {fileID: 0}
   tossForceMin: 3
   tossForceMax: 5
   itemPrefab: {fileID: 7831417262734313533, guid: dc98e5a6eae9c99479eb6cd0529bfddc, type: 3}
@@ -224,4 +225,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d7b28b3231f2caa428bc9d392bd4358b, type: 2}
   - {fileID: 11400000, guid: 52b966005b75dcc499d4d3e3b7ce6785, type: 2}
   - {fileID: 11400000, guid: 3e83252a0f589e2449a7d9351a25e8c9, type: 2}
+  - {fileID: 11400000, guid: 1552cc33c4cad0c44b3c6d44850e1c42, type: 2}
   dropSpacing: 1.5

@@ -138,7 +138,7 @@ public class Item : MonoBehaviour
                 if (PlayerManager.instace.totalGold >= itemData.price)
                 {
                     PlayerManager.instace.totalGold -= itemData.price;
-                    PlayerInventory.instance.AddItem(itemData);
+                    PlayerManager.instace.playerInventory.AddItem(itemData);
 
                     Debug.Log($"{itemData.itemName} 구매 완료!");
                     Destroy(gameObject); // 아이템 제거
@@ -149,7 +149,7 @@ public class Item : MonoBehaviour
                 }
                 break;
             case 1: //#. BoxItem
-                PlayerInventory.instance.AddItem(itemData);
+                PlayerManager.instace.playerInventory.AddItem(itemData);
                 Debug.Log($"{itemData.itemName} 구매 완료!");
                 DestroyItem(); // 보기 3개중 선택하면 아이템 제거
                 break;

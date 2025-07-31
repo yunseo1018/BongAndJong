@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerHP : MonoBehaviour
 {
-    public DamgePoupPool damgePool;
+    public DamagePopupPooler damgePool;
 
     [Header("Player Health")]
     public int baseMaxHealth = 100; //Basic HP
@@ -25,7 +25,7 @@ public class PlayerHP : MonoBehaviour
 
         // 방어력 누적 계산
         float defense = 0f;
-        foreach (var item in PlayerInventory.instance.items)
+        foreach (var item in PlayerManager.instace.playerInventory.items)
         {
             if (item.stat != null)
                 defense += item.stat.defense;

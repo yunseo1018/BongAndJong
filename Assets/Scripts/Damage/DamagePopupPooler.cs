@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DamgePoupPool : MonoBehaviour
+public class DamagePopupPooler : MonoBehaviour
 {
     public GameObject popupPrefab;
     public int poolSize = 20;

@@ -8,34 +8,40 @@ public class PlayerManager : MonoBehaviour
 {
     public static PlayerManager instace;
 
-    [Header("Scripts")]
+    [Header("# Scripts")]
     public PlayerStats playerStats;
     public UpgradeProgression progression;
     public PlayerHP playerHP;
     public StackManager stackHP;
+    public PlayerInventory playerInventory;
     public Gold gold;
 
-    [Header("UI")]
+    [Header("# Pool")]
+    public GoldPooler goldPooler;
+    public BulletPooler bulletPooler;
+    public DamagePopupPooler dmgPopupPooler;
+
+    [Header("# UI")]
     public Slider hpBar;
     public Slider stackHpBar;
     public Text hpText;
     public Text stackHpText;
     public Text goldText;
 
-    [Header("레벨업 설정")]
+    [Header("# 레벨업 설정")]
     public int maxLevel = 5;
     public int baseHealth = 100;
     public int baseAttack = 10;
     public int baseStack = 100;
     public float baseSpeed = 5f;
 
-    [Header("레벨업 증가값")]
+    [Header("# 레벨업 증가값")]
     public int healthIncrement = 10;
     public float attackIncrement = 0.05f;  // 5%
     public int stackIncrement = 10;
     public float speedIncrement = 0.02f;
 
-    [Header("현재 업그레이드 레벨")]
+    [Header("# 현재 업그레이드 레벨")]
     [Range(1, 5)] public int healthLevel = 1;
     [Range(1, 5)] public int attackLevel = 1;
     [Range(1, 5)] public int speedLevel = 1;
@@ -65,7 +71,7 @@ public class PlayerManager : MonoBehaviour
     // 공통 함수 초기화
     public void ApplyAllStats()
     {
-        var inv = PlayerInventory.instance.items;
+        var inv = playerInventory.items;
 
         // 상점 업그레이드 기반 스탯 계산
         playerStats.baseHealth = baseHealth + healthIncrement * (healthLevel - 1);

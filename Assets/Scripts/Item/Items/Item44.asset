@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe07878a2f9470449f31e7ed9e35bee, type: 3}
   m_Name: Item44
   m_EditorClassIdentifier: 
-  itmeId: 44
-  itemName: "\uC800\uC8FC\uC778\uD615"
-  icon: {fileID: -260900654, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
-  description: "\uC99D\uC624\uC640 \uBCF5\uC218\uAC00 \uB2F4\uAE34 \uC800\uC8FC \uC778\uD615"
-  effect: "\uB9C8\uBC95\uB825 10% \uC99D\uAC00"
+  itmeId: 43
+  itemName: "\uCCAD\uB3D9\uAC70\uC6B8"
+  icon: {fileID: -1255068621, guid: eb6af59fc05626346b78250b582a37ba, type: 3}
+  description: "\uD558\uB298\uC5D0\uC11C \uB0B4\uB9B0 \uAC70\uC6B8"
+  effect: 
   tier: 3
   price: 1500
   synergyTypes: 

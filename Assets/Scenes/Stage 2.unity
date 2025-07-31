@@ -1597,7 +1597,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 342340041}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c22d5e2f06739b4dac0fbc0eadf2645, type: 3}
+  m_Script: {fileID: 11500000, guid: 02e498f850d39a547a2119a0afbb3142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   popupPrefab: {fileID: 4455705193483513014, guid: 36c2c388eb5081f4caafc57f598a1607, type: 3}
@@ -14751,7 +14751,11 @@ MonoBehaviour:
   progression: {fileID: 11400000, guid: d48bfeafc76635b47b69ef5b31015e79, type: 2}
   playerHP: {fileID: 2072490191}
   stackHP: {fileID: 2100807660}
+  playerInventory: {fileID: 434769771}
   gold: {fileID: 5238534783374921238, guid: 9ec381856bd912a42929e2324a6c5031, type: 3}
+  goldPooler: {fileID: 2021002400}
+  bulletPooler: {fileID: 1370688009}
+  dmgPopupPooler: {fileID: 342340043}
   hpBar: {fileID: 1936288299}
   stackHpBar: {fileID: 505687144}
   hpText: {fileID: 1498047624}

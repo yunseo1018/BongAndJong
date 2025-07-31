@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class BulletPooler : MonoBehaviour
 {
-    public static BulletPooler instance {  get; private set; }
-
     [Header("Settings")]
     public GameObject bulletPrefab;
     public int initialPoolSize = 8;
@@ -14,14 +12,6 @@ public class BulletPooler : MonoBehaviour
 
     void Awake()
     {
-        if(instance == null) instance = this;
-        else
-        {
-            Destroy(instance);
-            return;
-        }
-
-
         for(int  i = 0; i < initialPoolSize; i++)
         {
             var go = Instantiate(bulletPrefab, transform);

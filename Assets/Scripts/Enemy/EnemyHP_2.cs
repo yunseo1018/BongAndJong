@@ -8,7 +8,7 @@ public class EnemyHP_2 : MonoBehaviour
     [Header("Scripts")]
     public StackManager addStack;
     public EnemyLongDistanceAI enemyLongAI;
-    public DamgePoupPool popupPool;
+    public DamagePopupPooler popupPool;
 
     [Header("Ã¼·Â¹Ù UI")]
     public Slider enemyHpBar;

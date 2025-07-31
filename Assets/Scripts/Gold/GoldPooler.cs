@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class GoldPooler : MonoBehaviour
 {
-    public static GoldPooler instance { get; private set; }
-
     [Header("Pool Settings")]
     public GameObject goldPrefab;
     public int initialPoolSize = 20;
@@ -16,13 +14,6 @@ public class GoldPooler : MonoBehaviour
 
     void Awake()
     {
-        if (instance == null) instance = this;
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
-
         // 2) 풀 미리 생성 (Prewarm)
         for (int i = 0; i < initialPoolSize; i++)
         {

@@ -6,17 +6,18 @@ public class CompensationBox : MonoBehaviour
 {
     Animator animator;
 
-    [Header("Setting")]
+    [Header("# Setting")]
     public string boxName;
     public Vector3 showPos;
     public bool isOpen = false;
     public bool isUse = false;
 
-    [Header("Gold")]
+    [Header("# Gold")]
+    public GoldPooler goldPooler;
     [SerializeField] private float tossForceMin = 3f;   // ÃÖ¼Ò Æ¢¾î¿À¸£´Â Èû
     [SerializeField] private float tossForceMax = 5f;   // ÃÖ´ë Æ¢¾î¿À¸£´Â Èû
 
-    [Header("Item")]
+    [Header("# Item")]
     [SerializeField] private GameObject itemPrefab;
     [SerializeField] private ItemData[] itemDatas;
     [SerializeField] private float dropSpacing = 1.5f;
@@ -88,7 +89,7 @@ public class CompensationBox : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // Ç®¿¡¼­ ²¨³»°í À§Ä¡¡¤Èû ¼³Á¤
-            GoldPooler.instance.Spawn(transform.position, dir * force);
+            PlayerManager.instace.goldPooler.Spawn(transform.position, dir * force);
         }
     }
 

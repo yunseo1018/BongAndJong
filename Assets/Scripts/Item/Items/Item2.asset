@@ -12,14 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe07878a2f9470449f31e7ed9e35bee, type: 3}
   m_Name: Item2
   m_EditorClassIdentifier: 
-  itmeId: 2
-  itemName: "\uD558\uD68C\uD0C8"
-  icon: {fileID: 134507111, guid: eb6af59fc05626346b78250b582a37ba, type: 3}
-  description: "\uC6C3\uC73C\uBA74 \uBCF5\uC774 \uC640\uC694"
-  effect: "\uCCB4\uB825 30 \uC99D\uAC00"
+  itmeId: 1
+  itemName: "\uC8FC\uC791 \uAE43\uD138"
+  icon: {fileID: 1822113852, guid: 9b54f2a45814ddc41ad0eb0ce677d669, type: 3}
+  description: "\uC8FC\uC791\uC758 \uAE30\uC6B4\uC774 \uAE43\uB4E0 \uAE43\uD138.
+    \uBD88\uC758 \uD798\uC744 \uB2E4\uB8EC\uB2E4"
+  effect: "\uBB3C\uB9AC\uACF5\uACA9\uB825 20% 2\uD655\uB960\uB85C \uD654\uC0C1"
   tier: 1
   price: 300
-  synergyTypes: 0a000000
+  synergyTypes: 0000000001000000
   stat:
     attackPower: 0
     critChance: 0

@@ -4,18 +4,8 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
-    public static PlayerInventory instance;
-
     public List<ItemData> items = new List<ItemData>();
     public int maxSlots = 9;
-
-    void Awake()
-    {
-        if (instance == null)
-            instance = this;
-        else
-            Destroy(gameObject);
-    }
 
     // #. æ∆¿Ã≈€ ∏‘±‚
     public bool AddItem(ItemData newItem)

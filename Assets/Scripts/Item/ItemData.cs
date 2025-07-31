@@ -25,8 +25,8 @@ public class ItemData : ScriptableObject
     public string itmeId;
     public string itemName;
     public Sprite icon;
-    public string description;
-    public string effect;
+    [TextArea] public string description;
+    [TextArea] public string effect;
     public ItemTier tier;
     public int price;
 

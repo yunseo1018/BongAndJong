@@ -52,7 +52,7 @@ public class Gold : MonoBehaviour
 
         //#. 랜덤 골드 생성 
         GiveGold();
-        GoldPooler.instance.ReturnToPool(gameObject);
+        PlayerManager.instace.goldPooler.ReturnToPool(gameObject);
     }
 
     //#. 플레이어랑 거리가 멀어졌을때. 할지 시간으로 할지 고민중
@@ -70,7 +70,7 @@ public class Gold : MonoBehaviour
         {
             //#. 랜덤 골드 생성 
             GiveGold();
-            GoldPooler.instance.ReturnToPool(gameObject);
+            PlayerManager.instace.goldPooler.ReturnToPool(gameObject);
         }
     }
 

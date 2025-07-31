@@ -49,11 +49,10 @@ public class InventoryUI : MonoBehaviour
         currentIndex = 0;
         MoveSelector();
 
-        if (PlayerInventory.instance != null &&
-            PlayerInventory.instance.items != null &&
-            PlayerInventory.instance.items.Count > 0)
+        if (PlayerManager.instace.playerInventory.items != null &&
+            PlayerManager.instace.playerInventory.items.Count > 0)
         {
-            UpdateDetail(PlayerInventory.instance.items[0]);
+            UpdateDetail(PlayerManager.instace.playerInventory.items[0]);
         }
         else
         {
@@ -80,7 +79,7 @@ public class InventoryUI : MonoBehaviour
             fKeyFillImage.fillAmount = fKeyHoldTime / holdThreshold; // 게이지 UI 업데이트
 
             // ItemDrop
-            if (fKeyHoldTime >= holdThreshold && PlayerInventory.instance.items.Count > currentIndex)
+            if (fKeyHoldTime >= holdThreshold && PlayerManager.instace.playerInventory.items.Count > currentIndex)
             {
                 DropCurrentItem();
                 fKeyHoldTime = 0f;
@@ -124,8 +123,8 @@ public class InventoryUI : MonoBehaviour
         {
             MoveSelector();
 
-            if (PlayerInventory.instance.items.Count > currentIndex)
-                UpdateDetail(PlayerInventory.instance.items[currentIndex]);
+            if (PlayerManager.instace.playerInventory.items.Count > currentIndex)
+                UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
             else
                 ClearDetail();
         }
@@ -184,12 +183,12 @@ public class InventoryUI : MonoBehaviour
     // 현재 선택된 아이템을 플레이어 위치에 드랍
     void DropCurrentItem()
     {
-        if (PlayerInventory.instance.items.Count <= currentIndex) return;
+        if (PlayerManager.instace.playerInventory.items.Count <= currentIndex) return;
 
-        ItemData itemToDrop = PlayerInventory.instance.items[currentIndex];
+        ItemData itemToDrop = PlayerManager.instace.playerInventory.items[currentIndex];
         
         PlayerManager.instace.ItemSell(itemToDrop); // 아이템 판매하기
-        
+
         // #. 아래 주석들 나중에 인벤토리 9개 꽉찼을때 아이템 교체할때 사용하깇
         // 드랍 위치: 플레이어 앞
         //Vector3 dropPos = playerTransform.position + new Vector3(0f, 0.3f, 0f);
@@ -199,13 +198,13 @@ public class InventoryUI : MonoBehaviour
         //drop.GetComponent<Item>().itemData = itemToDrop;
 
         // 인벤토리에서 제거
-        PlayerInventory.instance.items.RemoveAt(currentIndex);
+        PlayerManager.instace.playerInventory.items.RemoveAt(currentIndex);
 
         // UI 갱신(체력, 스택 최대량 등등..)
-        PlayerManager.instace.playerStats.ApplyItemStats(PlayerInventory.instance.items);
+        PlayerManager.instace.playerStats.ApplyItemStats(PlayerManager.instace.playerInventory.items);
 
         // 인벤토리 갱신 (자동 정렬)
-        UpdateInventoryDisplay(PlayerInventory.instance.items);
+        UpdateInventoryDisplay(PlayerManager.instace.playerInventory.items);
 
     }
 
@@ -224,11 +223,10 @@ public class InventoryUI : MonoBehaviour
                 currentIndex = 0;
                 MoveSelector();
 
-                if (PlayerInventory.instance != null &&
-                    PlayerInventory.instance.items != null &&
-                    PlayerInventory.instance.items.Count > 0)
+                if (PlayerManager.instace.playerInventory.items != null &&
+                    PlayerManager.instace.playerInventory.items.Count > 0)
                 {
-                    UpdateDetail(PlayerInventory.instance.items[currentIndex]);
+                    UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
                 }
                 else
                 {
@@ -241,6 +239,4 @@ public class InventoryUI : MonoBehaviour
             }
         }
     }
-
-
 }

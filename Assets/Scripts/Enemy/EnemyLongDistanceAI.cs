@@ -331,7 +331,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
             float lifeTime = projectileRange / projectileSpeed;
 
             // 풀에서 꺼내서 발사
-            BulletPooler.instance.SpawnBullet(origin, fireDirection, projectileSpeed, lifeTime);
+            PlayerManager.instace.bulletPooler.SpawnBullet(origin, fireDirection, projectileSpeed, lifeTime);
 
             // 레이저 끄기 & 쿨타임 시작
             laser.enabled = false;
@@ -375,7 +375,7 @@ public class EnemyLongDistanceAI : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            GoldPooler.instance.Spawn(transform.position, dir * force);
+            PlayerManager.instace.goldPooler.Spawn(transform.position, dir * force);
         }
     }
 

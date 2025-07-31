@@ -12,7 +12,7 @@ public class DamgePopup : MonoBehaviour
     private Vector3 velocity;
     private Text damgeText;
     private Color textColor;
-    private DamgePoupPool pool;
+    private DamagePopupPooler pool;
 
     void Awake()
     {   
@@ -20,7 +20,7 @@ public class DamgePopup : MonoBehaviour
         textColor = damgeText.color;
     }
 
-    public void Setup(int damge, Vector3 spawnPosition, DamgePoupPool poolRef, Color textCol)
+    public void Setup(int damge, Vector3 spawnPosition, DamagePopupPooler poolRef, Color textCol)
     {
         this.pool = poolRef;
         damgeText.text = damge.ToString();

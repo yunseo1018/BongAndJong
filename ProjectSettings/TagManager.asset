@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - Enemy_2
   - BoxItem
+  - EnemyAttack
   layers:
   - Default
   - TransparentFX

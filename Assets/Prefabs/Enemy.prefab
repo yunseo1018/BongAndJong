@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7031582472886797918}
   m_Layer: 13
   m_Name: Attack
-  m_TagString: Untagged
+  m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 5438481002734983147}
   - component: {fileID: 721778161094459362}
   - component: {fileID: 5998491248559799361}
+  - component: {fileID: 8781380942865739906}
   m_Layer: 12
   m_Name: Special_Attack
   m_TagString: Untagged
@@ -111,8 +112,88 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb90ccf1b275a354ca0011103b78cfbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skill_ID: 1
   damge: 15
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 11400000, guid: 3248379f26f45a945924a38bcd881ae4, type: 2}
+--- !u!114 &8781380942865739906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2245352300112737415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34a44e12871bd749848e3eecfb642c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &3504269536423447285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4874020032024042871}
+  - component: {fileID: 82926589717567032}
+  m_Layer: 12
+  m_Name: Success
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4874020032024042871
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3504269536423447285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6932611306105665954}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &82926589717567032
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3504269536423447285}
+  m_Enabled: 0
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 5.5
 --- !u!1 &4094472235447091548
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,6 +205,7 @@ GameObject:
   - component: {fileID: 6932611306105665954}
   - component: {fileID: 3591570301410589102}
   - component: {fileID: 5600423321014425258}
+  - component: {fileID: 7957545952138511086}
   m_Layer: 12
   m_Name: Paring
   m_TagString: Untagged
@@ -143,7 +225,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4874020032024042871}
   m_Father: {fileID: 4614057648472889258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &3591570301410589102
@@ -178,9 +261,9 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.034698844, y: 0}
+  m_Offset: {x: -0.04154885, y: 0}
   serializedVersion: 2
-  m_Radius: 1.3043834
+  m_Radius: 1.4568788
 --- !u!114 &5600423321014425258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,8 +276,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb90ccf1b275a354ca0011103b78cfbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skill_ID: 1
   damge: 8
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 11400000, guid: 3248379f26f45a945924a38bcd881ae4, type: 2}
+--- !u!114 &7957545952138511086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4094472235447091548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fbc57a29cf057e4e9f084fb695b368d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coll: {fileID: 0}
 --- !u!1 &4427776293255837987
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,6 +303,7 @@ GameObject:
   - component: {fileID: 5981924202071787091}
   - component: {fileID: 7561186716532926110}
   - component: {fileID: 913561996429619091}
+  - component: {fileID: 2491997061482149269}
   m_Layer: 12
   m_Name: Attack
   m_TagString: Untagged
@@ -275,8 +373,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb90ccf1b275a354ca0011103b78cfbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skill_ID: 1
   damge: 5
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 11400000, guid: 3248379f26f45a945924a38bcd881ae4, type: 2}
+--- !u!114 &2491997061482149269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4427776293255837987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 988e80829fbefd74aa2eaa6ccd74d0fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4563425641860656783
 GameObject:
   m_ObjectHideFlags: 0
@@ -564,6 +675,6 @@ MonoBehaviour:
   - {fileID: 721778161094459362}
   skillDurations:
   - 0.5
-  - 1
+  - 0.5
   - 2
   useSkill: 1

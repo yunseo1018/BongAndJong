@@ -6,8 +6,6 @@ using static UnityEditor.Progress;
 
 public class ItemNPC : MonoBehaviour
 {
-    public static ItemNPC npcItem;
-
     [Header("NPC ÆÐ³Î")]
     [SerializeField] private RectTransform itemNpcPanel;
     [SerializeField] private Text itemName;
@@ -27,7 +25,6 @@ public class ItemNPC : MonoBehaviour
 
     void Awake()
     {
-        npcItem = this;
         itemNpcPanel.gameObject.SetActive(false);
     }
 

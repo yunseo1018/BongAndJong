@@ -46,6 +46,7 @@ public class PlayerSkill : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.E))
             {
+                animator.SetTrigger("isParrying");
                 Skill(1);//#. ÆÐ¸µ
             }
 

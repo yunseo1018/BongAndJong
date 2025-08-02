@@ -21,6 +21,10 @@ public class EnemyHP_1 : MonoBehaviour
     
     void Start()
     {
+        //√ ±‚»≠
+        addStack = PlayerManager.instace.stackHP;
+        popupPool = PlayerManager.instace.dmgPopupPooler;
+
         currentHealth = maxHealth;
         enemyHpBar.maxValue = maxHealth;
         enemyHpBar.value = maxHealth;

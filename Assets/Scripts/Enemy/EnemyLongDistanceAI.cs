@@ -77,6 +77,9 @@ public class EnemyLongDistanceAI : MonoBehaviour
 
     void Start()
     {
+        //초기화
+        player = PlayerManager.instace.playerHP.GetComponent<Transform>();
+        playerHP = PlayerManager.instace.playerHP;
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드

@@ -7,11 +7,13 @@ public class InventoryUI : MonoBehaviour
 {
     public static InventoryUI instance;
 
-    [Header("Panel")]
+    public ItemNPC itemNpc;
+
+    [Header("# Panel")]
     public GameObject inventoryPanel;
     [HideInInspector] public bool active = false;
 
-    [Header("아이템 UI 요소")]
+    [Header("# 아이템 UI 요소")]
     public RectTransform selector; // 선택 외곽선 이미지
     public List<RectTransform> itemSlots;
     public Image selectedSlotIcon;     // 오른쪽 큰 이미지
@@ -23,12 +25,16 @@ public class InventoryUI : MonoBehaviour
     public Text itemDestroyText;
     public GameObject dropPanel;
 
-    [Header("드랍 관련")]
+    [Header("# 아이템 삭제 관련")]
     public Image fKeyFillImage; // 드랍 게이지 UI 이미지
     public GameObject droppedItemPrefab; // 하나의 공용 프리팹
     public Transform playerTransform;    // 드랍 위치 기준
 
-    [Header("드랍 시간")]
+    [Header("# 아이템 교체 관련")]
+    public bool isReplaceMode = false;
+    private ItemData replaceItem;
+
+    [Header("# 드랍 시간")]
     private float fKeyHoldTime = 0f;     // F 키 누른 시간
     public float holdThreshold = 2f;     // 최소 누르는 시간 (초)
     
@@ -44,12 +50,13 @@ public class InventoryUI : MonoBehaviour
             Destroy(gameObject);
     }
 
-    void OnEnable()
+    void Start()
     {
         currentIndex = 0;
         MoveSelector();
 
-        if (PlayerManager.instace.playerInventory.items != null &&
+        if (PlayerManager.instace.playerInventory != null && 
+            PlayerManager.instace.playerInventory.items != null &&
             PlayerManager.instace.playerInventory.items.Count > 0)
         {
             UpdateDetail(PlayerManager.instace.playerInventory.items[0]);
@@ -66,10 +73,18 @@ public class InventoryUI : MonoBehaviour
 
         if (!active) return;
 
-        ItemDropButton();
-        Joystick();
+        if (PlayerManager.instace.playerInventory.isReplacing)
+        {
+            ReplaceInput();
+        }
+        else
+        {
+            ItemDropButton();
+            Joystick();
+        }
     }
 
+    // 아이템 삭제 및 팔기
     void ItemDropButton()
     {
         // F 키 길게 누르기 처리
@@ -92,6 +107,7 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    // 인벤토리 조이스틱
     void Joystick()
     {
         // 방향키 이동
@@ -139,7 +155,7 @@ public class InventoryUI : MonoBehaviour
     // 현재 선택된 아이템 정보(슬롯에 아이템이 있을때)
     void UpdateDetail(ItemData item)
     {
-        sellPrice = ItemNPC.npcItem.ItemSellText(item); // 아이템 판매 가격 가져오기
+        sellPrice = itemNpc.ItemSellText(item); // 아이템 판매 가격 가져오기
         selectedSlotIcon.sprite = item.icon;
         selectedSlotIcon.color = (item.icon != null) ? Color.white : new Color(1, 1, 1, 0.3f);
 
@@ -189,14 +205,6 @@ public class InventoryUI : MonoBehaviour
         
         PlayerManager.instace.ItemSell(itemToDrop); // 아이템 판매하기
 
-        // #. 아래 주석들 나중에 인벤토리 9개 꽉찼을때 아이템 교체할때 사용하깇
-        // 드랍 위치: 플레이어 앞
-        //Vector3 dropPos = playerTransform.position + new Vector3(0f, 0.3f, 0f);
-
-        //// 프리팹 생성 후 정보 전달
-        //GameObject drop = Instantiate(droppedItemPrefab, dropPos, Quaternion.identity);
-        //drop.GetComponent<Item>().itemData = itemToDrop;
-
         // 인벤토리에서 제거
         PlayerManager.instace.playerInventory.items.RemoveAt(currentIndex);
 
@@ -237,6 +245,43 @@ public class InventoryUI : MonoBehaviour
             {
                 Time.timeScale = 1f;
             }
+        }
+    }
+
+    public void ShowInventoryReplaceMode(ItemData newItem)
+    {
+        active = true;
+        inventoryPanel.SetActive(active);
+        Time.timeScale = 0f;
+        replaceItem = newItem;
+        currentIndex = 0;
+        MoveSelector();
+        UpdateDetail(replaceItem);
+    }
+
+    public void HideInventoryPanel()
+    {
+        active = false;
+        inventoryPanel.SetActive(active);
+        Time.timeScale = 1f;
+        replaceItem = null;
+    }
+
+    void ReplaceInput()
+    {
+        Joystick();
+
+        if (Input.GetKeyDown(KeyCode.Return))
+        {
+            isReplaceMode = true;
+            PlayerManager.instace.playerInventory.ConfirmReplace(currentIndex);
+            HideInventoryPanel();
+        }
+
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            PlayerManager.instace.playerInventory.CancelReplace();
+            isReplaceMode = false;
         }
     }
 }

@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class Item : MonoBehaviour
 {
     public ItemData itemData;
+    public ItemNPC itmeNpc;
     public bool isPlayerInRange = false;
     public int itemID; //#. 0: Drop 1: Box
     private bool positionFixed = false; // 한 번 정해지면 고정
@@ -21,13 +22,14 @@ public class Item : MonoBehaviour
 
     void Start()
     {
+        itmeNpc = InventoryUI.instance.itemNpc;
         coll = GetComponent<Collider2D>();
 
         // 드랍된 아이템의 아이콘 적용
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         sr.sprite = itemData.icon;
 
-        fKeyImage = ItemNPC.npcItem.fKeyImages[itemIndex];
+        fKeyImage = itmeNpc.fKeyImages[itemIndex];
     }
 
     void OnEnable()
@@ -60,7 +62,7 @@ public class Item : MonoBehaviour
 
                 Vector3 panelPos = transform.position + offset;
 
-                ItemNPC.npcItem.ShowPrompt(itemData, panelPos, itemID);
+                itmeNpc.ShowPrompt(itemData, panelPos, itemID);
                 positionFixed = true; // 고정!
             }
         }
@@ -75,7 +77,7 @@ public class Item : MonoBehaviour
             positionFixed = false; // 다음 진입 시 재판단 가능하게
 
             // NPC
-            ItemNPC.npcItem.HidePrompt();
+            itmeNpc.HidePrompt();
         }
     }
 
@@ -137,11 +139,12 @@ public class Item : MonoBehaviour
             case 0: //#. DropItem
                 if (PlayerManager.instace.totalGold >= itemData.price)
                 {
-                    PlayerManager.instace.totalGold -= itemData.price;
                     PlayerManager.instace.playerInventory.AddItem(itemData);
-
-                    Debug.Log($"{itemData.itemName} 구매 완료!");
+                    
+                    PlayerManager.instace.totalGold -= itemData.price;
                     Destroy(gameObject); // 아이템 제거
+
+                    //Debug.Log($"{itemData.itemName} 구매 완료!");
                 }
                 else
                 {

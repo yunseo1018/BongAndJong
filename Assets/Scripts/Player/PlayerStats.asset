@@ -19,8 +19,10 @@ MonoBehaviour:
   baseCritChance: 0
   baseDefense: 0
   totalHealth: 100
-  totalAttackPower: 10
+  totalAttackPower: -2147483648
   totalStackLimit: 100
   totalMoveSpeed: 5
   totalCritChance: 0
   totalDefense: 0
+  attackMultiplier: 2.8308988e+10
+  moveSpeedMultiplier: 1

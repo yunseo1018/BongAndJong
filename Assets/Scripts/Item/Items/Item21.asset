@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item21
   m_EditorClassIdentifier: 
   itmeId: 20
-  itemName: "\uC2E0\uC7A5\uCE7C"
-  icon: {fileID: -1528983757, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
+  itemName: "\uBCBD\uC0AC\uBD80"
+  icon: {fileID: 21300000, guid: 7289640363d7473488aa0d6a8ad2a71c, type: 3}
   description: 
   effect: 
   tier: 3

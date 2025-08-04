@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: Item23
   m_EditorClassIdentifier: 
   itmeId: 22
-  itemName: "\uAC13"
-  icon: {fileID: 1644238954, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
-  description: "\uC601\uBC18\uB4E4\uC740 \uACFC\uAC70\uB97C \uBCFC\uB824\uBA74 \uBC1C\uC774
-    \uBE68\uB77C\uC57C\uD588\uB2E4"
-  effect: 
+  itemName: "\uAC11\uC8FC"
+  icon: {fileID: 394070542, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
+  description: "\uACE0\uB824 \uAC11\uC637"
+  effect: "\uBC1B\uB294 \uD53C\uD574 10% \uAC10\uC18C"
   tier: 3
   price: 1500
   synergyTypes: 

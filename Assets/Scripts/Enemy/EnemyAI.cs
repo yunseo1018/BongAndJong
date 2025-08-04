@@ -120,7 +120,6 @@ public class EnemyAI : MonoBehaviour
         // 4) 공격 범위 & 동일 층 → Attack
         if (distanceX <= attackRange && sameFloor)   
         {
-            Debug.Log("Attack");
             currentState = EnemyState.Attack;
             hasSpottedPlayer = true;    //플레이어 감지 시작
             return;
@@ -310,7 +309,7 @@ public class EnemyAI : MonoBehaviour
 
         //#. 랜덤으로 1~3회 콤보
         int comboCount = Random.Range(1, 4);
-        Debug.Log($"콤보 : {comboCount}");
+        //Debug.Log($"콤보 : {comboCount}");
         for (int i = 0; i < comboCount; i++)
         {
             if (playerHP.isDead) yield break; //#.플레이어 죽으면 공격중단!

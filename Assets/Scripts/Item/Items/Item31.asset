@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Item31
   m_EditorClassIdentifier: 
   itmeId: 30
-  itemName: "\uBAA9\uC8FC"
-  icon: {fileID: -1635896694, guid: eb6af59fc05626346b78250b582a37ba, type: 3}
-  description: "\uB098\uB77C\uB97C \uC9C0\uD0A8 \uC2A4\uB2D8\uC758 \uBAA9\uC8FC"
+  itemName: "\uBAA9\uD0C1"
+  icon: {fileID: -538686909, guid: eb6af59fc05626346b78250b582a37ba, type: 3}
+  description: "\uB098\uB77C\uB97C \uC9C0\uD0A8 \uC2A4\uB2D8\uC758 \uBAA9\uD0C1"
   effect: 
   tier: 3
   price: 1500

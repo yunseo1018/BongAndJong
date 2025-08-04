@@ -7,12 +7,14 @@ public class PlayerSkill : MonoBehaviour
     public Collider2D[] skillColliders;
     public float[] skillDurations;
 
+    StackManager stackManager;
     Animator animator;
     Rigidbody2D rb;
     [HideInInspector] public bool useSkill = true;
   
     void Start()
     {
+        stackManager = PlayerManager.instace.stackHP;
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
 
@@ -38,21 +40,28 @@ public class PlayerSkill : MonoBehaviour
         //#. 시전중인 스킬 사용이 끝나야지 다음스킬 사용가능!
         if (useSkill)
         {
-            if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKeyDown(KeyCode.E))
             {
                 Skill(0);//#. 기본공격
                 animator.SetTrigger("isAttack");
             }
 
-            if (Input.GetKeyDown(KeyCode.E))
+            if (Input.GetKeyDown(KeyCode.W))
             {
                 animator.SetTrigger("isParrying");
                 Skill(1);//#. 패링
             }
 
-            if (Input.GetKeyDown(KeyCode.W))
+            if (Input.GetKeyDown(KeyCode.Q))
             {
-                Skill(2);//#. 특수공격
+                if (stackManager.currentStackHP >= 0 )
+                {
+                    Skill(2);//#. 특수공격
+                    animator.SetTrigger("isJong");
+                    stackManager.Boom();
+                }
+                else
+                    Debug.Log("스택 부족..");
             }
         }
     }

@@ -11,11 +11,6 @@ public class StackManager : MonoBehaviour
         PlayerManager.instace.UpdateStackHpUI();
     }
     
-    void Update()
-    {
-        Stack();
-    }
-
     public void Attack()
     {
         currentStackHP += 20;
@@ -53,16 +48,4 @@ public class StackManager : MonoBehaviour
         PlayerManager.instace.UpdatePlayerHpUI();
     }
 
-    //Å×½ºÆ®
-    public void Stack()
-    {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            if(currentStackHP >= 25)
-            {
-                Boom();
-                Debug.Log("BOOM!!!");
-            }
-        }
-    }
 }

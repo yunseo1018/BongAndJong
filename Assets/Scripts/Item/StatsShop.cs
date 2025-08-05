@@ -15,24 +15,47 @@ public class StatsShop : MonoBehaviour
         if (isTirgger && Input.GetKeyDown(KeyCode.F))
         {
             isOnOff = !isOnOff;
+            InventoryUI.instance.isNpc = isOnOff;
+            InventoryUI.instance.isShop = isOnOff;
             statsPanel.SetActive(isOnOff);
 
-            if (isOnOff) Time.timeScale = 0f;
-            else Time.timeScale = 1f;
+            
+            if (isOnOff)
+            {
+                Time.timeScale = 0f;
+            }
+            else 
+            {
+                Time.timeScale = 1f;
+            }
+        }
+
+        //#. Ω∫≈» √¢ ≥™∞°±‚
+        if (isOnOff && Input.GetKeyDown(KeyCode.Escape))
+        {
+            isOnOff = false;
+            InventoryUI.instance.isNpc = isOnOff;
+            InventoryUI.instance.isShop = isOnOff;
+            statsPanel.SetActive(isOnOff);
+            Time.timeScale = 1f;
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        isTirgger = true;
-
-        NPC.npc.ShowPrompt("Ω∫≈»∫∏±‚", transform.position + npcPos);
+        if (collision.CompareTag("Player"))
+        {
+            isTirgger = true;
+            NPC.npc.ShowPrompt("Ω∫≈»∫∏±‚", transform.position + npcPos);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        isTirgger = false;
-
-        NPC.npc.HidePrompt();
+        if (collision.CompareTag("Player"))
+        {
+            isTirgger = false;
+            NPC.npc.HidePrompt();
+        }
     }
 }

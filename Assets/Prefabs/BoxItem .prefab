@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 7831417262734313533}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.4432936, y: -1.4675663, z: 0.021877332}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -172,6 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: fe77df1737d24184bb630005ebb9b88a, type: 2}
+  itmeNpc: {fileID: 0}
   isPlayerInRange: 0
   itemID: 1
   coll: {fileID: 0}

@@ -4,12 +4,19 @@ public class PlayerHP : MonoBehaviour
 {
     public DamagePopupPooler damgePool;
 
+    public ParryingSkill parryingLogic;
+
     [Header("Player Health")]
     public int baseMaxHealth = 100; //Basic HP
     public int currentHealth;
     public int maxHealth; // 유동적 HP
     
     [HideInInspector] public bool isDead = false;
+
+    void Awake()
+    {
+        parryingLogic = GetComponentInChildren<ParryingSkill>();
+    }
 
     void Start()
     {
@@ -21,7 +28,8 @@ public class PlayerHP : MonoBehaviour
     //#. 데미지 처리
     public void TakeDamge(int damge)
     {
-        if(isDead) return;
+        // 죽음, 패링 성공시 데미지 취소
+        if(isDead || parryingLogic.isParryingSuccess) return;
 
         // 방어력 누적 계산
         float defense = 0f;

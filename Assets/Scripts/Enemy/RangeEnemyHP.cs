@@ -1,0 +1,129 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class RangeEnemyHP : MonoBehaviour
+{
+    [Header("Scripts")]
+    public StackManager addStack;
+    public RangeEnemyAI rangeEnemyAI;
+    public DamagePopupPooler popupPool;
+
+    [Header("체력바 UI")]
+    public Slider enemyHpBar;
+    [SerializeField] private int maxHealth = 100;
+    [SerializeField] private int currentHealth;
+    [SerializeField] private GameObject enemyDestroy;
+
+    private float hideDelay = 20f;
+    private float timer;
+    private bool canBeHit = true;
+
+    void Start()
+    {
+        //초기화
+        addStack = PlayerManager.instace.stackHP;
+        popupPool = PlayerManager.instace.dmgPopupPooler;
+
+        currentHealth = maxHealth;
+        enemyHpBar.maxValue = maxHealth;
+        enemyHpBar.value = maxHealth;
+
+        // 체력바 비활성화
+        enemyHpBar.gameObject.SetActive(false);
+    }
+
+    void LateUpdate()
+    {
+        //#. 회전값 없음
+        transform.rotation = Quaternion.identity;
+    }
+
+    void Update()
+    {
+        //#. 1.activeSelf : 자기 자신이 활성화 되어 있느는 확인 
+        //#. 2. activeInHierarchy : 부포 포함 전체가 활성화 되어 있는지 확인
+        if (enemyHpBar.gameObject.activeSelf)
+        {
+            timer += Time.deltaTime;
+
+            //#. hideDelay 타임동안 피격없으면 체력바 비활성화
+            if (timer >= hideDelay)
+            {
+                enemyHpBar.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    //테스트 중~~!!
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        //#. Attack 피격당함
+        if (collision.gameObject.name == "Attack" && canBeHit)
+        {
+            addStack.Attack();
+            rangeEnemyAI.ApplyKnockback(collision.transform.position);
+            //StartCoroutine(HitInvulnerability());
+        }
+
+        //#. Paring 피격당함
+        //if (collision.gameObject.name == "Paring")
+        //{
+        //    addStack.Paring();
+        //    enemyLongAI.ApplyKnockback(collision.transform.position);
+        //}
+    }
+
+    //#. 보류
+    IEnumerator HitInvulnerability()
+    {
+        // 잠깐 무적: 0.2초 동안 추가 피격 무시
+        canBeHit = false;
+        yield return new WaitForSeconds(0.5f);
+        canBeHit = true;
+    }
+
+    public void TakeDamge(int damge)
+    {
+        currentHealth -= damge;
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+
+        currentHealth = Mathf.Max(0, currentHealth);
+        enemyHpBar.value = currentHealth;
+
+        //#. 피격시 체력바 활성화
+        enemyHpBar.gameObject.SetActive(true);
+        timer = 0;
+
+        ShowDamageText_OnEnemy(damge);
+    }
+
+    //#. 적 데미지 팝업
+    void ShowDamageText_OnEnemy(int damge)
+    {
+        GameObject popup = popupPool.GetPopup();
+        Vector3 spawnPos = transform.position + new Vector3(0, 1.5f, 0);
+        DamgePopup popupScript = popup.GetComponent<DamgePopup>();
+        popupScript.Setup(damge, spawnPos, popupPool, Color.yellow);
+    }
+
+    void Die()
+    {
+        addStack.Kill();
+
+        if (rangeEnemyAI != null)
+        {
+            rangeEnemyAI.Die();//애니메이션 실행
+        }
+
+        //#. 오브젝트 파괴, 파괴 이펙트 생성 
+        Destroy(gameObject);
+        Instantiate(enemyDestroy, transform.position, Quaternion.identity);
+    }
+}
+

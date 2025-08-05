@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 637176390655672470}
   - component: {fileID: 7509213060871139537}
   - component: {fileID: 9129947625682166030}
-  - component: {fileID: 7554708198965846342}
   - component: {fileID: -6168496593853130076}
   - component: {fileID: -370055127699127546}
+  - component: {fileID: 7554708198965846342}
   m_Layer: 13
   m_Name: arrow_Bullet
   m_TagString: EnemyAttack
@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 515928562345996150}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.2121735, y: 3.0281959, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -109,19 +109,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7554708198965846342
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 515928562345996150}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e774eefaaa8e2c244b8a3a64bd8a6cfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dmage: 8
 --- !u!50 &-6168496593853130076
 Rigidbody2D:
   serializedVersion: 4
@@ -184,3 +171,16 @@ CapsuleCollider2D:
   m_Offset: {x: -0.1316966, y: -0.0031729112}
   m_Size: {x: 1.2837794, y: 0.22384314}
   m_Direction: 1
+--- !u!114 &7554708198965846342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515928562345996150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e774eefaaa8e2c244b8a3a64bd8a6cfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dmage: 8

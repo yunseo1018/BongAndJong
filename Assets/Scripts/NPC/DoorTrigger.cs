@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class DoorTrigger : MonoBehaviour
 {
+    [Header("페이드 컨트롤러")]
+    public FadeController fade;
+
     [Header("팝업 띄울 오프셋")]
     public Vector3 worldOffset = new Vector3(0, -2f, 0);
 
@@ -37,9 +40,9 @@ public class DoorTrigger : MonoBehaviour
         if(isPlayerIn && !isTransitioning && Input.GetKeyDown(KeyCode.F))
         {
             isTransitioning = true;
+            InventoryUI.instance.isNpc = true;
 
             // 페이드 시작
-            FadeController fade = FindObjectOfType<FadeController>();
             fade.StartFadeOutAndLoadScene(nextSceneName);
         }
     }

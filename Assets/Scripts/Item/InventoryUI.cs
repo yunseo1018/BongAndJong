@@ -37,7 +37,11 @@ public class InventoryUI : MonoBehaviour
     [Header("# 드랍 시간")]
     private float fKeyHoldTime = 0f;     // F 키 누른 시간
     public float holdThreshold = 2f;     // 최소 누르는 시간 (초)
-    
+
+    [Header("# Check")]
+    public bool isNpc;
+    public bool isShop;
+
     private int currentIndex = 0;
     private int rowSize = 3;
     private int sellPrice = 0;
@@ -45,9 +49,14 @@ public class InventoryUI : MonoBehaviour
     void Awake()
     {
         if (instance == null)
+        {
             instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
         else
+        {
             Destroy(gameObject);
+        }
     }
 
     void Start()
@@ -219,9 +228,11 @@ public class InventoryUI : MonoBehaviour
     // 인벤토리 패널
     void InventoryPanel()
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+        // 스탯 패널 비활성화되있을때, 인벤토리 사용가능
+        if (!isShop && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
+            isNpc = active;
             inventoryPanel.SetActive(active);
             if (active)
             {

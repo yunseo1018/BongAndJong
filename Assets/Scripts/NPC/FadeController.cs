@@ -37,6 +37,7 @@ public class FadeController : MonoBehaviour
 
         // ¾À ÀüÈ¯
         SceneManager.LoadScene(sceneName);
+        InventoryUI.instance.isNpc = false;
     }
 
     IEnumerator FadeIn()

@@ -5,6 +5,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     PlayerSkill playerSkill;
+    ParryingSkill parryingLogic;
     PlayerHP playerHP;
     Rigidbody2D rigid;
     Animator animator;
@@ -49,9 +50,12 @@ public class Player : MonoBehaviour
         rigid = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        parryingLogic = GetComponentInChildren<ParryingSkill>();
 
         //#. 레이어 초기화
         originalLayer = gameObject.layer;
+
+        DontDestroyOnLoad(gameObject);
     }
 
     void Update()
@@ -73,14 +77,18 @@ public class Player : MonoBehaviour
 
         if (isknockback) return; //#. 넉백 중이면 리턴
 
-        // 스킬 시작 순간만 한 번 x속도 초기화
-        if (!playerSkill.useSkill)
-            rigid.velocity = new Vector2(0f, rigid.velocity.y);
+        bool isNpc = InventoryUI.instance.isNpc;
 
-        bool inventory = InventoryUI.instance.active;
+        // 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
+        if (!playerSkill.useSkill || isNpc)
+        {
+            rigid.velocity = new Vector2(0f, rigid.velocity.y);
+            animator.SetBool("isRun", false);
+            return;
+        }
 
         //#. 스킬 사용중이거나, 인벤토리 창 열었을때 행동 금지
-        if (playerSkill.useSkill && !inventory) 
+        if (playerSkill.useSkill || !isNpc) 
         { 
             Move();
             Jump();
@@ -253,6 +261,8 @@ public class Player : MonoBehaviour
     //#. 플레이어 넉백 루틴
     IEnumerator KnockbackRoutine(Vector2 hitSource)
     {
+        if (parryingLogic.isParryingSuccess) yield break;
+
         rigid.velocity = Vector2.zero;
         isknockback = true;
 

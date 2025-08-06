@@ -7,7 +7,6 @@ using UnityEngine;
 public class ParryingSkill : MonoBehaviour
 {
     [Header("# 패링")]
-    Collider2D coll;
     public LayerMask targetLayer;
     public float range;
     public bool isParryingSuccess;
@@ -19,13 +18,12 @@ public class ParryingSkill : MonoBehaviour
 
     private void Awake()
     {
-        coll = GetComponentsInChildren<Collider2D>()[1];
         effect = GetComponentInChildren<ParticleSystem>(true);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("EnemyAttack"))
+        if (collision.CompareTag("EnemyAttack") )
         {
             ParryingSuccess();
             StartCoroutine(PayyingReset());
@@ -35,7 +33,6 @@ public class ParryingSkill : MonoBehaviour
     void ParryingSuccess()
     {
         isParryingSuccess = true;
-
         raycast = Physics2D.CircleCastAll(transform.position, range, Vector2.zero, 0, targetLayer);
 
         Vector2 myPos = transform.position;
@@ -44,7 +41,7 @@ public class ParryingSkill : MonoBehaviour
         {
             switch(ray.collider.tag)
             {
-                case "Enemy_1":
+                case "Enemy":
                     MeleeEnemyAI meleeLogic = ray.collider.GetComponent<MeleeEnemyAI>();
                     meleeLogic.ApplyKnockback(myPos);
                     break;
@@ -53,7 +50,6 @@ public class ParryingSkill : MonoBehaviour
                     rangeLogic.ApplyKnockback(myPos);
                     break;
             }
-            Debug.Log(ray.collider.tag);
         }
 
         effect.gameObject.SetActive(true);
@@ -62,6 +58,12 @@ public class ParryingSkill : MonoBehaviour
 
         //#. 스택 추가
         PlayerManager.instace.stackHP.Paring();
+
+        // 패링 범위 안에 있는 갯수만큼 스택 포인트 추가
+        //for (int i = 0; i < raycast.Length; i++)
+        //{
+        //    PlayerManager.instace.stackHP.Paring();
+        //}
     }
 
     // 무적 초기화

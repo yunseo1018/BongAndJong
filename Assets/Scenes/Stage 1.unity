@@ -10180,6 +10180,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RangeEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 7326588611533827581, guid: fdba0e46baee1cb4fbe24195fbfe007d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15585,6 +15589,14 @@ PrefabInstance:
       propertyPath: parrying
       value: 
       objectReference: {fileID: 1839031766}
+    - target: {fileID: 3591570301410589102, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
+      propertyPath: m_Radius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591570301410589102, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3687742609420432396, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.26
@@ -15634,7 +15646,8 @@ PrefabInstance:
       value: 5.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3504269536423447285, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}

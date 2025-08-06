@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    PlayerSkill playerSkill;
-    ParryingSkill parryingLogic;
+    [HideInInspector] public PlayerSkill playerSkill;
+    [HideInInspector] public ParryingSkill parryingLogic;
     PlayerHP playerHP;
     Rigidbody2D rigid;
     Animator animator;

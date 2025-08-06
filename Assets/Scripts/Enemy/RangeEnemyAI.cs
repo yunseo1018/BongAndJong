@@ -508,7 +508,7 @@ public class RangeEnemyAI : MonoBehaviour
         // 1) 스턴 타이머 초기화
         knockbackTimer = knockbackTime;
         currentState = EnemyLongState.Idle;
-
+        
         //#. 넉백 당할 때 플레이어 쪽으로 바라보게
         /*bool shouldFaceRight = forceSource.x > transform.position.x;
         if (shouldFaceRight && !movingRight || !shouldFaceRight && movingRight)

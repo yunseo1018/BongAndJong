@@ -66,13 +66,6 @@ public class RangeEnemyHP : MonoBehaviour
             rangeEnemyAI.ApplyKnockback(collision.transform.position);
             //StartCoroutine(HitInvulnerability());
         }
-
-        //#. Paring 피격당함
-        //if (collision.gameObject.name == "Paring")
-        //{
-        //    addStack.Paring();
-        //    enemyLongAI.ApplyKnockback(collision.transform.position);
-        //}
     }
 
     //#. 보류

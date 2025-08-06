@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -66,19 +67,45 @@ public class MeleeEnemyHP : MonoBehaviour
             //StartCoroutine(HitInvulnerability());
         }
 
-        //#. Paring 피격당함
-        //if (collision.gameObject.name == "Paring")
-        //{
-        //    addStack.Paring();
-        //    enemyAI.ApplyKnockback(collision.transform.position);
-        //}
+        Player player = collision.GetComponent<Player>();
+        PlayerHP playerHP = collision.GetComponent<PlayerHP>();
+
+        if (player == null && playerHP == null) { return; }
+        
+        if (player.playerSkill.useParrying && collision.CompareTag("Player"))
+        {
+            StartCoroutine(ParryingJudgment(player, playerHP));
+        }
+        else
+        {
+            playerHP.TakeDamge(Random.Range(5, 10));
+            player.ApplyKnockback(transform.position);
+        }
 
         //#. 플레이어 공격!!
-        if (collision.CompareTag("Player"))
+        //if (collision.CompareTag("Player"))
+        //{
+        //    Debug.Log("적이 먼저 공격함");
+        //    PlayerHP playerHP = collision.GetComponent<PlayerHP>();
+        //    playerHP.TakeDamge(Random.Range(5, 10));
+        //    Player player = collision.GetComponent<Player>();
+        //    player.ApplyKnockback(transform.position);
+        //}
+    }
+
+    //#. 패링 성공 여부 판단
+    IEnumerator ParryingJudgment(Player player, PlayerHP playerHP)
+    {
+        //#. 바로 판단을 해버리면 패링 성공해도 적이 먼저 어택 판정됨, 그래서 시간 타임 주기 
+        yield return new WaitForSeconds(0.2f);
+        if (player.parryingLogic.isParryingSuccess)
+        { 
+            Debug.Log("패링성공");
+        }
+        else
         {
-            PlayerHP playerHP = collision.GetComponent<PlayerHP>();
+            Debug.Log("패링실패");
             playerHP.TakeDamge(Random.Range(5, 10));
-            Player player = collision.GetComponent<Player>();
             player.ApplyKnockback(transform.position);
         }
     }

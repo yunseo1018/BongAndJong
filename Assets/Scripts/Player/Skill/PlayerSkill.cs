@@ -16,8 +16,9 @@ public class PlayerSkill : MonoBehaviour
     public float timer2;
     public float timer3;
 
-    [Header("스킬 쿨타임")]
+    [Header("스킬 UI")]
     public Image parrying;
+    public bool useParrying;
 
     StackManager stackManager;
     Animator animator;
@@ -68,6 +69,7 @@ public class PlayerSkill : MonoBehaviour
             {
                 animator.SetTrigger("isParrying");
                 Skill(1);//#. 패링
+                useParrying = true;
                 timer2 = 0;
             }
 
@@ -115,7 +117,7 @@ public class PlayerSkill : MonoBehaviour
         skillColliders[index].enabled = true;
         yield return new WaitForSeconds(skillDurations[index]);
         skillColliders[index].enabled = false;
-
+        useParrying = false;
         useSkill = true;
     }
 

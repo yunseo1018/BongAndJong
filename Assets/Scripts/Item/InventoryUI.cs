@@ -259,6 +259,7 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    // 인벤토리 꽉 찼을때 아이템 먹을시 인벤토리창 활성화
     public void ShowInventoryReplaceMode(ItemData newItem)
     {
         active = true;
@@ -278,6 +279,7 @@ public class InventoryUI : MonoBehaviour
         replaceItem = null;
     }
 
+    // 슬롯 꽉찼을때 아이템 교체
     void ReplaceInput()
     {
         Joystick();

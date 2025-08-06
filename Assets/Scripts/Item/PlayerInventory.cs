@@ -14,6 +14,7 @@ public class PlayerInventory : MonoBehaviour
     // #. 아이템 먹기
     public bool AddItem(ItemData newItem)
     {
+        // 슬롯 꽉 찼을때
         if (items.Count >= maxSlots)
         {
             pendingItem = newItem;
@@ -30,11 +31,12 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // 아이템 교체
     public void ConfirmReplace(int indexToReplace)
     {
         if (!isReplacing || pendingItem == null) return;
 
-        // #. 아래 주석들 나중에 인벤토리 9개 꽉찼을때 아이템 교체할때 사용하깇
+        // #. 아래 주석들 나중에 인벤토리 9개 꽉찼을때 아이템 교체할때 사용하기
         // 드랍 위치: 플레이어 앞
         Vector3 dropPos = InventoryUI.instance.playerTransform.position + new Vector3(0f, 0.3f, 0f);
 

@@ -10,6 +10,7 @@ TagManager:
   - Enemy_2
   - BoxItem
   - EnemyAttack
+  - ShopItem
   layers:
   - Default
   - TransparentFX

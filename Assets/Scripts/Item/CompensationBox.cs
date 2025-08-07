@@ -118,6 +118,7 @@ public class CompensationBox : MonoBehaviour
 
             // 3. 해당 오브젝트에 ItemData 적용
             Item item = itemObj.GetComponent<Item>();
+            PlayerManager.instace.playerInventory.GetBoxItem(item); // 임시 저장
             item.itemData = dropList[i];
             item.itemIndex = i;
 

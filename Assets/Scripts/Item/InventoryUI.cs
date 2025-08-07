@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -88,13 +89,13 @@ public class InventoryUI : MonoBehaviour
         }
         else
         {
-            ItemDropButton();
+            ItemSellButton();
             Joystick();
         }
     }
 
     // 아이템 삭제 및 팔기
-    void ItemDropButton()
+    void ItemSellButton()
     {
         // F 키 길게 누르기 처리
         if (Input.GetKey(KeyCode.F))
@@ -105,7 +106,7 @@ public class InventoryUI : MonoBehaviour
             // ItemDrop
             if (fKeyHoldTime >= holdThreshold && PlayerManager.instace.playerInventory.items.Count > currentIndex)
             {
-                DropCurrentItem();
+                ItemSell();
                 fKeyHoldTime = 0f;
             }
         }
@@ -176,7 +177,7 @@ public class InventoryUI : MonoBehaviour
         dropPanel.SetActive(true);
     }
 
-    // 빈공간(슬롯에 아이템이 없을때)
+    // 빈공간(슬롯에 아이템이 없을때) 초기화
     void ClearDetail()
     {
         selectedSlotIcon.sprite = emptySlotSprite;
@@ -205,8 +206,8 @@ public class InventoryUI : MonoBehaviour
         MoveSelector();
     }
 
-    // 현재 선택된 아이템을 플레이어 위치에 드랍
-    void DropCurrentItem()
+    // 아이템 판매하기
+    void ItemSell()
     {
         if (PlayerManager.instace.playerInventory.items.Count <= currentIndex) return;
 
@@ -228,8 +229,10 @@ public class InventoryUI : MonoBehaviour
     // 인벤토리 패널
     void InventoryPanel()
     {
-        // 스탯 패널 비활성화되있을때, 인벤토리 사용가능
-        if (!isShop && Input.GetKeyDown(KeyCode.Tab))
+        bool isReplacing = PlayerManager.instace.playerInventory.isReplacing;
+
+        // 인벤토리 사용가능 : 스탯 패널 비활성화되있을때, 아이템 교체중이 아닐때. 
+        if (!isShop && !isReplacing && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
             isNpc = active;
@@ -260,26 +263,22 @@ public class InventoryUI : MonoBehaviour
     }
 
     // 인벤토리 꽉 찼을때 아이템 먹을시 인벤토리창 활성화
-    public void ShowInventoryReplaceMode(ItemData newItem)
+    public void ShowInventoryReplaceMode(ItemData newItem, List<ItemData> items)
     {
         active = true;
         inventoryPanel.SetActive(active);
+        isNpc = active;
         Time.timeScale = 0f;
         replaceItem = newItem;
         currentIndex = 0;
         MoveSelector();
-        UpdateDetail(replaceItem);
+        UpdateDetail(items[currentIndex]);
+        // 교체할 아이템이랑, 교체하는 아이템 두개를 보여줄지 고민중. 현재는 위에처럼 첫번째 UI만 보여줌 
+        // UpdateDetail(replaceItem);
     }
 
-    public void HideInventoryPanel()
-    {
-        active = false;
-        inventoryPanel.SetActive(active);
-        Time.timeScale = 1f;
-        replaceItem = null;
-    }
 
-    // 슬롯 꽉찼을때 아이템 교체
+    // 슬롯 꽉찼을때 교체할 아이템 선택하기 => 교체할 슬롯 번호 전달 
     void ReplaceInput()
     {
         Joystick();
@@ -287,14 +286,27 @@ public class InventoryUI : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Return))
         {
             isReplaceMode = true;
+            isNpc = false;
+            PlayerManager.instace.playerInventory.ItemSelectDestroy();
             PlayerManager.instace.playerInventory.ConfirmReplace(currentIndex);
             HideInventoryPanel();
         }
 
         if(Input.GetKeyDown(KeyCode.Escape))
         {
-            PlayerManager.instace.playerInventory.CancelReplace();
+            isNpc = false;
             isReplaceMode = false;
+            PlayerManager.instace.playerInventory.CancelReplace();
+            HideInventoryPanel();
         }
+    }
+
+    // 교체 후 인벤토리 비활성화
+    public void HideInventoryPanel()
+    {
+        active = false;
+        inventoryPanel.SetActive(active);
+        Time.timeScale = 1f;
+        replaceItem = null;
     }
 }

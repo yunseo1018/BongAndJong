@@ -40,7 +40,6 @@ public class Item : MonoBehaviour
     void Update()
     {
         PickUpItemKey();
-        
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -104,7 +103,7 @@ public class Item : MonoBehaviour
                 if (fKeyHoldTimer >= HoldTime)
                 {
                     PlayerManager.instace.ItemSell(itemData); //아이템 판매 가격 Get
-                    DestroyItem(); // 3초 이상 누르면 파괴
+                    PlayerManager.instace.playerInventory.ItemSelectDestroy(); // 3초 이상 누르면 파괴
                     fKeyHoldTimer = 0f;
                     fKeyImage.fillAmount = 1f;
                 }
@@ -136,15 +135,21 @@ public class Item : MonoBehaviour
     {
         switch (itemID)
         {
-            case 0: //#. DropItem
+            case 0: //#. ShopItem
                 if (PlayerManager.instace.totalGold >= itemData.price)
                 {
                     PlayerManager.instace.playerInventory.AddItem(itemData);
-                    
-                    PlayerManager.instace.totalGold -= itemData.price;
-                    Destroy(gameObject); // 아이템 제거
 
-                    //Debug.Log($"{itemData.itemName} 구매 완료!");
+                    if (PlayerManager.instace.playerInventory.isReplacing)
+                    {
+                        // 교체할지, 중단할지 판단
+                        PlayerManager.instace.playerInventory.GetShopItem(this);
+                    }
+                    else
+                    {
+                        PlayerManager.instace.totalGold -= itemData.price;
+                        Destroy(gameObject); // 아이템 제거
+                    }
                 }
                 else
                 {
@@ -153,17 +158,27 @@ public class Item : MonoBehaviour
                 break;
             case 1: //#. BoxItem
                 PlayerManager.instace.playerInventory.AddItem(itemData);
-                Debug.Log($"{itemData.itemName} 구매 완료!");
-                DestroyItem(); // 보기 3개중 선택하면 아이템 제거
+
+                if (PlayerManager.instace.playerInventory.isReplacing)
+                {
+                    // 교체할지, 중단할지 판단
+                    PlayerManager.instace.playerInventory.GetShopItem(this);
+                }
+                else
+                {
+                    DestroyItem(); // 보기 3개중 선택하면 아이템 제거
+                }
                 break;
         }
     }
 
     void DestroyItem()
     {
-        GameObject[] items = GameObject.FindGameObjectsWithTag("BoxItem");
-        foreach (GameObject item in items)
-            Destroy(item);
+        List<Item> items = PlayerManager.instace.playerInventory.boxItem;
+        foreach (Item item in items)
+        {
+            Destroy(item.gameObject);
+        }
     }
 
     void CollEnable()

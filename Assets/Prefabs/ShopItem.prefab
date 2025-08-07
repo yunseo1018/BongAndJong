@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 542626565303273328}
   - component: {fileID: 2651330950304340178}
   m_Layer: 0
-  m_Name: DropItem
-  m_TagString: Untagged
+  m_Name: ShopItem
+  m_TagString: ShopItem
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

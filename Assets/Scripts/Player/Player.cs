@@ -263,6 +263,8 @@ public class Player : MonoBehaviour
     {
         if (parryingLogic.isParryingSuccess) yield break;
 
+        SoundManager.instance.SoundPlayer(SoundType.PlayerHit);
+
         rigid.velocity = Vector2.zero;
         isknockback = true;
 

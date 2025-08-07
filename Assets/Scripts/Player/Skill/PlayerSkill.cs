@@ -63,6 +63,7 @@ public class PlayerSkill : MonoBehaviour
             {
                 Skill(0);//#. 기본공격
                 animator.SetTrigger("isAttack");
+                SoundManager.instance.SoundPlayer(SoundType.Attack);
             }
 
             if (skill2 && Input.GetKeyDown(KeyCode.W))

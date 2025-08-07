@@ -13375,6 +13375,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1618375294}
   m_CullTransparentMesh: 1
+--- !u!1 &1622196120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1622196122}
+  - component: {fileID: 1622196121}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1622196121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622196120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f426f95d27fc34aab11088946e8ea4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolSize: 10
+  enemyHit: {fileID: 8300000, guid: b643d06695630c84788b82669a46b8a7, type: 3}
+  playerHit: {fileID: 8300000, guid: c149a5b5299974c4183ac0b2ea58a9a0, type: 3}
+  attack: {fileID: 8300000, guid: 8124281487721774a9b4d5101358b50a, type: 3}
+  rangeEnemyFire: {fileID: 8300000, guid: 07532e25ab2bf0e4e9520610dfe2e0ce, type: 3}
+--- !u!4 &1622196122
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622196120}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.5954052, y: 0.45962647, z: -0.008747807}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1626469656
 GameObject:
   m_ObjectHideFlags: 0
@@ -15589,14 +15638,6 @@ PrefabInstance:
       propertyPath: parrying
       value: 
       objectReference: {fileID: 1839031766}
-    - target: {fileID: 3591570301410589102, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
-      propertyPath: m_Radius
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3591570301410589102, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3687742609420432396, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.26
@@ -15641,13 +15682,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7957545952138511086, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
-      propertyPath: range
-      value: 5.5
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3504269536423447285, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4febeb44fcbca7a48a02a7ced9989de4, type: 3}
@@ -15772,6 +15808,7 @@ SceneRoots:
   - {fileID: 1105743447}
   - {fileID: 1567860972}
   - {fileID: 1328562689}
+  - {fileID: 1622196122}
   - {fileID: 434769769}
   - {fileID: 2100807659}
   - {fileID: 342340042}

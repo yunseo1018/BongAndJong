@@ -4,15 +4,12 @@ using UnityEngine;
 
 public class AttackSkill : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [Header("# 스탯")]
+    [SerializeField] private float damage;
+    public PlayerStats playerStats;
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        //#. 에너미 데미지 적용
     }
 }

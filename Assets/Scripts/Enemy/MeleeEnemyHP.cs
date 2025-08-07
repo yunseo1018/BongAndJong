@@ -5,20 +5,21 @@ using UnityEngine.UI;
 
 public class MeleeEnemyHP : MonoBehaviour
 {
-    [Header("Scripts")]
+    [Header("# Scripts")]
     public StackManager addStack;
     public MeleeEnemyAI meleeEnemyAI;
     public DamagePopupPooler popupPool;
 
-    [Header("체력바 UI")]
+    [Header("# 체력바 UI")]
     public Slider enemyHpBar;
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int currentHealth;
     [SerializeField] private GameObject enemyDestroy;
 
+    [Header("# 체력바 UI")]
+    public bool isAttack;
     private float hideDelay = 20f;
     private float timer;
-    private bool canBeHit = true;
     
     void Start()
     {
@@ -60,11 +61,10 @@ public class MeleeEnemyHP : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         //#. Attack 피격당함
-        if (collision.gameObject.name == "Attack" && canBeHit)
+        if (collision.gameObject.name == "Attack")
         {
             addStack.Attack();
             meleeEnemyAI.ApplyKnockback(collision.transform.position);
-            //StartCoroutine(HitInvulnerability());
         }
 
         Player player = collision.GetComponent<Player>();
@@ -72,25 +72,17 @@ public class MeleeEnemyHP : MonoBehaviour
 
         if (player == null && playerHP == null) { return; }
         
-        if (player.playerSkill.useParrying && collision.CompareTag("Player"))
+        if (player.playerSkill.useParrying && collision.CompareTag("Player")) //#. 패링 판단
         {
             StartCoroutine(ParryingJudgment(player, playerHP));
         }
-        else
+        else // #. 적 -> 플레이어 공격
         {
+            Debug.Log("적이 공격");
             playerHP.TakeDamge(Random.Range(5, 10));
             player.ApplyKnockback(transform.position);
+            StartCoroutine(AttackSuccess());
         }
-
-        //#. 플레이어 공격!!
-        //if (collision.CompareTag("Player"))
-        //{
-        //    Debug.Log("적이 먼저 공격함");
-        //    PlayerHP playerHP = collision.GetComponent<PlayerHP>();
-        //    playerHP.TakeDamge(Random.Range(5, 10));
-        //    Player player = collision.GetComponent<Player>();
-        //    player.ApplyKnockback(transform.position);
-        //}
     }
 
     //#. 패링 성공 여부 판단
@@ -110,14 +102,12 @@ public class MeleeEnemyHP : MonoBehaviour
         }
     }
 
-    IEnumerator HitInvulnerability()
+    //성공 했을때. 플레이어 패링때 필요한 로직
+    IEnumerator AttackSuccess()
     {
-        // 중복 공격 당하는거 방지하기 위해 한번 공격했을때 한번만 공격당하게 하는건데
-        // 필요한지 잘 모르겠어서 보류
-        // 잠깐 무적: 0.2초 동안 추가 피격 무시
-        canBeHit = false;
+        isAttack = true;
         yield return new WaitForSeconds(0.5f);
-        canBeHit = true;
+        isAttack = false;
     }
 
     public void TakeDamge(int damge)

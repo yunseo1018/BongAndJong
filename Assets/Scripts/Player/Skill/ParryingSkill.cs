@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class ParryingSkill : MonoBehaviour
 {
+    [Header("# 스탯")]
+    [SerializeField] private float damage;
+    public PlayerStats playerStats;
+
     [Header("# 패링")]
     public LayerMask targetLayer;
     public float range;
@@ -23,10 +27,17 @@ public class ParryingSkill : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("EnemyAttack") )
+        if(collision.CompareTag("EnemyAttack"))
         {
-            ParryingSuccess();
-            StartCoroutine(PayyingReset());
+            //#. 적이 먼저 공격함
+            MeleeEnemyHP melee = collision.gameObject.GetComponentInParent<MeleeEnemyHP>();
+            if (melee != null && melee.isAttack) { return; }
+            else
+            {
+                //#. 패링 성공
+                ParryingSuccess();
+                StartCoroutine(PayyingReset());
+            }
         }
     }
 
@@ -37,6 +48,7 @@ public class ParryingSkill : MonoBehaviour
 
         Vector2 myPos = transform.position;
 
+        //#. 데미지 적용 및, 넉백 
         foreach(RaycastHit2D ray in raycast)
         {
             switch(ray.collider.tag)
@@ -44,14 +56,19 @@ public class ParryingSkill : MonoBehaviour
                 case "Enemy":
                     MeleeEnemyAI meleeLogic = ray.collider.GetComponent<MeleeEnemyAI>();
                     meleeLogic.ApplyKnockback(myPos);
+                    MeleeEnemyHP meleeHP = ray.collider.GetComponent<MeleeEnemyHP>();
+                    meleeHP.TakeDamge((int)damage);
                     break;
                 case "Enemy_2":
                     RangeEnemyAI rangeLogic = ray.collider.GetComponent<RangeEnemyAI>();
                     rangeLogic.ApplyKnockback(myPos);
+                    RangeEnemyHP RangeHP = ray.collider.GetComponent<RangeEnemyHP>();
+                    RangeHP.TakeDamge((int)damage);
                     break;
             }
         }
 
+        //#. 패링 이펙트
         effect.gameObject.SetActive(true);
         effect.Play();
         effect.GetComponent<AudioSource>().Play();
@@ -69,7 +86,7 @@ public class ParryingSkill : MonoBehaviour
     // 무적 초기화
     IEnumerator PayyingReset()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         isParryingSuccess = false;
     }
 }

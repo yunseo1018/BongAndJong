@@ -324,7 +324,8 @@ public class RangeEnemyAI : MonoBehaviour
         }
 
         animator.SetTrigger("Atack");
-        
+        SoundManager.instance.SoundPlayer(SoundType.RangeEnemyFire);
+
         // 5) 총알 발사
         if (!hasFired)
         {
@@ -505,6 +506,8 @@ public class RangeEnemyAI : MonoBehaviour
     //#. 넉백 처리
     public void ApplyKnockback(Vector2 forceSource)
     {
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
+
         // 1) 스턴 타이머 초기화
         knockbackTimer = knockbackTime;
         currentState = EnemyLongState.Idle;

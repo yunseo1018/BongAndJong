@@ -395,6 +395,8 @@ public class MeleeEnemyAI : MonoBehaviour
     //#. 넉백 처리
     public void ApplyKnockback(Vector2 forceSource)
     {
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
+
         // 1) 스턴 타이머 초기화
         knockbackTimer = knockbackTime;
         currentState = EnemyState.Idle;

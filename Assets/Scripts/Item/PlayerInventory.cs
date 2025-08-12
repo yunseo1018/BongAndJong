@@ -63,23 +63,6 @@ public class PlayerInventory : MonoBehaviour
     public void GetShopItem(Item item)
     {
         shopItem = item;
-        Debug.Log("아이템 저장");
-    }
-
-    // 상점 아이템 먹음
-    public void ItemSelectDestroy()
-    {
-        if (shopItem.tag == tags[0]) //#. ShopItem
-        {
-            Destroy(shopItem.gameObject);
-        }
-        else if (shopItem.tag == tags[1]) //#. BoxItem
-        {
-            foreach (Item item in boxItem)
-            {
-                Destroy(item.gameObject);
-            }
-        }
     }
 
     // 박스 보상 아이템 임시 저장
@@ -87,23 +70,29 @@ public class PlayerInventory : MonoBehaviour
     {
         boxItem.Add(item);
     }
-    
-    // 박스 아이템 먹음
-    //public void BoxItemDestroy()
-    //{
-    //    switch (shopItem.tag)
-    //    {
-    //        case "ShopItem":
-    //            Destroy(shopItem.gameObject);
-    //            break;
-    //        case "BoxItem":
-    //            foreach (Item item in boxItem)
-    //            {
-    //                Destroy(item.gameObject);
-    //            }
-    //            break;
-    //    }
-    //}
+
+    // 아이템별 제거 개수 
+    public void ItemSelectDestroy()
+    {
+        if (shopItem != null)
+        {
+            if (shopItem.tag == tags[0]) //#. ShopItem
+            {
+                Destroy(shopItem.gameObject);
+            }
+            else if (shopItem.tag == tags[1]) //#. BoxItem
+            {
+                foreach (Item item in boxItem)
+                {
+                    Destroy(item.gameObject);
+                }
+            }
+        }
+        else
+        {
+                Debug.Log("SoloItem 없음");
+        }
+    }
 
     public void CancelReplace()
     {
@@ -113,7 +102,6 @@ public class PlayerInventory : MonoBehaviour
     // 초기화
     public void ClearReplaceState()
     {
-        Debug.Log("초기화");
         pendingItem = null;
         shopItem = null;
         boxItem.Clear();

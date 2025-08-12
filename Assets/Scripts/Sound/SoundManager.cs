@@ -7,7 +7,9 @@ public enum SoundType
     EnemyHit,
     PlayerHit,
     Attack,
-    RangeEnemyFire
+    RangeEnemyFire,
+    SlotMove,
+    Money
 }
 
 public class SoundManager : MonoBehaviour
@@ -17,10 +19,12 @@ public class SoundManager : MonoBehaviour
     public int poolSize;
 
     [Header("# 오디오 클립")]
-    public AudioClip enemyHit;
-    public AudioClip playerHit;
-    public AudioClip attack;
-    public AudioClip rangeEnemyFire;
+    [SerializeField] private AudioClip enemyHit;
+    [SerializeField] private AudioClip playerHit;
+    [SerializeField] private AudioClip attack;
+    [SerializeField] private AudioClip rangeEnemyFire;
+    [SerializeField] private AudioClip slotMove;
+    [SerializeField] private AudioClip money;
 
     private List<AudioSource> audioSources = new List<AudioSource>();
 
@@ -67,6 +71,12 @@ public class SoundManager : MonoBehaviour
                 break;
             case SoundType.RangeEnemyFire:
                 clip = rangeEnemyFire;
+                break;
+            case SoundType.SlotMove:
+                clip = slotMove;
+                break;
+            case SoundType.Money:
+                clip = money;
                 break;
         }
 

@@ -79,10 +79,14 @@ public class Player : MonoBehaviour
 
         bool isNpc = InventoryUI.instance.isNpc;
 
-        // 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
+        // #. 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
+        // #. 바닥에서 공격할땐 속도 멈추기
         if (!playerSkill.useSkill || isNpc)
         {
-            rigid.velocity = new Vector2(0f, rigid.velocity.y);
+            // #. 공중에서 공격할땐 기본 속도
+            if (!canJump) { Move(); return; }
+
+            rigid.velocity = new Vector2(0, rigid.velocity.y);
             animator.SetBool("isRun", false);
             return;
         }
@@ -122,7 +126,7 @@ public class Player : MonoBehaviour
             moveInput = 1f;
         }
 
-        if(moveInput != 0)
+        if(moveInput != 0 && playerSkill.useSkill)
         {
             //#. localScale.x 로 방향 전환
             Vector3 scale = transform.localScale;

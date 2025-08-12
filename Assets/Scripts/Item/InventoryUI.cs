@@ -103,9 +103,10 @@ public class InventoryUI : MonoBehaviour
             fKeyHoldTime += Time.unscaledDeltaTime;
             fKeyFillImage.fillAmount = fKeyHoldTime / holdThreshold; // 게이지 UI 업데이트
 
-            // ItemDrop
+            // ItemSell
             if (fKeyHoldTime >= holdThreshold && PlayerManager.instace.playerInventory.items.Count > currentIndex)
             {
+                SoundManager.instance.SoundPlayer(SoundType.Money);
                 ItemSell();
                 fKeyHoldTime = 0f;
             }
@@ -148,6 +149,7 @@ public class InventoryUI : MonoBehaviour
         if (prevIndex != currentIndex)
         {
             MoveSelector();
+            SoundManager.instance.SoundPlayer(SoundType.SlotMove);
 
             if (PlayerManager.instace.playerInventory.items.Count > currentIndex)
                 UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
@@ -237,8 +239,10 @@ public class InventoryUI : MonoBehaviour
             active = !active;
             isNpc = active;
             inventoryPanel.SetActive(active);
+            
             if (active)
             {
+                SoundManager.instance.SoundPlayer(SoundType.SlotMove);
                 Time.timeScale = 0f;
 
                 // 선택 인덱스 초기화 및 UI 강제 갱신

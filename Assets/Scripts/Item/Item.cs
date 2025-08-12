@@ -48,9 +48,13 @@ public class Item : MonoBehaviour
         {
             isPlayerInRange = true;
             fKeyImage.color = new Color(1, 1, 1, 1);
-
+            
+            
             if (!positionFixed)
             {
+                // 한번 충돌한 아이템 저장 갱신
+                PlayerManager.instace.playerInventory.GetShopItem(this);
+
                 Vector3 offset = Vector3.zero;
 
                 // 플레이어와 내 위치 비교 → 왼쪽/오른쪽 배치 결정
@@ -85,7 +89,8 @@ public class Item : MonoBehaviour
         // ShopItem
         if (isPlayerInRange && itemID == 0)
         {
-            if (Input.GetKeyDown(KeyCode.F))
+            // 인벤토리 비활성화 일때 가능
+            if (Input.GetKeyDown(KeyCode.F) && !InventoryUI.instance.active)
             {
                 GetItem();
             }
@@ -104,6 +109,7 @@ public class Item : MonoBehaviour
                 {
                     PlayerManager.instace.ItemSell(itemData); //아이템 판매 가격 Get
                     PlayerManager.instace.playerInventory.ItemSelectDestroy(); // 3초 이상 누르면 파괴
+                    SoundManager.instance.SoundPlayer(SoundType.Money);
                     fKeyHoldTimer = 0f;
                     fKeyImage.fillAmount = 1f;
                 }

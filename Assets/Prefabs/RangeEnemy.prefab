@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 2157657577441825875}
   m_Layer: 11
   m_Name: RangeEnemy
-  m_TagString: Enemy_2
+  m_TagString: RangeEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

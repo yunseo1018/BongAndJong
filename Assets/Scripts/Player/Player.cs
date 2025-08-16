@@ -54,8 +54,6 @@ public class Player : MonoBehaviour
 
         //#. 레이어 초기화
         originalLayer = gameObject.layer;
-
-        DontDestroyOnLoad(gameObject);
     }
 
     void Update()

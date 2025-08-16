@@ -42,6 +42,7 @@ public class InventoryUI : MonoBehaviour
     [Header("# Check")]
     public bool isNpc;
     public bool isShop;
+    public bool isEsc;
 
     private int currentIndex = 0;
     private int rowSize = 3;
@@ -52,7 +53,6 @@ public class InventoryUI : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -234,12 +234,11 @@ public class InventoryUI : MonoBehaviour
         bool isReplacing = PlayerManager.instace.playerInventory.isReplacing;
 
         // 인벤토리 사용가능 : 스탯 패널 비활성화되있을때, 아이템 교체중이 아닐때. 
-        if (!isShop && !isReplacing && Input.GetKeyDown(KeyCode.Tab))
+        if (!isShop && !isReplacing && !isEsc && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
-            isNpc = active;
             inventoryPanel.SetActive(active);
-            
+
             if (active)
             {
                 SoundManager.instance.SoundPlayer(SoundType.SlotMove);
@@ -263,6 +262,21 @@ public class InventoryUI : MonoBehaviour
             {
                 Time.timeScale = 1f;
             }
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            active = false;
+            inventoryPanel.SetActive(active);
+            Time.timeScale = 1f;
+        }
+
+        if (inventoryPanel.activeSelf)
+        {
+            isNpc = true;
+        }
+        else
+        {
+            isNpc = false;
         }
     }
 

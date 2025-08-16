@@ -6,57 +6,77 @@ using UnityEngine.UI;
 
 public class FadeController : MonoBehaviour
 {
+    [Header("# FadeCotrol")]
     public Image fadeImage;
     public float fadeDuration = 1f;
+
+    [Header("# 스테이지 매니저")]
+    public StageManager stageManager;
 
     void Start()
     {
         StartCoroutine(FadeIn());
     }
 
-    public void StartFadeOutAndLoadScene(string sceneName)
+    public void StartFadeOutAndLoadScene(int curStageNum)
     {
-        StartCoroutine(FadeOut(sceneName));
+        StartCoroutine(FadeOut(curStageNum));
     }
 
-    IEnumerator FadeOut(string sceneName)
+    // 페이드 아웃 (밝은 → 어두운)
+    IEnumerator FadeOut(int curStageNum)
     {
-        // 페이드 아웃 (밝은 → 어두운)
-        float t = 0f;
+        InventoryUI.instance.isNpc = true;
+
+        float elapsed = 0f;
         Color c = fadeImage.color;
-        while (t < 1f)
+        float startAlpha = 0f;
+        float endAlpha = 1f;
+
+        while (elapsed < fadeDuration)
         {
-            t += Time.deltaTime / fadeDuration;
-            c.a = Mathf.Clamp01(t);
+            elapsed += Time.unscaledDeltaTime;
+
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
+            c.a = Mathf.Lerp(startAlpha, endAlpha, t);
             fadeImage.color = c;
             yield return null;
         }
 
         // 잠깐 멈춤 (원하면 기다림 시간 조정 가능)
-        yield return new WaitForSeconds(0.5f);
+        //yield return new WaitForSeconds(0.5f);
 
         // 씬 전환
-        SceneManager.LoadScene(sceneName);
-        InventoryUI.instance.isNpc = false;
+        StartCoroutine(FadeIn());
+        stageManager.NextStage(curStageNum);
     }
 
+    // 페이드 인(어두운 → 밝은)
     IEnumerator FadeIn()
     {
-        // 페이드 인(어두운 → 밝은)
-        float t = 1f;
+        Time.timeScale = 0f;
+        InventoryUI.instance.isNpc = true;
+        
+        float elapsed = 0f;
         Color c = fadeImage.color;
+        float startAlpha = 1f;
+        float endAlpha = 0f;
 
-        while (t > 0f)
+        while (elapsed < fadeDuration)
         {
-            t -= Time.deltaTime / fadeDuration;
-            c.a = Mathf.Clamp01(t);
-            fadeImage.color = c;
+            elapsed += Time.unscaledDeltaTime;
 
-            if (c.a >= 0.8f)
-            {
-            }
+            float t = Mathf.Clamp01(elapsed /  fadeDuration);
+            c.a = Mathf.Lerp(startAlpha, endAlpha, t);
+            fadeImage.color = c;
 
             yield return null;
         }
+
+        c.a = endAlpha;
+        fadeImage.color = c;
+
+        Time.timeScale = 1f;
+        InventoryUI.instance.isNpc = false;
     }
 }

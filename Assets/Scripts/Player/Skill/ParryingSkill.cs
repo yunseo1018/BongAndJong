@@ -53,13 +53,13 @@ public class ParryingSkill : MonoBehaviour
         {
             switch(ray.collider.tag)
             {
-                case "Enemy":
+                case "MeleeEnemy":
                     MeleeEnemyAI meleeLogic = ray.collider.GetComponent<MeleeEnemyAI>();
                     meleeLogic.ApplyKnockback(myPos);
                     MeleeEnemyHP meleeHP = ray.collider.GetComponent<MeleeEnemyHP>();
                     meleeHP.TakeDamge((int)damage);
                     break;
-                case "Enemy_2":
+                case "RangeEnemy":
                     RangeEnemyAI rangeLogic = ray.collider.GetComponent<RangeEnemyAI>();
                     rangeLogic.ApplyKnockback(myPos);
                     RangeEnemyHP RangeHP = ray.collider.GetComponent<RangeEnemyHP>();

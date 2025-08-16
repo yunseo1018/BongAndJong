@@ -6,11 +6,11 @@ TagManager:
   tags:
   - Ground
   - Floor
-  - Enemy
-  - Enemy_2
   - BoxItem
   - EnemyAttack
   - ShopItem
+  - MeleeEnemy
+  - RangeEnemy
   layers:
   - Default
   - TransparentFX

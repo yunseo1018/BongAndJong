@@ -26,8 +26,6 @@ public class FadeController : MonoBehaviour
     // 페이드 아웃 (밝은 → 어두운)
     IEnumerator FadeOut(int curStageNum)
     {
-        InventoryUI.instance.isNpc = true;
-
         float elapsed = 0f;
         Color c = fadeImage.color;
         float startAlpha = 0f;
@@ -54,8 +52,8 @@ public class FadeController : MonoBehaviour
     // 페이드 인(어두운 → 밝은)
     IEnumerator FadeIn()
     {
-        Time.timeScale = 0f;
         InventoryUI.instance.isNpc = true;
+        Time.timeScale = 0f;
         
         float elapsed = 0f;
         Color c = fadeImage.color;

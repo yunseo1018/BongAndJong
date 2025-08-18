@@ -237,6 +237,7 @@ public class InventoryUI : MonoBehaviour
         if (!isShop && !isReplacing && !isEsc && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
+            isNpc = active;
             inventoryPanel.SetActive(active);
 
             if (active)
@@ -266,17 +267,9 @@ public class InventoryUI : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Escape))
         {
             active = false;
+            isNpc = active;
             inventoryPanel.SetActive(active);
             Time.timeScale = 1f;
-        }
-
-        if (inventoryPanel.activeSelf)
-        {
-            isNpc = true;
-        }
-        else
-        {
-            isNpc = false;
         }
     }
 

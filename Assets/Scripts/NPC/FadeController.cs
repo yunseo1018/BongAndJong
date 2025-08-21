@@ -7,15 +7,18 @@ using UnityEngine.UI;
 public class FadeController : MonoBehaviour
 {
     [Header("# FadeCotrol")]
-    public Image fadeImage;
-    public float fadeDuration = 1f;
+    [SerializeField] private Image fadeImage;
+    [SerializeField] private float fadeDuration = 1f;
+    [SerializeField] private float sceneChangeTime = 1f;
 
     [Header("# 스테이지 매니저")]
     public StageManager stageManager;
+    public Player player;
 
     void Start()
     {
         StartCoroutine(FadeIn());
+        PlayerStop();
     }
 
     public void StartFadeOutAndLoadScene(int curStageNum)
@@ -41,20 +44,16 @@ public class FadeController : MonoBehaviour
             yield return null;
         }
 
-        // 잠깐 멈춤 (원하면 기다림 시간 조정 가능)
-        //yield return new WaitForSeconds(0.5f);
-
         // 씬 전환
-        StartCoroutine(FadeIn());
+        PlayerStop();
         stageManager.NextStage(curStageNum);
+        yield return new WaitForSeconds(sceneChangeTime);
+        StartCoroutine(FadeIn());
     }
 
     // 페이드 인(어두운 → 밝은)
     IEnumerator FadeIn()
     {
-        InventoryUI.instance.isNpc = true;
-        Time.timeScale = 0f;
-        
         float elapsed = 0f;
         Color c = fadeImage.color;
         float startAlpha = 1f;
@@ -64,7 +63,7 @@ public class FadeController : MonoBehaviour
         {
             elapsed += Time.unscaledDeltaTime;
 
-            float t = Mathf.Clamp01(elapsed /  fadeDuration);
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
             c.a = Mathf.Lerp(startAlpha, endAlpha, t);
             fadeImage.color = c;
 
@@ -74,7 +73,26 @@ public class FadeController : MonoBehaviour
         c.a = endAlpha;
         fadeImage.color = c;
 
-        Time.timeScale = 1f;
-        InventoryUI.instance.isNpc = false;
+        PlayerStart();
+    }
+
+    private void PlayerStart()
+    {
+        InventoryUI.instance.inInventory = false;
+        InventoryUI.instance.isScene = false;
+        player.GetComponent<Rigidbody2D>().gravityScale = 1f;
+    }
+
+    private void PlayerStop()
+    {
+        InventoryUI.instance.inInventory = true;
+        InventoryUI.instance.isScene = true;
+
+        Vector3 scale = player.transform.localScale;
+        scale.x = 1f;
+        player.transform.localScale = scale;
+        player.GetComponent<Rigidbody2D>().gravityScale = 0f;
+        player.GetComponent<Rigidbody2D>().velocity = Vector2.zero; 
+        player.GetComponent<Animator>().SetBool("isRun", false);
     }
 }

@@ -16,12 +16,14 @@ public class ItemNPC : MonoBehaviour
     [SerializeField] private GameObject shopItemPanel;
     [SerializeField] private Text purchase;
 
-    [Header("DropItem")]
+    [Header("BoxItem")]
     [SerializeField] private GameObject dropItemPanel;
     [SerializeField] private Text pickUp;
     [SerializeField] private Text destroy;
     public Image[] fKeyImages;
     int sellPrice = 0;
+    [SerializeField] public Item CurrentItem { get; private set; }
+
 
     void Awake()
     {
@@ -32,8 +34,8 @@ public class ItemNPC : MonoBehaviour
     {
         // 1) 메시지 세팅
         sellPrice = ItemSellText(data);
-        itemName.text = data.itemName;       
-        description.text = data.description;  
+        itemName.text = data.itemName;
+        description.text = data.description;
         tier.text = data.tier.ToString();
 
         if (itemId == 0) //#. ShopItem
@@ -42,7 +44,7 @@ public class ItemNPC : MonoBehaviour
             shopItemPanel.SetActive(true);
             purchase.text = $"구매하기 ($ {data.price})";
         }
-        else if(itemId == 1) //#. BoxItem
+        else if (itemId == 1) //#. BoxItem
         {
             shopItemPanel.SetActive(false);
             dropItemPanel.SetActive(true);
@@ -85,5 +87,16 @@ public class ItemNPC : MonoBehaviour
         }
 
         return sellPrice;
+    }
+
+
+    public void SetCurrentItem(Item item)
+    {
+        CurrentItem = item;
+    }
+
+    public bool IsCurrent(Item item)
+    {
+        return CurrentItem == item;
     }
 }

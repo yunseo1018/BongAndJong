@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class Item : MonoBehaviour
 {
     public ItemData itemData;
-    public ItemNPC itmeNpc;
+    public ItemNPC itemNpc;
     public bool isPlayerInRange = false;
     public int itemID; //#. 0: Drop 1: Box
     private bool positionFixed = false; // 한 번 정해지면 고정
@@ -22,14 +22,14 @@ public class Item : MonoBehaviour
 
     void Start()
     {
-        itmeNpc = InventoryUI.instance.itemNpc;
+        itemNpc = InventoryUI.instance.itemNpc;
         coll = GetComponent<Collider2D>();
 
         // 드랍된 아이템의 아이콘 적용
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         sr.sprite = itemData.icon;
 
-        fKeyImage = itmeNpc.fKeyImages[itemIndex];
+        fKeyImage = itemNpc.fKeyImages[itemIndex];
     }
 
     void OnEnable()
@@ -47,8 +47,9 @@ public class Item : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isPlayerInRange = true;
+            fKeyImage = itemNpc.fKeyImages[itemIndex];
+
             fKeyImage.color = new Color(1, 1, 1, 1);
-            
             
             if (!positionFixed)
             {
@@ -65,7 +66,7 @@ public class Item : MonoBehaviour
 
                 Vector3 panelPos = transform.position + offset;
 
-                itmeNpc.ShowPrompt(itemData, panelPos, itemID);
+                itemNpc.ShowPrompt(itemData, panelPos, itemID);
                 positionFixed = true; // 고정!
             }
         }
@@ -76,21 +77,29 @@ public class Item : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             fKeyImage.color = new Color(1, 1, 1, 0);
+            fKeyImage = itemNpc.fKeyImages[itemIndex + 1]; // 이미지 임시 교체/ 잠깐만 보관하는 느낌 
             isPlayerInRange = false;
             positionFixed = false; // 다음 진입 시 재판단 가능하게
 
             // NPC
-            itmeNpc.HidePrompt();
+            itemNpc.HidePrompt();
         }
     }
 
     void PickUpItemKey()
     {
+        bool invenActive = InventoryUI.instance.active;
+        bool isItemChange = PlayerManager.instace.playerInventory.isReplacing;
+        bool isShop = InventoryUI.instance.isShop;
+        bool isEsc = InventoryUI.instance.isEsc;
+
+        if (invenActive && isShop && isEsc) return;
+
         // ShopItem
-        if (isPlayerInRange && itemID == 0)
+        if (isPlayerInRange && itemID == 0) 
         {
-            // 인벤토리 비활성화 일때 가능
-            if (Input.GetKeyDown(KeyCode.F) && !InventoryUI.instance.active)
+            // 아이템 교체 아닐때만
+            if (Input.GetKeyDown(KeyCode.F) && !isItemChange)
             {
                 GetItem();
             }
@@ -114,7 +123,7 @@ public class Item : MonoBehaviour
                     fKeyImage.fillAmount = 1f;
                 }
             }
-            else if (Input.GetKeyUp(KeyCode.F))
+            else if (Input.GetKeyUp(KeyCode.F) && !isItemChange)// 아이템 교체 아닐때만
             {
                 // 아주 짧게 눌렀을 경우만 줍기
                 if (fKeyHoldTimer > 0f && fKeyHoldTimer <= 0.1f)

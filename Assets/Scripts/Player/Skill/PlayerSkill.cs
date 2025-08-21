@@ -43,10 +43,12 @@ public class PlayerSkill : MonoBehaviour
 
     void Update()
     {
-        bool isNpc = InventoryUI.instance.isNpc;
+        bool isInven = InventoryUI.instance.inInventory;
+        bool isShop = InventoryUI.instance.isShop;
+        bool isEsc = InventoryUI.instance.isEsc;
 
         //#. 인벤토리 창 열었을때 행동 금지
-        if (!isNpc)
+        if (!isInven && !isShop && !isEsc)
         {
             UseSkill();
         }

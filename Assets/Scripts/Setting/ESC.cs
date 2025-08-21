@@ -27,10 +27,10 @@ public class ESC : MonoBehaviour
     {
         bool isReplacing = PlayerManager.instace.playerInventory.isReplacing;
         bool isShop = InventoryUI.instance.isShop;
-        bool isNpc = InventoryUI.instance.isNpc;
+        bool isInven = InventoryUI.instance.inInventory;
 
-        //#. 아이템 교체, 아이템 샵, NPC가 아닐때만
-        if (Input.GetKeyDown(KeyCode.Escape) && !isReplacing && !isShop && !isNpc)
+        //#. 아이템 교체, 아이템 샵, 인벤토리가 아닐때만
+        if (Input.GetKeyDown(KeyCode.Escape) && !isReplacing && !isShop && !isInven)
         {
             SoundManager.instance.SoundPlayer(SoundType.SlotMove);
 
@@ -42,6 +42,7 @@ public class ESC : MonoBehaviour
 
             isActive = !isActive;
             InventoryUI.instance.isEsc = isActive;
+
         }
 
         //#. 활성화 비활성화
@@ -50,9 +51,9 @@ public class ESC : MonoBehaviour
             Time.timeScale = 0f;
             escPanel.transform.localScale = Vector3.one;
         }
-        else
+        else if(!isActive && !isInven)
         {
-            //Time.timeScale = 1f;
+            Time.timeScale = 1f;
             escPanel.transform.localScale = Vector3.zero;
         }
     }

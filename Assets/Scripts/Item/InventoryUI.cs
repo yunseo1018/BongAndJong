@@ -24,7 +24,8 @@ public class InventoryUI : MonoBehaviour
     public Text itemEffectText;
     public Text itemTierText;
     public Text itemDestroyText;
-    public GameObject dropPanel;
+    public GameObject itemSellPanel;
+    bool isSellPanel = true;
 
     [Header("# 아이템 삭제 관련")]
     public Image fKeyFillImage; // 드랍 게이지 UI 이미지
@@ -36,13 +37,15 @@ public class InventoryUI : MonoBehaviour
     private ItemData replaceItem;
 
     [Header("# 드랍 시간")]
-    private float fKeyHoldTime = 0f;     // F 키 누른 시간
     public float holdThreshold = 2f;     // 최소 누르는 시간 (초)
+    private float fKeyHoldTime = 0f;     // F 키 누른 시간
 
     [Header("# Check")]
-    public bool isNpc;
-    public bool isShop;
-    public bool isEsc;
+    public bool inInventory = false;
+    public bool isShop = false;
+    public bool isEsc = false;
+    public bool isScene = false;
+    public float waitEsc = 1f;
 
     private int currentIndex = 0;
     private int rowSize = 3;
@@ -176,7 +179,9 @@ public class InventoryUI : MonoBehaviour
         itemEffectText.text = item.effect;
         itemTierText.text = item.tier.ToString(); // 등급: 일반, 희귀, 전설, ...
         itemDestroyText.text = $"파괴하기 ($ {sellPrice})";
-        dropPanel.SetActive(true);
+
+        if (isSellPanel) { itemSellPanel.SetActive(true); }
+        else { itemSellPanel.SetActive(false); }
     }
 
     // 빈공간(슬롯에 아이템이 없을때) 초기화
@@ -189,7 +194,7 @@ public class InventoryUI : MonoBehaviour
         itemEffectText.text = "";
         itemTierText.text = "";
         itemDestroyText.text = "";
-        dropPanel.SetActive(false);
+        itemSellPanel.SetActive(false);
     }
 
     public void UpdateInventoryDisplay(List<ItemData> items)
@@ -237,7 +242,7 @@ public class InventoryUI : MonoBehaviour
         if (!isShop && !isReplacing && !isEsc && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
-            isNpc = active;
+            inInventory = active;
             inventoryPanel.SetActive(active);
 
             if (active)
@@ -264,21 +269,22 @@ public class InventoryUI : MonoBehaviour
                 Time.timeScale = 1f;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            active = false;
-            isNpc = active;
-            inventoryPanel.SetActive(active);
-            Time.timeScale = 1f;
-        }
+        //else if (Input.GetKeyDown(KeyCode.Escape))
+        //{
+        //    active = false;
+        //    inventoryPanel.SetActive(active);
+        //    StartCoroutine(WaitEsc());
+        //    Time.timeScale = 1f;
+        //}
     }
 
     // 인벤토리 꽉 찼을때 아이템 먹을시 인벤토리창 활성화
     public void ShowInventoryReplaceMode(ItemData newItem, List<ItemData> items)
     {
         active = true;
+        isSellPanel = false; 
         inventoryPanel.SetActive(active);
-        isNpc = active;
+        inInventory = active;
         Time.timeScale = 0f;
         replaceItem = newItem;
         currentIndex = 0;
@@ -297,7 +303,7 @@ public class InventoryUI : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Return))
         {
             isReplaceMode = true;
-            isNpc = false;
+            inInventory = false;
             PlayerManager.instace.playerInventory.ItemSelectDestroy();
             PlayerManager.instace.playerInventory.ConfirmReplace(currentIndex);
             HideInventoryPanel();
@@ -305,10 +311,10 @@ public class InventoryUI : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.Escape))
         {
-            isNpc = false;
             isReplaceMode = false;
             PlayerManager.instace.playerInventory.CancelReplace();
             HideInventoryPanel();
+            StartCoroutine(WaitEsc());
         }
     }
 
@@ -316,8 +322,16 @@ public class InventoryUI : MonoBehaviour
     public void HideInventoryPanel()
     {
         active = false;
+        isSellPanel = true;
         inventoryPanel.SetActive(active);
         Time.timeScale = 1f;
         replaceItem = null;
+    }
+
+    // esc 중복 방지를 위해 시간 확보
+    IEnumerator WaitEsc()
+    {
+        yield return new WaitForSeconds(waitEsc);
+        inInventory = false;
     }
 }

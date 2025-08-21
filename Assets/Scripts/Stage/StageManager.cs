@@ -1,3 +1,4 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,8 +11,14 @@ public class StageManager : MonoBehaviour
         public GameObject stage;
         public List<Transform> enemySpawner = new List<Transform>();
         public Vector3 playerPos;
+        public Collider2D coll;
     }
 
+    [Header("Camera")]
+    public CinemachineConfiner2D confiner;
+    public CinemachineVirtualCamera vCam;
+
+    [Header("Player")]
     public Transform player;
     public List<Stage> stages;
     public int stageIndex = 0;
@@ -21,6 +28,34 @@ public class StageManager : MonoBehaviour
         stageIndex++;
         stages[curStageNum].stage.SetActive(false);
         stages[stageIndex].stage.SetActive(true);
-        player.position = Vector3.zero;
+        player.position = stages[stageIndex].playerPos;
+
+        //카메라 경계선
+        confiner.m_BoundingShape2D = stages[stageIndex].coll;
+        confiner.InvalidateCache();
+
+        // 카메라 댐핑 잠깐 꺼주기
+        StartCoroutine(ResetCameraDamping());
+    }
+
+    private IEnumerator ResetCameraDamping()
+    {
+        // 카메라 Body(FramingTransposer)에 접근
+        var transposer = vCam.GetCinemachineComponent<CinemachineFramingTransposer>();
+        if (transposer == null) yield break;
+
+        float prevXDamping = transposer.m_XDamping;
+        float prevYDamping = transposer.m_YDamping;
+
+        // 댐핑을 0으로 → 즉시 따라가도록
+        transposer.m_XDamping = 0f;
+        transposer.m_YDamping = 0f;
+
+        // 한 프레임 기다렸다가
+        yield return null;
+
+        // 원래 값 복원
+        transposer.m_XDamping = prevXDamping;
+        transposer.m_YDamping = prevYDamping;
     }
 }

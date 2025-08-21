@@ -6,8 +6,8 @@ public class Player : MonoBehaviour
 {
     [HideInInspector] public PlayerSkill playerSkill;
     [HideInInspector] public ParryingSkill parryingLogic;
-    PlayerHP playerHP;
     Rigidbody2D rigid;
+    PlayerHP playerHP;
     Animator animator;
     SpriteRenderer spriteRenderer;
         
@@ -75,12 +75,12 @@ public class Player : MonoBehaviour
 
         if (isknockback) return; //#. 넉백 중이면 리턴
 
-        bool isNpc = InventoryUI.instance.isNpc;
+        bool isInven = InventoryUI.instance.inInventory;
         bool isEsc = InventoryUI.instance.isEsc;
         
         // #. 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
         // #. 바닥에서 공격할땐 속도 멈추기
-        if (!playerSkill.useSkill || isNpc || isEsc)
+        if (!playerSkill.useSkill || isInven || isEsc)
         {
             // #. 공중에서 공격할땐 기본 속도
             if (!canJump) { Move(); return; }
@@ -89,7 +89,7 @@ public class Player : MonoBehaviour
             animator.SetBool("isRun", false);
             return;
         }
-        else if (playerSkill.useSkill && !isNpc && !isEsc)
+        else if (playerSkill.useSkill && !isInven && !isEsc)
         {
             //#. 스킬 사용중이 아니거나, 인벤토리, ESC 창 닫혀있을때만 행동
             Move();
@@ -155,6 +155,8 @@ public class Player : MonoBehaviour
     //#. 중력 가속 디테일
     void ApplyFallGravity()
     {
+        if (InventoryUI.instance.isScene) { return; } //씬 교체될때는 중력 금지
+
         Vector2 velocity = rigid.velocity;
 
         //#. 플랫폼 낙하

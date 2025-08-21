@@ -15,7 +15,7 @@ public class StatsShop : MonoBehaviour
         if (isTirgger && Input.GetKeyDown(KeyCode.F))
         {
             isOnOff = !isOnOff;
-            InventoryUI.instance.isNpc = isOnOff;
+            InventoryUI.instance.inInventory = isOnOff;
             InventoryUI.instance.isShop = isOnOff;
             statsPanel.SetActive(isOnOff);
 
@@ -34,7 +34,7 @@ public class StatsShop : MonoBehaviour
         if (isOnOff && Input.GetKeyDown(KeyCode.Escape))
         {
             isOnOff = false;
-            InventoryUI.instance.isNpc = isOnOff;
+            InventoryUI.instance.inInventory = isOnOff;
             InventoryUI.instance.isShop = isOnOff;
             statsPanel.SetActive(isOnOff);
             Time.timeScale = 1f;

@@ -287,10 +287,4 @@ public class Player : MonoBehaviour
         spriteRenderer.color = Color.white;
         isknockback = false;
     }
-
-    //#. 다시 시작 
-    void Reset()
-    {
-        PlayerManager.instace.Replay();
-    }
 }

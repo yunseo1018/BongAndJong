@@ -19,7 +19,9 @@ public class StageManager : MonoBehaviour
     public CinemachineVirtualCamera vCam;
 
     [Header("Player")]
-    public Transform player;
+    public Player player;
+
+    [Header("Stage")]
     public List<Stage> stages;
     public int stageIndex = 0;
 
@@ -28,7 +30,7 @@ public class StageManager : MonoBehaviour
         stageIndex++;
         stages[curStageNum].stage.SetActive(false);
         stages[stageIndex].stage.SetActive(true);
-        player.position = stages[stageIndex].playerPos;
+        player.transform.position = stages[stageIndex].playerPos;
 
         //카메라 경계선
         confiner.m_BoundingShape2D = stages[stageIndex].coll;

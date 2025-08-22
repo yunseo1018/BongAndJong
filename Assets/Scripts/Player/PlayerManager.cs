@@ -11,6 +11,7 @@ public class PlayerManager : MonoBehaviour
     [Header("# Scripts")]
     public PlayerStats playerStats;
     public UpgradeProgression progression;
+    public Player player;
     public PlayerHP playerHP;
     public StackManager stackHP;
     public PlayerInventory playerInventory;
@@ -21,12 +22,15 @@ public class PlayerManager : MonoBehaviour
     public BulletPooler bulletPooler;
     public DamagePopupPooler dmgPopupPooler;
 
-    [Header("# UI")]
+    [Header("# Player UI")]
     public Slider hpBar;
     public Slider stackHpBar;
     public Text hpText;
     public Text stackHpText;
     public Text goldText;
+
+    [Header("# PlayerSpawnEffect")]
+    public ParticleSystem spawnEffct;
 
     [Header("# 레벨업 설정")]
     public int maxLevel = 5;
@@ -212,9 +216,40 @@ public class PlayerManager : MonoBehaviour
         UpdateGlodUI(sellPrice);
     }
 
+    //#.죽었을때
     public void Replay()
     {
         SceneManager.LoadScene(0);
     }
 
+    //#. 스테이지 교체할때 사용
+    public void PlayerStart()
+    {
+        InventoryUI.instance.inInventory = false;
+        InventoryUI.instance.isScene = false;
+        player.GetComponent<Rigidbody2D>().gravityScale = 1f;
+        player.transform.GetComponent<SpriteRenderer>().color = Color.white;
+    }
+
+    //#. 스테이지 교체할때 사용
+    public void PlayerStop()
+    {
+        InventoryUI.instance.inInventory = true;
+        InventoryUI.instance.isScene = true;
+
+        Vector3 scale = player.transform.localScale;
+        scale.x = 1f;
+        player.transform.localScale = scale;
+        player.GetComponent<Rigidbody2D>().gravityScale = 0f;
+        player.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        player.transform.GetComponent<SpriteRenderer>().color = Color.clear;
+        player.GetComponent<Animator>().SetTrigger("isDrop");
+    }
+
+    //#. 플레이어 스폰 이펙트
+    public void PlayerSpawn()
+    {
+        spawnEffct.Play();
+
+    }
 }

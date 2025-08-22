@@ -13,12 +13,11 @@ public class FadeController : MonoBehaviour
 
     [Header("# 스테이지 매니저")]
     public StageManager stageManager;
-    public Player player;
 
     void Start()
     {
-        StartCoroutine(FadeIn());
-        PlayerStop();
+        //StartCoroutine(FadeIn());
+        //PlayerManager.instace.PlayerStop();
     }
 
     public void StartFadeOutAndLoadScene(int curStageNum)
@@ -45,7 +44,7 @@ public class FadeController : MonoBehaviour
         }
 
         // 씬 전환
-        PlayerStop();
+        PlayerManager.instace.PlayerStop();
         stageManager.NextStage(curStageNum);
         yield return new WaitForSeconds(sceneChangeTime);
         StartCoroutine(FadeIn());
@@ -73,26 +72,9 @@ public class FadeController : MonoBehaviour
         c.a = endAlpha;
         fadeImage.color = c;
 
-        PlayerStart();
+        PlayerManager.instace.PlayerSpawn();
+        yield return new WaitForSeconds(0.25f);
+        PlayerManager.instace.PlayerStart();
     }
 
-    private void PlayerStart()
-    {
-        InventoryUI.instance.inInventory = false;
-        InventoryUI.instance.isScene = false;
-        player.GetComponent<Rigidbody2D>().gravityScale = 1f;
-    }
-
-    private void PlayerStop()
-    {
-        InventoryUI.instance.inInventory = true;
-        InventoryUI.instance.isScene = true;
-
-        Vector3 scale = player.transform.localScale;
-        scale.x = 1f;
-        player.transform.localScale = scale;
-        player.GetComponent<Rigidbody2D>().gravityScale = 0f;
-        player.GetComponent<Rigidbody2D>().velocity = Vector2.zero; 
-        player.GetComponent<Animator>().SetBool("isRun", false);
-    }
 }

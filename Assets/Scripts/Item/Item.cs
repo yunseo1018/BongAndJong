@@ -47,7 +47,7 @@ public class Item : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isPlayerInRange = true;
-            fKeyImage = itemNpc.fKeyImages[itemIndex];
+            fKeyImage = itemNpc.fKeyImages[itemIndex = itemIndex > 2 ? 2 : 0];
 
             fKeyImage.color = new Color(1, 1, 1, 1);
             

@@ -1,44 +1,56 @@
+﻿using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PlayerSkill : MonoBehaviour
 {
-    [Header("����, ��ų����ð�")]
+    [Header("물리, 스킬진행시간")]
     public Collider2D[] skillColliders;
     public float[] skillDurations;
 
-    [Header("��ų ��Ÿ��")]
-    public bool skill1;
-    public bool skill2;
-    public bool skill3;
-    public float timer1;
-    public float timer2;
-    public float timer3;
+    [Header("스킬 쿨타임")]
+    public bool isParryingSkill;
+    public bool isSpesialSkill;
+    public float parryingTimer;
+    public float SpecialTimer;
 
-    [Header("��ų UI")]
+    [Header("스킬 UI")]
     public Image parrying;
+    public Image spesial;
     public bool useParrying;
+    public bool useSpesial;
+
+    [Header("콤보 설정 (3콤보)")]
+    public float[] comboTotalTimes = { 0.45f, 0.5f, 0.6f };
+    public float[] comboHitStarts = { 0.10f, 0.12f, 0.18f };
+    public float[] comboHitEnds = { 0.22f, 0.28f, 0.34f };
+    public float[] comboNextWinStarts = { 0.18f, 0.24f, 0.00f }; // 3타는 다음 없음
+    public float[] comboNextWinEnds = { 0.36f, 0.42f, 0.00f };
+    public float inputBufferTime = 0.2f;   // 다음 타 입력 버퍼
+
+    [Space(10f)]
+    [HideInInspector] public bool useSkill = true;
+    
+    int comboIndex = -1; // -1 = 비공격 상태
+    float comboTimer = 0f;
+    bool isAttacking = false;
+    bool bufferedAttack = false;
+    float bufferTimer = 0f;
 
     StackManager stackManager;
     Animator animator;
-    Rigidbody2D rb;
-    [HideInInspector] public bool useSkill = true;
-  
+
     void Start()
     {
         stackManager = PlayerManager.instace.stackHP;
         animator = GetComponent<Animator>();
-        rb = GetComponent<Rigidbody2D>();
 
-        foreach (var skill in skillColliders)
-        {
-            skill.enabled = false;
-        }
+        foreach (var skill in skillColliders) { skill.enabled = false; }
 
-        timer1 = 100;
-        timer2 = 100;
-        timer3 = 100;
+        // 쿨타임 초기화(임시)
+        parryingTimer = SpecialTimer = 100;
     }
 
     void Update()
@@ -47,49 +59,124 @@ public class PlayerSkill : MonoBehaviour
         bool isShop = InventoryUI.instance.isShop;
         bool isEsc = InventoryUI.instance.isEsc;
 
-        //#. �κ��丮 â �������� �ൿ ����
+        //#. 인벤토리 창 열었을때 행동 금지
         if (!isInven && !isShop && !isEsc)
         {
-            UseSkill();
+            HandleInputs(); //입력 분리
         }
 
-        SkillReuse();
+        UpdateCombo(); // 콤보 상태 갱신(항상)
+        SkillReuse(); // 쿨타임
     }
 
-    void UseSkill()
+    void HandleInputs()
     {
-        //#. �������� ��ų ����� �������� ������ų ��밡��!
-        if (useSkill)
+        //#. 기본공격
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            if (Input.GetKeyDown(KeyCode.E))
+            // 공격 중 아니면 1타 시작
+            if (!isAttacking && useSkill)
             {
-                Skill(0);//#. �⺻����
-                animator.SetTrigger("isAttack");
-                SoundManager.instance.SoundPlayer(SoundType.Attack);
+                StartCombo();
+                animator.SetTrigger("isAttack1");
             }
-
-            if (skill2 && Input.GetKeyDown(KeyCode.W))
+            else
             {
-                animator.SetTrigger("isParrying");
-                Skill(1);//#. �и�
-                useParrying = true;
-                timer2 = 0;
+                // 공격 중이면 버퍼에 저장 (다음 윈도우에서 체인)
+                bufferedAttack = true;
+                bufferTimer = inputBufferTime;
             }
+        }
 
-            if (Input.GetKeyDown(KeyCode.Q))
+        //#. 패링
+        if (isParryingSkill && Input.GetKeyDown(KeyCode.W))
+        {
+            animator.SetTrigger("isParrying");
+            Skill(1);
+            useParrying = true;
+            parryingTimer = 0;
+        }
+
+        //#. 스페셜 공격
+        if (isSpesialSkill && Input.GetKeyDown(KeyCode.Q))
+        {
+            if (stackManager.currentStackHP >= 20)
             {
-                if (stackManager.currentStackHP >= 20)
-                {
-                    Skill(2);//#. Ư������
-                    animator.SetTrigger("isJong");
-                    stackManager.Boom();
-                }
-                else
-                    Debug.Log("���� ����..");
+                Skill(2);
+                animator.SetTrigger("isJong");
+                stackManager.Boom();
+                SpecialTimer = 0;
+            }
+            else
+            {
+                Debug.Log("스택 부족..");
             }
         }
     }
 
+    void UpdateCombo()
+    {
+        // 버퍼 감소
+        if (bufferedAttack)
+        {
+            bufferTimer -= Time.deltaTime;
+            if(bufferTimer <= 0f) { bufferedAttack = false; }
+        }
+
+        if(!isAttacking) return;
+
+        comboTimer += Time.deltaTime;
+
+        // 다음 입력 윈도우에서 버퍼가 있으면 다음 타로
+        if (comboIndex < 2) // 0,1타만 다음 윈도우 존재
+        {
+            var winStart = comboNextWinStarts[comboIndex];
+            var winEnd = comboNextWinEnds[comboIndex];
+            if (bufferedAttack && comboTimer >= winStart && comboTimer <= winEnd)
+            {
+                bufferedAttack = false;
+                NextComboStep();
+                return;
+            }
+        }
+
+        // 현재 타 종료
+        if (comboTimer >= comboTotalTimes[comboIndex])
+        {
+            EndCombo(); // 윈도우 놓쳤으면 콤보 종료
+        }
+    }
+
+    void StartCombo()
+    {
+        isAttacking = true;
+        useSkill = false;          // 콤보 중 다른 스킬 차단(필요 시 규칙 수정)
+        comboIndex = 0;
+        comboTimer = 0f;
+
+        AdjustSkillColliderDirection(skillColliders[0]);
+    }
+
+    void NextComboStep()
+    {
+        comboIndex++;
+        comboTimer = 0f;
+
+        AdjustSkillColliderDirection(skillColliders[0]);
+
+        // 애니메이터 트리거 (각 타 별로)
+        if (comboIndex == 1) animator.SetTrigger("isAttack2");
+        else if (comboIndex == 2) animator.SetTrigger("isAttack3");
+    }
+
+    void EndCombo()
+    {
+        // 마지막 타가 아니고 버퍼가 남아 있어도 윈도우가 끝났다면 종료
+        isAttacking = false;
+        comboIndex = -1;
+        comboTimer = 0f;
+        useSkill = true; // 다른 스킬 재허용
+    }
 
     void Skill(int index)
     {
@@ -97,47 +184,72 @@ public class PlayerSkill : MonoBehaviour
         {
             useSkill = false;
 
-            AdjustSkillColliderDirection(skillColliders[index]);//#. ���� ���߱�
-            StartCoroutine(EnableSkillCollider(index));//#. �ݶ��̴� Ȱ��ȭ
+            AdjustSkillColliderDirection(skillColliders[index]);//#. 방향 맞추기
+            StartCoroutine(EnableSkillCollider(index));//#. 콜라이더 활성화
         }
     }
 
-    // ��ų ����ð�
+    // 스킬 재사용시간
     void SkillReuse()
     {
-        timer1 += Time.deltaTime;
-        timer2 += Time.deltaTime;
-        timer3 += Time.deltaTime;
+        parryingTimer += Time.deltaTime;
+        SpecialTimer += Time.deltaTime;
 
-        skill2 = timer2 >= 5;
+        isParryingSkill = parryingTimer >= 5;
+        isSpesialSkill = SpecialTimer >= 3;
 
-        parrying.fillAmount = timer2 / 5;
+        parrying.fillAmount = Mathf.Clamp01(parryingTimer / 5f);
+        spesial.fillAmount = Mathf.Clamp01(SpecialTimer / 5f);
     }
 
-    //#. ��ų ���ð�
+    //#. 스킬 사용시간
     IEnumerator EnableSkillCollider(int index)
     {
         skillColliders[index].enabled = true;
         yield return new WaitForSeconds(skillDurations[index]);
         skillColliders[index].enabled = false;
         useParrying = false;
-        useSkill = true;
+
+        // 콤보 중이 아니라면만 useSkill 풀기
+        if (!isAttacking) useSkill = true;
     }
 
-    //#. ��ų �ݶ��̴� �÷��̾� �ٶ󺸴� ���⿡ �°� ����
+    //#. 스킬 콜라이더 플레이어 바라보는 방향에 맞게 시전
     void AdjustSkillColliderDirection(Collider2D collider)
     {
         Vector3 localPos = collider.transform.localPosition;
-
-        if(transform.localScale.x < 0)//#. ����
-        {
-            localPos.x = -Mathf.Abs(localPos.x);
-        }
-        else//#. ������
-        {
-            localPos.x = Mathf.Abs(localPos.x);
-        }
-
+        localPos.x = (transform.localScale.x < 0) ? -Mathf.Abs(localPos.x) : Mathf.Abs(localPos.x);
         collider.transform.localPosition = localPos;
+    }
+
+    // 1) 콤보 창 열기/닫기 — Animator Bool을 켜고 끄기
+    public void Anim_ComboWindow_Open()
+    {
+        animator.SetBool("ComboWindow", false);
+
+        // 이미 E를 눌러서 버퍼가 있다면, 여기서 바로 다음 트리거 발사
+        if (bufferedAttack && comboIndex >= 0 && comboIndex < 2)
+        {
+            bufferedAttack = false;
+            if (comboIndex == 0) animator.SetTrigger("isAttack2");
+            else animator.SetTrigger("isAttack3");
+        }
+    }
+
+    public void Anim_ComboWindow_Close()
+    {
+        animator.SetBool("ComboWindow", true);
+    }
+
+    // 2) 현재 타 끝 — 콤보 종료(선택)
+    public void Anim_Combo_End()
+    {
+        EndCombo();
+    }
+
+    // 애니메이션 이벤트에 넣는 사운드
+    public void AttackSound()
+    {
+        SoundManager.instance.SoundPlayer(SoundType.Attack);
     }
 }

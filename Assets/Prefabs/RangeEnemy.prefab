@@ -387,7 +387,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 515928562345996150, guid: a77b1ca0d58efc341aba46a5f73d6b22, type: 3}
   maxDetectRange: 6
   minDetectRange: 3
-  chargeTime: 1.5
+  chargeTime: 1.2
   chargeTimer: 0
   projectileRange: 15
   projectileSpeed: 15

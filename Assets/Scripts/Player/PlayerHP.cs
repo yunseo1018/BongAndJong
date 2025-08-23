@@ -94,6 +94,7 @@ public class PlayerHP : MonoBehaviour
     {
         isDead = true;
         Debug.Log("플레이어 사망");
+        PlayerManager.instace.Replay();
     }
 
     //#.플레이어 데미지 팝업

@@ -219,7 +219,7 @@ public class PlayerManager : MonoBehaviour
     //#.죽었을때
     public void Replay()
     {
-        SceneManager.LoadScene(0);
+        StartCoroutine(PlayerDie());
     }
 
     //#. 스테이지 교체할때 사용
@@ -250,6 +250,12 @@ public class PlayerManager : MonoBehaviour
     public void PlayerSpawn()
     {
         spawnEffct.Play();
+    }
 
+    //#. 플레이어 죽었을때 유예시간
+    IEnumerator PlayerDie()
+    {
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene(0);
     }
 }

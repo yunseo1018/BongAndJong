@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,7 +33,10 @@ public class PlayerSkill : MonoBehaviour
 
     [Space(10f)]
     [HideInInspector] public bool useSkill = true;
+    [SerializeField] bool notDoubleSkill;
+    int skillNum = 0;
     
+    [Space(10f)]
     int comboIndex = -1; // -1 = 비공격 상태
     float comboTimer = 0f;
     bool isAttacking = false;
@@ -66,7 +70,8 @@ public class PlayerSkill : MonoBehaviour
         }
 
         UpdateCombo(); // 콤보 상태 갱신(항상)
-        SkillReuse(); // 쿨타임
+        SkillReuse();  // 쿨타임
+        UpdateIconSkill(); // 스페셜 스킬 아이콘
     }
 
     void HandleInputs()
@@ -89,23 +94,25 @@ public class PlayerSkill : MonoBehaviour
         }
 
         //#. 패링
-        if (isParryingSkill && Input.GetKeyDown(KeyCode.W))
+        if (isParryingSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.W))
         {
             animator.SetTrigger("isParrying");
             Skill(1);
             useParrying = true;
             parryingTimer = 0;
+            StartCoroutine(UsingSkill(1));
         }
 
         //#. 스페셜 공격
-        if (isSpesialSkill && Input.GetKeyDown(KeyCode.Q))
+        if (isSpesialSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.Q))
         {
             if (stackManager.currentStackHP >= 20)
             {
-                Skill(2);
                 animator.SetTrigger("isJong");
                 stackManager.Boom();
                 SpecialTimer = 0;
+                useSkill = false;
+                StartCoroutine(UsingSkill(2));
             }
             else
             {
@@ -199,7 +206,31 @@ public class PlayerSkill : MonoBehaviour
         isSpesialSkill = SpecialTimer >= 3;
 
         parrying.fillAmount = Mathf.Clamp01(parryingTimer / 5f);
-        spesial.fillAmount = Mathf.Clamp01(SpecialTimer / 5f);
+        spesial.fillAmount = Mathf.Clamp01(SpecialTimer / 3f);
+    }
+
+    //#. 스킬 아이콘 
+    void UpdateIconSkill()
+    {
+        //#. 스킬 동시 사용 금지
+        if (notDoubleSkill)
+        {
+            if (skillNum == 2)//#. 패링 사용중
+                parrying.color = Color.clear;
+            else if(skillNum == 1)//#. 스페셜 사용중
+                spesial.color = Color.clear;
+        }
+        else
+        {
+            //#. 패링
+            parrying.color = Color.white;
+
+            //#. 스페셜 스킬 사용 여부
+            if (stackManager.currentStackHP >= 20)
+                spesial.color = Color.white;
+            else
+                spesial.color = Color.clear;
+        }
     }
 
     //#. 스킬 사용시간
@@ -212,6 +243,21 @@ public class PlayerSkill : MonoBehaviour
 
         // 콤보 중이 아니라면만 useSkill 풀기
         if (!isAttacking) useSkill = true;
+    }
+
+    //#. 스킬 동시에 사용금지, 유예시간, 동타임에는 스킬 하나만 사용가능
+    IEnumerator UsingSkill(int index)
+    {
+        skillNum = index;
+        notDoubleSkill = true;
+        yield return new WaitForSeconds(0.5f);
+        notDoubleSkill = false;
+    }
+
+    //#. 애니메이션 이벤트 참조
+    public void EndSpesial()
+    {
+        useSkill = true;
     }
 
     //#. 스킬 콜라이더 플레이어 바라보는 방향에 맞게 시전

@@ -14,8 +14,8 @@ public class PlayerSkill : MonoBehaviour
     [Header("스킬 쿨타임")]
     public bool isParryingSkill;
     public bool isSpesialSkill;
-    public float parryingTimer;
-    public float SpecialTimer;
+    private float parryingTimer;
+    private float SpecialTimer;
 
     [Header("스킬 UI")]
     public Image parrying;
@@ -25,8 +25,6 @@ public class PlayerSkill : MonoBehaviour
 
     [Header("콤보 설정 (3콤보)")]
     public float[] comboTotalTimes = { 0.45f, 0.5f, 0.6f };
-    public float[] comboHitStarts = { 0.10f, 0.12f, 0.18f };
-    public float[] comboHitEnds = { 0.22f, 0.28f, 0.34f };
     public float[] comboNextWinStarts = { 0.18f, 0.24f, 0.00f }; // 3타는 다음 없음
     public float[] comboNextWinEnds = { 0.36f, 0.42f, 0.00f };
     public float inputBufferTime = 0.2f;   // 다음 타 입력 버퍼

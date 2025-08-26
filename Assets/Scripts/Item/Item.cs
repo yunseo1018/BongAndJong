@@ -26,11 +26,11 @@ public class Item : MonoBehaviour
         coll = GetComponent<Collider2D>();
 
         // 드랍된 아이템의 아이콘 적용
-        SpriteRenderer sr = GetComponent<SpriteRenderer>();
-        sr.sprite = itemData.icon;
+        SpriteUpdate();
 
         fKeyImage = itemNpc.fKeyImages[itemIndex];
     }
+
 
     void OnEnable()
     {
@@ -118,7 +118,7 @@ public class Item : MonoBehaviour
                 {
                     PlayerManager.instace.ItemSell(itemData); //아이템 판매 가격 Get
                     PlayerManager.instace.playerInventory.ItemSelectDestroy(); // 3초 이상 누르면 파괴
-                    SoundManager.instance.SoundPlayer(SoundType.Money);
+                    SoundManager.instance.SoundPlayer(SoundType.Gold);
                     fKeyHoldTimer = 0f;
                     fKeyImage.fillAmount = 1f;
                 }
@@ -184,6 +184,9 @@ public class Item : MonoBehaviour
                     DestroyItem(); // 보기 3개중 선택하면 아이템 제거
                 }
                 break;
+            case 2:
+                //#######상점용 랜덤 아이템 만들지말지 고민중##########
+                break;
         }
     }
 
@@ -199,5 +202,11 @@ public class Item : MonoBehaviour
     void CollEnable()
     {
         coll.enabled = true;
+    }
+
+    public void SpriteUpdate()
+    {
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        sr.sprite = itemData.icon;
     }
 }

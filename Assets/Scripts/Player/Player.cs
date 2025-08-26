@@ -58,11 +58,11 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        //#.플레이어가 죽으면 동작 금지
+        //#.플레이어가 죽었을때 동작 금지
         if (playerHP.isDead)
         {
             rigid.velocity = Vector2.zero;
-            Invoke("Reset", 2f);
+            //#. 플레이어 사망
             return;
         }
 
@@ -196,7 +196,7 @@ public class Player : MonoBehaviour
         if(hit.collider != null)
         {
             //#. 땅에 닿으면 플랫폼 Drop 애니메이션 false
-            animator.SetBool("isDrop", false);
+            animator.SetBool("isLanding", true);
 
             //#. hit.normal.y :표면의 방향을 의미
             // y값이 1에 가까우면 "수직 위쪽", 0이면 "벽", -1이면 "천장" -> 따라서 > 0.7은 수평에 가까운 평평한 바닥이라는 의미
@@ -230,9 +230,10 @@ public class Player : MonoBehaviour
 
         if(hit.collider != null && hit.collider.CompareTag("Floor"))
         {
-            StartCoroutine(DropThrough());
             //#. 플랫폼 통과할때 Drop 애니메이션 true
-            animator.SetBool("isDrop", true);
+            animator.SetBool("isLanding", false);
+            animator.SetTrigger("isDroping");
+            StartCoroutine(DropThrough());
         }
     }
 

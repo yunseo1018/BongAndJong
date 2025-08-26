@@ -108,7 +108,175 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: player_attack3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.33, y: 0.21}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea311ec2f486e440b0cb1ce887eed05
+      internalID: 1402101565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_1
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.33, y: 0.21}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f546c524fb9e06545b4b8d8fb0be1a4b
+      internalID: -206096578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_2
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.33, y: 0.21}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 361c46698e70d6d498135c90eab338fa
+      internalID: 786215948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_3
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.33, y: 0.21}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7338cd89d7f59fa41a9f7f05c4c294d6
+      internalID: 1731304287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_4
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.34, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f68faa7473b591d468758eaf530ed25a
+      internalID: 804424367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_5
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.34, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52bd8dd273bdffa469d4835c119b18d4
+      internalID: 1685396025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_6
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.34, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83872a1b616ab8a489e049d3aaa01293
+      internalID: 158026940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player_attack3_7
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 0
+        width: 117
+        height: 129
+      alignment: 9
+      pivot: {x: 0.34, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 239c2af3ebc34b54fad6320f811205d3
+      internalID: -1513959145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -119,7 +287,15 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      player_attack3_0: 1402101565
+      player_attack3_1: -206096578
+      player_attack3_2: 786215948
+      player_attack3_3: 1731304287
+      player_attack3_4: 804424367
+      player_attack3_5: 1685396025
+      player_attack3_6: 158026940
+      player_attack3_7: -1513959145
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

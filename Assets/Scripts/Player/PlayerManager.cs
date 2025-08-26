@@ -222,7 +222,7 @@ public class PlayerManager : MonoBehaviour
         StartCoroutine(PlayerDie());
     }
 
-    //#. 스테이지 교체할때 사용
+    //#. 스테이지 문에서 나갈때
     public void PlayerStart()
     {
         InventoryUI.instance.inInventory = false;
@@ -231,7 +231,7 @@ public class PlayerManager : MonoBehaviour
         player.transform.GetComponent<SpriteRenderer>().color = Color.white;
     }
 
-    //#. 스테이지 교체할때 사용
+    //#. 스테이지 문 들어갈때
     public void PlayerStop()
     {
         InventoryUI.instance.inInventory = true;
@@ -243,7 +243,10 @@ public class PlayerManager : MonoBehaviour
         player.GetComponent<Rigidbody2D>().gravityScale = 0f;
         player.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         player.transform.GetComponent<SpriteRenderer>().color = Color.clear;
-        player.GetComponent<Animator>().SetTrigger("isDrop");
+
+        //#. 떨어지는 모션
+        player.GetComponent<Animator>().SetTrigger("isDroping");
+        player.GetComponent<Animator>().SetBool("isLanding", false);
     }
 
     //#. 플레이어 스폰 이펙트
@@ -258,4 +261,5 @@ public class PlayerManager : MonoBehaviour
         yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(0);
     }
+
 }

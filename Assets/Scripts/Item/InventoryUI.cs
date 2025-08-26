@@ -109,7 +109,7 @@ public class InventoryUI : MonoBehaviour
             // ItemSell
             if (fKeyHoldTime >= holdThreshold && PlayerManager.instace.playerInventory.items.Count > currentIndex)
             {
-                SoundManager.instance.SoundPlayer(SoundType.Money);
+                SoundManager.instance.SoundPlayer(SoundType.Gold);
                 ItemSell();
                 fKeyHoldTime = 0f;
             }

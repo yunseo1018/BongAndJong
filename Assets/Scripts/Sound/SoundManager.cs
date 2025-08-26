@@ -9,7 +9,7 @@ public enum SoundType
     Attack,
     RangeEnemyFire,
     SlotMove,
-    Money
+    Gold
 }
 
 public class SoundManager : MonoBehaviour
@@ -74,7 +74,7 @@ public class SoundManager : MonoBehaviour
             case SoundType.SlotMove:
                 clip = slotMove;
                 break;
-            case SoundType.Money:
+            case SoundType.Gold:
                 clip = money;
                 break;
         }

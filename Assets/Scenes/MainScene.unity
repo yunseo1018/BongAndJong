@@ -2144,6 +2144,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 52b966005b75dcc499d4d3e3b7ce6785, type: 2}
   - {fileID: 11400000, guid: 3e83252a0f589e2449a7d9351a25e8c9, type: 2}
   - {fileID: 11400000, guid: 1552cc33c4cad0c44b3c6d44850e1c42, type: 2}
+  boxPos:
+  - {fileID: 564540418}
+  - {fileID: 143785562}
+  - {fileID: 2029743670}
+  - {fileID: 2300562}
+  itemPrefab: {fileID: 7831417262734313533, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
   changeCount: 0
   price: 0
 --- !u!61 &235338282
@@ -3792,7 +3798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.021877332
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4040,7 +4046,7 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
-    m_Alignment: 3
+    m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
@@ -4069,10 +4075,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1458348401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 128.1521, y: -30.741}
-  m_SizeDelta: {x: 147.45, y: 61.482}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 18.3, y: 0}
+  m_SizeDelta: {x: 364.92, y: 61.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &592445712
 GameObject:
@@ -4822,7 +4828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.021877332
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29538,6 +29544,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   promptPanel: {fileID: 1458348401}
+  promptSize: {fileID: 1458348401}
   promptText: {fileID: 582448721}
 --- !u!114 &2004056430
 MonoBehaviour:
@@ -29735,7 +29742,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.021877332
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -30267,7 +30274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.021877332
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2550318268648879528, guid: dbaa5590a5b44e54f99f495a75d22f7c, type: 3}
       propertyPath: m_LocalRotation.w

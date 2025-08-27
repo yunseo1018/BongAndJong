@@ -184,9 +184,6 @@ public class Item : MonoBehaviour
                     DestroyItem(); // 보기 3개중 선택하면 아이템 제거
                 }
                 break;
-            case 2:
-                //#######상점용 랜덤 아이템 만들지말지 고민중##########
-                break;
         }
     }
 

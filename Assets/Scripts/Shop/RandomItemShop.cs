@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class RandomItemShop : MonoBehaviour
@@ -9,6 +10,10 @@ public class RandomItemShop : MonoBehaviour
     [Header("# 아이템 교체")]
     public Item[] items;
     public List<ItemData> itemList = new List<ItemData>();
+    public Transform[] boxPos;
+    public GameObject itemPrefab;
+
+    [Header("# 아이템 가격, 재입고 횟수")]
     public int changeCount = 0;
     public int price;
     private bool isChange = false;
@@ -33,7 +38,7 @@ public class RandomItemShop : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isChange = true;
-            NPC.npc.ShowPrompt($"재입고({price})", transform.position + npcPos);
+            NPC.npc.ShowPrompt($"재입고({price})", transform.position + npcPos, 5f);
         }
     }
 
@@ -54,6 +59,9 @@ public class RandomItemShop : MonoBehaviour
         //#. 교체
         if (myGold >= price)
         {
+            //#. 빈곳 찾아서 재입고
+            ItemRestocking();
+
             List<int> allList = new List<int>();
 
             //#. itemList만큼 채우기
@@ -111,6 +119,20 @@ public class RandomItemShop : MonoBehaviour
             case 6:
                 price = 1200;
                 break;
+        }
+    }
+
+    //#. 아이템 팔렸으면 팔린곳 찾아서 아이템 재입고 해주기
+    void ItemRestocking()
+    {
+        for(int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == null)
+            {
+                Vector3 itemPos = boxPos[i].position + new Vector3(0f, 0.88f, 0f);
+                GameObject item = Instantiate(itemPrefab, itemPos, Quaternion.identity ,boxPos[i]);
+                items[i] = item.GetComponent<Item>();
+            }
         }
     }
 }

@@ -21,6 +21,10 @@ public class StageManager : MonoBehaviour
     [Header("Player")]
     public Player player;
 
+    [Header("Enemys")]
+    public GameObject meleeEnemy;
+    public GameObject rangeEnemy;
+
     [Header("Stage")]
     public List<Stage> stages;
     public int stageIndex = 0;

@@ -46,7 +46,7 @@ public class StatsShop : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isTirgger = true;
-            NPC.npc.ShowPrompt("Ω∫≈»∫∏±‚", transform.position + npcPos, 1f);
+            NPC.npc.ShowPrompt("Ω∫≈»∫∏±‚", transform.position + npcPos, Vector2.zero);
         }
     }
 

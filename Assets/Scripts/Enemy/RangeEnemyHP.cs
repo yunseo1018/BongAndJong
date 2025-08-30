@@ -6,9 +6,10 @@ using UnityEngine.UI;
 public class RangeEnemyHP : MonoBehaviour
 {
     [Header("Scripts")]
-    public StackManager addStack;
     public RangeEnemyAI rangeEnemyAI;
-    public DamagePopupPooler popupPool;
+    [HideInInspector] public StackManager addStack;
+    [HideInInspector] public DamagePopupPooler popupPool;
+    [HideInInspector] public EnemyPooler enemyPooler;
 
     [Header("체력바 UI")]
     public Slider enemyHpBar;
@@ -22,16 +23,20 @@ public class RangeEnemyHP : MonoBehaviour
 
     void Start()
     {
-        //초기화
-        addStack = PlayerManager.instace.stackHP;
-        popupPool = PlayerManager.instace.dmgPopupPooler;
-
         currentHealth = maxHealth;
         enemyHpBar.maxValue = maxHealth;
         enemyHpBar.value = maxHealth;
 
         // 체력바 비활성화
         enemyHpBar.gameObject.SetActive(false);
+    }
+
+    void OnEnable()
+    {
+        //초기화
+        addStack = PlayerManager.instace.stackHP;
+        popupPool = PlayerManager.instace.dmgPopupPooler;
+        enemyPooler = GetComponentInParent<EnemyPooler>();
     }
 
     void LateUpdate()
@@ -115,7 +120,7 @@ public class RangeEnemyHP : MonoBehaviour
         }
 
         //#. 오브젝트 파괴, 파괴 이펙트 생성 
-        Destroy(gameObject);
+        enemyPooler.ReturnRange(gameObject);
         Instantiate(enemyDestroy, transform.position, Quaternion.identity);
     }
 }

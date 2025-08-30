@@ -22,7 +22,7 @@ public class DoorTrigger : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isPlayerIn = true;
-            NPC.npc.ShowPrompt(massage, transform.position + worldOffset, 1f);
+            NPC.npc.ShowPrompt(massage, transform.position + worldOffset, Vector2.zero);
         }
     }
 

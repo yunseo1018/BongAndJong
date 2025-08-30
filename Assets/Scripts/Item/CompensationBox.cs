@@ -50,7 +50,7 @@ public class CompensationBox : MonoBehaviour
             if (isUse) return; // 2중 사용 금지
 
             isOpen = true;
-            NPC.npc.ShowPrompt("살펴보기", transform.position + showPos, 1f);
+            NPC.npc.ShowPrompt("살펴보기", transform.position + showPos, Vector2.zero);
         }
     }
 

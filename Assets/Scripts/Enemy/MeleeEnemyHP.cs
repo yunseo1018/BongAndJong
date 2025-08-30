@@ -6,9 +6,10 @@ using UnityEngine.UI;
 public class MeleeEnemyHP : MonoBehaviour
 {
     [Header("# Scripts")]
-    public StackManager addStack;
     public MeleeEnemyAI meleeEnemyAI;
-    public DamagePopupPooler popupPool;
+    [HideInInspector] public StackManager addStack;
+    [HideInInspector] public DamagePopupPooler popupPool;
+    [HideInInspector] public EnemyPooler enemyPooler;
 
     [Header("# 체력바 UI")]
     public Slider enemyHpBar;
@@ -20,13 +21,18 @@ public class MeleeEnemyHP : MonoBehaviour
     public bool isAttack;
     private float hideDelay = 20f;
     private float timer;
-    
+
     void Start()
     {
         //초기화
         addStack = PlayerManager.instace.stackHP;
         popupPool = PlayerManager.instace.dmgPopupPooler;
+        enemyPooler = GetComponentInParent<EnemyPooler>();
 
+    }
+
+    void OnEnable()
+    {
         currentHealth = maxHealth;
         enemyHpBar.maxValue = maxHealth;
         enemyHpBar.value = maxHealth;
@@ -114,6 +120,7 @@ public class MeleeEnemyHP : MonoBehaviour
     {
         currentHealth -= damge;
 
+        //#. 죽음
         if (currentHealth <= 0)
         {
             Die();
@@ -148,7 +155,7 @@ public class MeleeEnemyHP : MonoBehaviour
         }
 
         //#. 오브젝트 파괴, 파괴 이펙트 생성 
-        Destroy(gameObject);
         Instantiate(enemyDestroy, transform.position, Quaternion.identity);
+        enemyPooler.ReturnMelee(gameObject);
     }
 }

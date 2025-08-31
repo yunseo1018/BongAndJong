@@ -225,10 +225,14 @@ public class PlayerManager : MonoBehaviour
     //#. 스테이지 문에서 나갈때
     public void PlayerStart()
     {
+        player.gameObject.SetActive(true);
         InventoryUI.instance.inInventory = false;
         InventoryUI.instance.isScene = false;
         player.GetComponent<Rigidbody2D>().gravityScale = 1f;
-        player.transform.GetComponent<SpriteRenderer>().color = Color.white;
+
+        //#. 떨어지는 모션
+        player.GetComponent<Animator>().SetTrigger("isDroping");
+        player.GetComponent<Animator>().SetBool("isLanding", false);
     }
 
     //#. 스테이지 문 들어갈때
@@ -242,17 +246,15 @@ public class PlayerManager : MonoBehaviour
         player.transform.localScale = scale;
         player.GetComponent<Rigidbody2D>().gravityScale = 0f;
         player.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
-        player.transform.GetComponent<SpriteRenderer>().color = Color.clear;
-
-        //#. 떨어지는 모션
-        player.GetComponent<Animator>().SetTrigger("isDroping");
-        player.GetComponent<Animator>().SetBool("isLanding", false);
+        player.gameObject.SetActive(false);
     }
 
     //#. 플레이어 스폰 이펙트
     public void PlayerSpawn()
     {
+        spawnEffct.gameObject.transform.position = player.gameObject.transform.position;
         spawnEffct.Play();
+        Invoke(nameof(PlayerStart), 0.75f);
     }
 
     //#. 플레이어 죽었을때 유예시간

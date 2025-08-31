@@ -625,8 +625,6 @@ MonoBehaviour:
   - 1
   isParryingSkill: 0
   isSpesialSkill: 0
-  parryingTimer: 0
-  SpecialTimer: 0
   parrying: {fileID: 0}
   spesial: {fileID: 0}
   useParrying: 0
@@ -635,14 +633,6 @@ MonoBehaviour:
   - 0.455
   - 0.455
   - 0.636
-  comboHitStarts:
-  - 0.1
-  - 0.12
-  - 0.18
-  comboHitEnds:
-  - 0.22
-  - 0.28
-  - 0.34
   comboNextWinStarts:
   - 0.18
   - 0.24

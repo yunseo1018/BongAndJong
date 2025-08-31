@@ -73,8 +73,6 @@ public class FadeController : MonoBehaviour
         fadeImage.color = c;
 
         PlayerManager.instace.PlayerSpawn();
-        yield return new WaitForSeconds(0.25f);
-        PlayerManager.instace.PlayerStart();
     }
 
 }

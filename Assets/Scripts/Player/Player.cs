@@ -25,6 +25,7 @@ public class Player : MonoBehaviour
     private bool canJump = true;
     private bool isDroping = false;
     private bool checkGroundBlocked = false;
+    private bool isGround = false;
 
     [Header("Ground Detection(땅 탐지)")]
     [SerializeField] private float groundCheckBlockTime = 0.2f;
@@ -75,7 +76,7 @@ public class Player : MonoBehaviour
 
         if (isknockback) return; //#. 넉백 중이면 리턴
 
-        bool isInven = InventoryUI.instance.inInventory;
+        bool isInven = InventoryUI.instance.isInventory;
         bool isEsc = InventoryUI.instance.isEsc;
         
         // #. 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
@@ -83,7 +84,7 @@ public class Player : MonoBehaviour
         if (!playerSkill.useSkill || isInven || isEsc)
         {
             // #. 공중에서 공격할땐 기본 속도
-            if (!canJump) { Move(); return; }
+            if (!canJump || !isGround) { Move(); return; }
 
             rigid.velocity = new Vector2(0, rigid.velocity.y);
             animator.SetBool("isRun", false);
@@ -113,27 +114,34 @@ public class Player : MonoBehaviour
     //#. 좌우 이동
     void Move()
     {
-        float moveInput = 0f;
+        //#. 바라보는 방향
+        float dirValue = 0f;
+
+        //#. 이동 방향
+        float moveValue = Input.GetAxisRaw("Horizontal");
 
         if (Input.GetKey(KeyCode.LeftArrow))
         {
-            moveInput = -1f;
+            dirValue = -1f;
         }
         else if (Input.GetKey(KeyCode.RightArrow))
         {
-            moveInput = 1f;
+            dirValue = 1f;
         }
 
-        if(moveInput != 0 && playerSkill.useSkill)
+        if(moveValue != 0 && playerSkill.useSkill)
         {
             //#. localScale.x 로 방향 전환
             Vector3 scale = transform.localScale;
-            scale.x = Mathf.Sign(moveInput);
+            scale.x = Mathf.Sign(dirValue);
             transform.localScale = scale;
         }
 
-        rigid.velocity = new Vector2(moveInput * stats.totalMoveSpeed, rigid.velocity.y);
-        animator.SetBool("isRun", moveInput != 0f);
+        rigid.velocity = new Vector2(moveValue * stats.totalMoveSpeed, rigid.velocity.y);
+        animator.SetBool("isRun", moveValue != 0f);
+        
+        //#. 테스트
+        animator.SetFloat("ss", moveValue);
     }
 
 
@@ -193,6 +201,7 @@ public class Player : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(groundCheackPoint.position, Vector2.down, groundCheckDistance, groundLayerMask);
         Debug.DrawRay(groundCheackPoint.position, Vector2.down * 0.1f, Color.green);
 
+        //#. 땅
         if(hit.collider != null)
         {
             //#. 땅에 닿으면 플랫폼 Drop 애니메이션 false
@@ -213,12 +222,18 @@ public class Player : MonoBehaviour
                     if (hit.collider.CompareTag(tag))
                     {
                             canJump = true;
+                            isGround = true; //#. 땅인지 판단
                             animator.SetBool("isJump", false);
 
                             return;               
                     }
                 }
             }
+        }
+        else
+        {
+            //#. 공중
+            isGround = false; 
         }
     }
 

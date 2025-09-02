@@ -40,6 +40,7 @@ public class CompensationBox : MonoBehaviour
             CompensationItem();
             NPC.npc.HidePrompt();
             isUse = true;
+            SoundManager.instance.SoundPlayer(SoundType.Gold);
         }
     }
 

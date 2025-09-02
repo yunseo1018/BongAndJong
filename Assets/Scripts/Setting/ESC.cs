@@ -27,7 +27,7 @@ public class ESC : MonoBehaviour
     {
         bool isReplacing = PlayerManager.instace.playerInventory.isReplacing;
         bool isShop = InventoryUI.instance.isShop;
-        bool isInven = InventoryUI.instance.inInventory;
+        bool isInven = InventoryUI.instance.isInventory;
 
         //#. 아이템 교체, 아이템 샵, 인벤토리가 아닐때만
         if (Input.GetKeyDown(KeyCode.Escape) && !isReplacing && !isShop && !isInven)

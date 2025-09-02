@@ -41,7 +41,7 @@ public class InventoryUI : MonoBehaviour
     private float fKeyHoldTime = 0f;     // F 키 누른 시간
 
     [Header("# Check")]
-    public bool inInventory = false;
+    public bool isInventory = false;
     public bool isShop = false;
     public bool isEsc = false;
     public bool isScene = false;
@@ -242,7 +242,7 @@ public class InventoryUI : MonoBehaviour
         if (!isShop && !isReplacing && !isEsc && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
-            inInventory = active;
+            isInventory = active;
             inventoryPanel.SetActive(active);
 
             if (active)
@@ -284,7 +284,7 @@ public class InventoryUI : MonoBehaviour
         active = true;
         isSellPanel = false; 
         inventoryPanel.SetActive(active);
-        inInventory = active;
+        isInventory = active;
         Time.timeScale = 0f;
         replaceItem = newItem;
         currentIndex = 0;
@@ -303,7 +303,7 @@ public class InventoryUI : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Return))
         {
             isReplaceMode = true;
-            inInventory = false;
+            isInventory = false;
             PlayerManager.instace.playerInventory.ItemSelectDestroy();
             PlayerManager.instace.playerInventory.ConfirmReplace(currentIndex);
             HideInventoryPanel();
@@ -332,6 +332,6 @@ public class InventoryUI : MonoBehaviour
     IEnumerator WaitEsc()
     {
         yield return new WaitForSeconds(waitEsc);
-        inInventory = false;
+        isInventory = false;
     }
 }

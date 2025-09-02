@@ -226,7 +226,7 @@ public class PlayerManager : MonoBehaviour
     public void PlayerStart()
     {
         player.gameObject.SetActive(true);
-        InventoryUI.instance.inInventory = false;
+        InventoryUI.instance.isInventory = false;
         InventoryUI.instance.isScene = false;
         player.GetComponent<Rigidbody2D>().gravityScale = 1f;
 
@@ -238,7 +238,7 @@ public class PlayerManager : MonoBehaviour
     //#. 스테이지 문 들어갈때
     public void PlayerStop()
     {
-        InventoryUI.instance.inInventory = true;
+        InventoryUI.instance.isInventory = true;
         InventoryUI.instance.isScene = true;
 
         Vector3 scale = player.transform.localScale;

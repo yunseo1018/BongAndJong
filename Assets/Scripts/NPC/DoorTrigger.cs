@@ -40,7 +40,7 @@ public class DoorTrigger : MonoBehaviour
         if(isPlayerIn && !isTransitioning && Input.GetKeyDown(KeyCode.F))
         {
             isTransitioning = true;
-            InventoryUI.instance.inInventory = true;
+            InventoryUI.instance.isInventory = true;
 
             // 페이드 시작, 다음 스테이지
             fade.StartFadeOutAndLoadScene(curStageNum);

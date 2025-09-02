@@ -9,13 +9,14 @@ public class StatsShop : MonoBehaviour
 
     bool isOnOff = false;
     bool isTirgger = false;
+    public float waitEsc = 0.1f;
 
     void Update()
     {
         if (isTirgger && Input.GetKeyDown(KeyCode.F))
         {
             isOnOff = !isOnOff;
-            InventoryUI.instance.inInventory = isOnOff;
+            InventoryUI.instance.isInventory = isOnOff;
             InventoryUI.instance.isShop = isOnOff;
             statsPanel.SetActive(isOnOff);
 
@@ -34,8 +35,7 @@ public class StatsShop : MonoBehaviour
         if (isOnOff && Input.GetKeyDown(KeyCode.Escape))
         {
             isOnOff = false;
-            InventoryUI.instance.inInventory = isOnOff;
-            InventoryUI.instance.isShop = isOnOff;
+            StartCoroutine(WaitEsc(isOnOff));
             statsPanel.SetActive(isOnOff);
             Time.timeScale = 1f;
         }
@@ -57,5 +57,12 @@ public class StatsShop : MonoBehaviour
             isTirgger = false;
             NPC.npc.HidePrompt();
         }
+    }
+
+    IEnumerator WaitEsc(bool isOnOff)
+    {
+        yield return new WaitForSeconds(waitEsc);
+        InventoryUI.instance.isInventory = isOnOff;
+        InventoryUI.instance.isShop = isOnOff;
     }
 }

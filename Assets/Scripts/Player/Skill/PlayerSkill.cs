@@ -57,7 +57,7 @@ public class PlayerSkill : MonoBehaviour
 
     void Update()
     {
-        bool isInven = InventoryUI.instance.inInventory;
+        bool isInven = InventoryUI.instance.isInventory;
         bool isShop = InventoryUI.instance.isShop;
         bool isEsc = InventoryUI.instance.isEsc;
 

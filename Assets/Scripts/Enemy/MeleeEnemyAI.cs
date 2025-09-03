@@ -224,7 +224,7 @@ public class MeleeEnemyAI : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.goldPooler.Spawn(transform.position, dir * force);
+            PlayerManager.instace.objectPooler.GoldSpawn(transform.position, dir * force);
         }
     }
 

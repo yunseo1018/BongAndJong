@@ -142,9 +142,9 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.024778098}
+  m_Offset: {x: -0.000000014901161, y: -0.0016953796}
   serializedVersion: 2
-  m_Radius: 0.24166843
+  m_Radius: 0.2148721
 --- !u!50 &3244176456885966118
 Rigidbody2D:
   serializedVersion: 4
@@ -252,7 +252,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0011962503, y: -0.17}
+  m_Offset: {x: 0.0011962503, y: -0.15}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}

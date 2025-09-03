@@ -153,8 +153,8 @@ public class Item : MonoBehaviour
             case 0: //#. ShopItem
                 if (PlayerManager.instace.totalGold >= itemData.price)
                 {
-                    PlayerManager.instace.playerInventory.AddItem(itemData);
-
+                    PlayerManager.instace.playerInventory.AddItem(itemData, itemID);
+                    
                     if (PlayerManager.instace.playerInventory.isReplacing)
                     {
                         // 교체할지, 중단할지 판단
@@ -172,8 +172,8 @@ public class Item : MonoBehaviour
                 }
                 break;
             case 1: //#. BoxItem
-                PlayerManager.instace.playerInventory.AddItem(itemData);
-
+                PlayerManager.instace.playerInventory.AddItem(itemData, itemID);
+                
                 if (PlayerManager.instace.playerInventory.isReplacing)
                 {
                     // 교체할지, 중단할지 판단

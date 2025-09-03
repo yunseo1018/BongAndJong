@@ -6,12 +6,15 @@ public class PlayerHP : MonoBehaviour
 
     public ParryingSkill parryingLogic;
 
-    [Header("Player Health")]
+    [Header("# Player Health")]
     public int baseMaxHealth = 100; //Basic HP
     public int currentHealth;
     public int maxHealth; // 유동적 HP
     
     [HideInInspector] public bool isDead = false;
+
+    [Header("# PlayerHealEffect")]
+    public ParticleSystem healEffct;
 
     void Awake()
     {
@@ -48,7 +51,7 @@ public class PlayerHP : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         PlayerManager.instace.UpdatePlayerHpUI();
-        ShowDamageText_OnPlayer(intDamage);
+        ShowDamageText_OnPlayer(intDamage, Color.red);
 
         if (currentHealth <= 0 )
         {
@@ -62,8 +65,22 @@ public class PlayerHP : MonoBehaviour
         if (isDead) return;
 
         currentHealth += amount;
+
+        //#. 체력만큼만 회복
+        if (currentHealth > 100 )
+        {
+            amount -= currentHealth % maxHealth;
+        }
+
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         PlayerManager.instace.UpdatePlayerHpUI();
+
+        //#. 풀 체력이였을 때, Return
+        if(amount <= 0 ) { return; }
+
+        //#. 데미지 팝업 및 이펙트
+        healEffct.Play();
+        ShowDamageText_OnPlayer(amount, Color.green);
     }
 
     //#. 최대 체력 증가
@@ -98,11 +115,11 @@ public class PlayerHP : MonoBehaviour
     }
 
     //#.플레이어 데미지 팝업
-    void ShowDamageText_OnPlayer(int damge)
+    void ShowDamageText_OnPlayer(int damge, Color color)
     {
         GameObject popup = damgePool.GetPopup();
         Vector3 spawnPos = transform.position + new Vector3(0, 1.5f, 0);
         DamgePopup popupScript = popup.GetComponent<DamgePopup>();
-        popupScript.Setup(damge, spawnPos, damgePool, Color.red);
+        popupScript.Setup(damge, spawnPos, damgePool, color);
     }
 }

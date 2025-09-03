@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Gold : MonoBehaviour
 {
-    [Header("골드 설정")]
+    [Header("# 골드 설정")]
     public Transform player;
     public int goldMinValue = 20;
     public int goldMaxValue = 50;
@@ -15,16 +15,7 @@ public class Gold : MonoBehaviour
 
     void Awake()
     {
-        colls = GetComponentsInChildren<Collider2D>();
-
-        // 씬에서 Tag="Player" 로 설정한 오브젝트를 찾아서 할당
-        var go = GameObject.FindGameObjectWithTag("Player");
-        if (go != null)
-            player = go.transform;
-
-        foreach (Collider2D coll in colls)
-            coll.enabled = false;
-        isColl = false;
+        Init();
     }
 
     void OnEnable()
@@ -45,6 +36,17 @@ public class Gold : MonoBehaviour
         PlayerDistance();
     }
 
+    //#. 초기화
+    void Init()
+    {
+        colls = GetComponentsInChildren<Collider2D>(true);
+        player = PlayerManager.instace.player.gameObject.transform;
+
+        foreach (Collider2D coll in colls)
+            coll.enabled = false;
+        isColl = false;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.CompareTag("Player") || !isColl)
@@ -52,7 +54,7 @@ public class Gold : MonoBehaviour
 
         //#. 랜덤 골드 생성 
         GiveGold();
-        PlayerManager.instace.goldPooler.ReturnToPool(gameObject);
+        PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
     }
 
     //#. 플레이어랑 거리가 멀어졌을때. 할지 시간으로 할지 고민중
@@ -70,7 +72,7 @@ public class Gold : MonoBehaviour
         {
             //#. 랜덤 골드 생성 
             GiveGold();
-            PlayerManager.instace.goldPooler.ReturnToPool(gameObject);
+            PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
         }
     }
 

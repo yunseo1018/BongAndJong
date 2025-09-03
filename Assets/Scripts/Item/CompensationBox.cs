@@ -13,7 +13,7 @@ public class CompensationBox : MonoBehaviour
     public bool isUse = false;
 
     [Header("# Gold")]
-    public GoldPooler goldPooler;
+    public ObjectPooler goldPooler;
     [SerializeField] private float tossForceMin = 3f;   // 최소 튀어오르는 힘
     [SerializeField] private float tossForceMax = 5f;   // 최대 튀어오르는 힘
 
@@ -40,7 +40,6 @@ public class CompensationBox : MonoBehaviour
             CompensationItem();
             NPC.npc.HidePrompt();
             isUse = true;
-            SoundManager.instance.SoundPlayer(SoundType.Gold);
         }
     }
 
@@ -51,6 +50,7 @@ public class CompensationBox : MonoBehaviour
             if (isUse) return; // 2중 사용 금지
 
             isOpen = true;
+            
             NPC.npc.ShowPrompt("살펴보기", transform.position + showPos, Vector2.zero);
         }
     }
@@ -69,7 +69,10 @@ public class CompensationBox : MonoBehaviour
     {
         if (isUse) return; // 2중 사용 금지
 
-        switch(boxName)
+        SoundManager.instance.SoundPlayer(SoundType.Gold); // 사운드
+
+        //#. 아이템 상자별 다른 로직
+        switch (boxName)
         {
             case "GoldBox":
                 GoldDrop();
@@ -80,6 +83,7 @@ public class CompensationBox : MonoBehaviour
         }
     }
 
+    //#. GoldBox
     void GoldDrop()
     {
         int goldCount = Random.Range(5, 11);
@@ -90,10 +94,11 @@ public class CompensationBox : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.goldPooler.Spawn(transform.position, dir * force);
+            PlayerManager.instace.objectPooler.GoldSpawn(transform.position, dir * force);
         }
     }
 
+    //#. ItemBox
     void ItemDrop()
     {
         List<ItemData> dropList = new List<ItemData>();
@@ -128,6 +133,7 @@ public class CompensationBox : MonoBehaviour
         }
     }
 
+    //#. ItemBox ItemSmoothDrop
     IEnumerator MoveWithArc(Transform obj, Vector3 start, Vector3 end, float height, float duration)
     {
         float elapsed = 0f;

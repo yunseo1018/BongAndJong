@@ -12,17 +12,20 @@ public class PlayerInventory : MonoBehaviour
     private ItemData pendingItem = null;
     [HideInInspector] public Item shopItem = null;
     [HideInInspector] public List<Item> boxItem = new List<Item>();
-    private string[] tags = new string[2] { "ShopItem", "BoxItem" };
     public bool isReplacing = false;
+    
+    private string[] tags = new string[2] { "ShopItem", "BoxItem" };
+    private int boxID;
 
     // #. 아이템 먹기
-    public bool AddItem(ItemData newItem)
+    public bool AddItem(ItemData newItem, int itemID)
     {
         // 슬롯 꽉 찼을때 인벤토리 창 활성화
         if (items.Count >= maxSlots)
         {
             pendingItem = newItem;
             isReplacing = true;
+            boxID = itemID;
             InventoryUI.instance.ShowInventoryReplaceMode(newItem, items);
             return false;
         }
@@ -52,6 +55,9 @@ public class PlayerInventory : MonoBehaviour
         //교체
         items[indexToReplace] = pendingItem;
 
+        //#. 결제: Shop에서 판매할때만 가격 차감, 스테이지 보상 아이템은 차감 XXXXX 
+        PlayerManager.instace.totalGold -= boxID == 0 ? pendingItem.price : 0;
+        
         //적용 및 UI
         PlayerManager.instace.playerStats.ApplyItemStats(items);
         InventoryUI.instance.UpdateInventoryDisplay(items);

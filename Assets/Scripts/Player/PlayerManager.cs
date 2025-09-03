@@ -18,7 +18,7 @@ public class PlayerManager : MonoBehaviour
     public Gold gold;
 
     [Header("# Pool")]
-    public GoldPooler goldPooler;
+    public ObjectPooler objectPooler;
     public BulletPooler bulletPooler;
     public DamagePopupPooler dmgPopupPooler;
 

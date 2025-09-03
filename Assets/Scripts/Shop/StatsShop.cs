@@ -19,7 +19,7 @@ public class StatsShop : MonoBehaviour
             InventoryUI.instance.isInventory = isOnOff;
             InventoryUI.instance.isShop = isOnOff;
             statsPanel.SetActive(isOnOff);
-
+            SoundManager.instance.SoundPlayer(SoundType.SlotMove);
             
             if (isOnOff)
             {
@@ -38,6 +38,7 @@ public class StatsShop : MonoBehaviour
             StartCoroutine(WaitEsc(isOnOff));
             statsPanel.SetActive(isOnOff);
             Time.timeScale = 1f;
+            SoundManager.instance.SoundPlayer(SoundType.SlotMove);
         }
     }
 

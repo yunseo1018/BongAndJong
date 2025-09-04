@@ -194,6 +194,9 @@ public class Item : MonoBehaviour
         {
             Destroy(item.gameObject);
         }
+
+        //#. √ ±‚»≠
+        PlayerManager.instace.playerInventory.boxItem.Clear();
     }
 
     void CollEnable()

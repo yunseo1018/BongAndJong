@@ -29,7 +29,21 @@ public class DamgePopup : MonoBehaviour
         //#.페이드인 페이드아웃 할지말지 고민중
         //textColor.a = 1f;
         //damgeText.color = textColor;
-        velocity = new Vector3(Random.Range(-0.7f, 0.7f), Random.Range(3f, 7f), 0);
+        velocity = new Vector3(Random.Range(-2f, 2f), Random.Range(3f, 7f), 0);
+
+        //#. Damage에 따라 FontSize 변경
+        if (damge <= 6)
+        {
+            damgeText.fontSize = 45; Debug.Log("1");
+        }
+        else if (damge <= 8)
+        {
+            damgeText.fontSize = 55; Debug.Log("2");
+        }
+        else if (damge <= 10)
+        {
+            damgeText.fontSize = 80; Debug.Log("3");
+        }
     }
 
     void Update()

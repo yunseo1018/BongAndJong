@@ -29,9 +29,12 @@ public class PlayerSkill : MonoBehaviour
     public float[] comboNextWinEnds = { 0.36f, 0.42f, 0.00f };
     public float inputBufferTime = 0.2f;   // 다음 타 입력 버퍼
 
+    [Header("콤보 공격 속도")]
+    [SerializeField] float attackSpeedMul = 1f;       // 1.0 = 기본, 1.25 = 25% 빠름
+
     [Space(10f)]
     [HideInInspector] public bool useSkill = true;
-    [SerializeField] bool notDoubleSkill;
+    private bool notDoubleSkill;
     int skillNum = 0;
     
     [Space(10f)]
@@ -70,6 +73,7 @@ public class PlayerSkill : MonoBehaviour
         UpdateCombo(); // 콤보 상태 갱신(항상)
         SkillReuse();  // 쿨타임
         UpdateIconSkill(); // 스페셜 스킬 아이콘
+        animator.SetFloat("AttackSpeed", attackSpeedMul); //공격 속도
     }
 
     void HandleInputs()
@@ -146,7 +150,7 @@ public class PlayerSkill : MonoBehaviour
         }
 
         // 현재 타 종료
-        if (comboTimer >= comboTotalTimes[comboIndex])
+        if (comboTimer > comboTotalTimes[comboIndex])
         {
             EndCombo(); // 윈도우 놓쳤으면 콤보 종료
         }
@@ -158,16 +162,12 @@ public class PlayerSkill : MonoBehaviour
         useSkill = false;          // 콤보 중 다른 스킬 차단(필요 시 규칙 수정)
         comboIndex = 0;
         comboTimer = 0f;
-
-        AdjustSkillColliderDirection(skillColliders[0]);
     }
 
     void NextComboStep()
     {
         comboIndex++;
         comboTimer = 0f;
-
-        AdjustSkillColliderDirection(skillColliders[0]);
 
         // 애니메이터 트리거 (각 타 별로)
         if (comboIndex == 1) animator.SetTrigger("isAttack2");
@@ -189,7 +189,6 @@ public class PlayerSkill : MonoBehaviour
         {
             useSkill = false;
 
-            AdjustSkillColliderDirection(skillColliders[index]);//#. 방향 맞추기
             StartCoroutine(EnableSkillCollider(index));//#. 콜라이더 활성화
         }
     }
@@ -258,18 +257,30 @@ public class PlayerSkill : MonoBehaviour
         useSkill = true;
     }
 
-    //#. 스킬 콜라이더 플레이어 바라보는 방향에 맞게 시전
-    void AdjustSkillColliderDirection(Collider2D collider)
+    // 현재 누르고 있는 좌/우 입력을 읽어서 즉시 바라보는 방향으로 스냅
+    void SnapFacingToCurrentInput()
     {
-        Vector3 localPos = collider.transform.localPosition;
-        localPos.x = (transform.localScale.x < 0) ? -Mathf.Abs(localPos.x) : Mathf.Abs(localPos.x);
-        collider.transform.localPosition = localPos;
+        float h = Input.GetAxisRaw("Horizontal");
+
+        if (Math.Abs(h) < 0.01f)
+        {
+            if (Input.GetKey(KeyCode.LeftArrow)) h = -1f;
+            if (Input.GetKey(KeyCode.RightArrow)) h = 1f;
+        }
+
+        if (Math.Abs(h) > 0.01f)
+        {
+            var sc = transform.localScale;
+            sc.x = Math.Sign(h) * Mathf.Abs(sc.x);
+            transform.localScale = sc;
+        }
     }
 
     // 1) 콤보 창 열기/닫기 — Animator Bool을 켜고 끄기
     public void Anim_ComboWindow_Open()
     {
         animator.SetBool("ComboWindow", false);
+        SnapFacingToCurrentInput(); //#. 방향 Input Check
 
         // 이미 E를 눌러서 버퍼가 있다면, 여기서 바로 다음 트리거 발사
         if (bufferedAttack && comboIndex >= 0 && comboIndex < 2)

@@ -17,8 +17,10 @@ public class MeleeEnemyHP : MonoBehaviour
     [SerializeField] private int currentHealth;
     [SerializeField] private GameObject enemyDestroy;
 
-    [Header("# 체력바 UI")]
+    [Header("# Attack")]
     public bool isAttack;
+    [SerializeField] private int minAttackDamage = 5;
+    [SerializeField] private int maxAttackDamage = 10;
     private float hideDelay = 20f;
     private float timer;
 
@@ -84,8 +86,8 @@ public class MeleeEnemyHP : MonoBehaviour
         }
         else // #. 적 -> 플레이어 공격
         {
-            Debug.Log("적이 공격");
-            playerHP.TakeDamge(Random.Range(5, 10));
+            int attackDamage = Random.Range(minAttackDamage, maxAttackDamage);
+            playerHP.TakeDamge(attackDamage);
             player.ApplyKnockback(transform.position);
             StartCoroutine(AttackSuccess());
         }
@@ -102,8 +104,8 @@ public class MeleeEnemyHP : MonoBehaviour
         }
         else
         {
-            Debug.Log("패링실패");
-            playerHP.TakeDamge(Random.Range(5, 10));
+            int attackDamage = Random.Range(minAttackDamage, maxAttackDamage);
+            playerHP.TakeDamge(attackDamage);
             player.ApplyKnockback(transform.position);
         }
     }

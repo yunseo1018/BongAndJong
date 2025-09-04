@@ -365,12 +365,13 @@ public class RangeEnemyAI : MonoBehaviour
         Debug.Log("적이 죽었습니다!");
 
         //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성
-        DieGold();
+        DieObjects();
     }
 
-    //#. 골드 생성 
-    void DieGold()
+    //#. 죽음 보상 오브젝트 생성  
+    void DieObjects()
     {
+        //#. 골드
         int goldCount = Random.Range(5, 11);
         for (int i = 0; i < goldCount; i++)
         {
@@ -380,6 +381,19 @@ public class RangeEnemyAI : MonoBehaviour
 
             // 풀에서 꺼내고 위치·힘 설정
             PlayerManager.instace.objectPooler.GoldSpawn(transform.position, dir * force);
+        }
+
+        //#. 포션 
+        bool postionPercent = Random.value <= 0.2;//#. 확률 20%
+        if (postionPercent)
+        {
+            Debug.Log("포션 획득");
+            float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;
+            float force = Random.Range(tossForceMin, tossForceMax);
+            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+
+            // 풀에서 꺼내고 위치·힘 설정
+            PlayerManager.instace.objectPooler.PostionSpawn(transform.position, dir * force);
         }
     }
 

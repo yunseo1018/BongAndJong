@@ -296,14 +296,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213b6c7491393c24eaa9b574f7c22680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  addStack: {fileID: 0}
   meleeEnemyAI: {fileID: 2845427822445050897}
+  addStack: {fileID: 0}
   popupPool: {fileID: 0}
+  enemyPooler: {fileID: 0}
   enemyHpBar: {fileID: 9190739688305954980}
   maxHealth: 100
   currentHealth: 0
   enemyDestroy: {fileID: 1096390392894698366, guid: ddd2c2641be3e9549b744682fecd4b8f, type: 3}
   isAttack: 0
+  minAttackDamage: 5
+  maxAttackDamage: 11
 --- !u!1001 &2814108804101464888
 PrefabInstance:
   m_ObjectHideFlags: 0

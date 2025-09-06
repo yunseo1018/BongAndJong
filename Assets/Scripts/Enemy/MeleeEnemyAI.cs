@@ -46,7 +46,6 @@ public class MeleeEnemyAI : MonoBehaviour
     [Header("나머지")]
     public PlayerHP playerHP;
     [SerializeField] private RectTransform healthBarCanvas;
-    [HideInInspector] public int originalLayer;
 
     private Vector3 healthBarOriginalScale;
 
@@ -67,7 +66,6 @@ public class MeleeEnemyAI : MonoBehaviour
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
-        originalLayer = gameObject.layer;
     }
 
     void Update()
@@ -430,6 +428,7 @@ public class MeleeEnemyAI : MonoBehaviour
         animator.SetTrigger("isHit");
     }
 
+    //#. Obstacle 넉백 처리
     public void ObstacleKnockback(Vector2 forceSource)
     {
         SoundManager.instance.SoundPlayer(SoundType.EnemyHit);

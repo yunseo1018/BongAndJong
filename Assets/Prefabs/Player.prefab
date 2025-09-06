@@ -194,7 +194,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fbc57a29cf057e4e9f084fb695b368d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 8
+  minDamage: 8
+  maxDamage: 14
   playerStats: {fileID: 0}
   targetLayer:
     serializedVersion: 2
@@ -583,6 +584,7 @@ MonoBehaviour:
   platformLayer:
     serializedVersion: 2
     m_Bits: 512
+  originalLayer: 0
   knockbackPower: 4
   knockbackTime: 0.3
 --- !u!114 &471019430963053259
@@ -671,8 +673,8 @@ Transform:
   m_GameObject: {fileID: 6223315070213039773}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0219, z: 0}
-  m_LocalScale: {x: 1, y: 1.6303, z: 1}
+  m_LocalPosition: {x: 0, y: -0.0575, z: 0}
+  m_LocalScale: {x: 1, y: 1.7013252, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3687742609420432396}

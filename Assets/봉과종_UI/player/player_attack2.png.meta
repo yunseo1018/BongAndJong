@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 96081beaba098024fa7033678157e6e1
+guid: 6c3a73c8e63cdfc42924b5c79721717d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,127 +110,127 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: player_attack2_right_0
+      name: player_attack22_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 109
+        width: 130
         height: 62
       alignment: 9
-      pivot: {x: 0.515, y: 0.42}
+      pivot: {x: 0.445, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b78c9a2cb5b26314c80a2fd1bdb971a6
-      internalID: 945462499
+      spriteID: c5c7996e4b6a4b645ad3afeb1d9ef134
+      internalID: -686938456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_attack2_right_1
+      name: player_attack22_1
       rect:
         serializedVersion: 2
-        x: 109
+        x: 130
         y: 0
-        width: 109
+        width: 130
         height: 62
       alignment: 9
-      pivot: {x: 0.515, y: 0.42}
+      pivot: {x: 0.445, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e4eb3b1a2a0c2947bb2ced80cce8e9b
-      internalID: 326840230
+      spriteID: 8af5d10fb318bb94495cdf20d5834a13
+      internalID: -1342506246
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_attack2_right_2
+      name: player_attack22_2
       rect:
         serializedVersion: 2
-        x: 218
+        x: 260
         y: 0
-        width: 109
+        width: 130
         height: 62
       alignment: 9
-      pivot: {x: 0.515, y: 0.42}
+      pivot: {x: 0.445, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b8410e655725da4997f0ae137b87e5b
-      internalID: 1412251267
+      spriteID: b157b453fc3435344a857209bbe87915
+      internalID: -1073104289
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_attack2_right_3
+      name: player_attack22_3
       rect:
         serializedVersion: 2
-        x: 327
+        x: 390
         y: 0
-        width: 109
+        width: 130
         height: 62
       alignment: 9
-      pivot: {x: 0.515, y: 0.42}
+      pivot: {x: 0.445, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3179ffa2299f4d45a13d6848a5f6443
-      internalID: -1316947910
+      spriteID: 75b89d1c32376e34b81e8ebcd78f60b0
+      internalID: -1932802630
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_attack2_right_4
+      name: player_attack22_4
       rect:
         serializedVersion: 2
-        x: 436
+        x: 520
         y: 0
-        width: 109
+        width: 130
         height: 62
       alignment: 9
-      pivot: {x: 0.515, y: 0.42}
+      pivot: {x: 0.445, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e363657fb6a5bf34cb2df86419c296c2
-      internalID: 484410304
+      spriteID: bd8943b1ff3e22646953daa5cc62c62f
+      internalID: -2019447502
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_attack2_right_5
+      name: player_attack22_5
       rect:
         serializedVersion: 2
-        x: 545
+        x: 649
         y: 0
-        width: 109
+        width: 130
         height: 62
       alignment: 9
-      pivot: {x: 0.515, y: 0.42}
+      pivot: {x: 0.445, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2cde9edad8c34d64190f10b44bef1730
-      internalID: 1727017606
+      spriteID: 03ef21cd73e7ddc42b8c854822686ae4
+      internalID: 2102346807
       vertices: []
       indices: 
       edges: []
@@ -246,12 +246,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      player_attack2_right_0: 945462499
-      player_attack2_right_1: 326840230
-      player_attack2_right_2: 1412251267
-      player_attack2_right_3: -1316947910
-      player_attack2_right_4: 484410304
-      player_attack2_right_5: 1727017606
+      player_attack22_0: -686938456
+      player_attack22_1: -1342506246
+      player_attack22_2: -1073104289
+      player_attack22_3: -1932802630
+      player_attack22_4: -2019447502
+      player_attack22_5: 2102346807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -539,6 +539,19 @@ public class RangeEnemyAI : MonoBehaviour
         animator.SetTrigger("isHit");
     }
 
+    //#. Obstacle 넉백 처리
+    public void ObstacleKnockback(Vector2 forceSource)
+    {
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
+
+        // 2) 즉시 넉백 물리 이동
+        rb.velocity = Vector2.zero;
+        rb.AddForce(forceSource, ForceMode2D.Impulse);
+
+        // 3) 히트 애니메이션
+        animator.SetTrigger("isHit");
+    }
+
     // 넉백 타이머 업데이트마다 마지막 피격 받았을 때의 타임을 갱신
     bool KnockbackStunTimer()
     {

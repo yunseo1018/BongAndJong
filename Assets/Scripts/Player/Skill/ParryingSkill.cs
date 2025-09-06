@@ -7,7 +7,9 @@ using UnityEngine;
 public class ParryingSkill : MonoBehaviour
 {
     [Header("# Ω∫≈»")]
-    [SerializeField] private float damage;
+    [SerializeField] private float minDamage = 8f;
+    [SerializeField] private float maxDamage = 14f;
+    private float tatalDamage;
     public PlayerStats playerStats;
 
     [Header("# ∆–∏µ")]
@@ -57,13 +59,17 @@ public class ParryingSkill : MonoBehaviour
                     MeleeEnemyAI meleeLogic = ray.collider.GetComponent<MeleeEnemyAI>();
                     meleeLogic.ApplyKnockback(myPos);
                     MeleeEnemyHP meleeHP = ray.collider.GetComponent<MeleeEnemyHP>();
-                    meleeHP.TakeDamge((int)damage);
+
+                    tatalDamage = Random.Range(minDamage, maxDamage);
+                    meleeHP.TakeDamge((int)tatalDamage);
                     break;
                 case "RangeEnemy":
                     RangeEnemyAI rangeLogic = ray.collider.GetComponent<RangeEnemyAI>();
                     rangeLogic.ApplyKnockback(myPos);
                     RangeEnemyHP RangeHP = ray.collider.GetComponent<RangeEnemyHP>();
-                    RangeHP.TakeDamge((int)damage);
+
+                    tatalDamage = Random.Range(minDamage, maxDamage);
+                    RangeHP.TakeDamge((int)tatalDamage);
                     break;
             }
         }

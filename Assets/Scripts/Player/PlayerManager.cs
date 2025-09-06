@@ -32,6 +32,9 @@ public class PlayerManager : MonoBehaviour
     [Header("# PlayerSpawnEffect")]
     public ParticleSystem spawnEffct;
 
+    [Header("# 플레이어 킬 수")]
+    public int killCount = 0;
+
     [Header("# 레벨업 설정")]
     public int maxLevel = 5;
     public int baseHealth = 100;

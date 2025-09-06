@@ -362,7 +362,6 @@ public class RangeEnemyAI : MonoBehaviour
     public void Die()
     {
         currentState = EnemyLongState.Die;
-        Debug.Log("적이 죽었습니다!");
 
         //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성
         DieObjects();

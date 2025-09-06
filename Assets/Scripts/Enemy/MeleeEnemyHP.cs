@@ -150,8 +150,9 @@ public class MeleeEnemyHP : MonoBehaviour
     void Die()
     {
         addStack.Kill();
+        PlayerManager.instace.killCount++;
 
-        if(meleeEnemyAI != null)
+        if (meleeEnemyAI != null)
         {
             meleeEnemyAI.Die();//애니메이션 실행
         }

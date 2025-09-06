@@ -37,7 +37,7 @@ public class Player : MonoBehaviour
     [Header("Platform Drop(ÇÃ·§Æû Åë°ú)")]
     [SerializeField] private float dropDuration = 0.5f;
     [SerializeField] private LayerMask platformLayer;
-    private int originalLayer;
+    [HideInInspector] public int originalLayer;
 
     [Header("³Ë¹é ¼³Á¤")]
     [SerializeField] private float knockbackPower = 0.2f;
@@ -303,4 +303,31 @@ public class Player : MonoBehaviour
         spriteRenderer.color = Color.white;
         isknockback = false;
     }
+
+    //#. Obstacle ³Ë¹é È£Ãâ
+    public void ObstacleKnockback(Vector2 hitSource)
+    {
+        StartCoroutine(ObstacleKnockbackRoutine(hitSource));
+    }
+
+    //#. Obstacle ³Ë¹é ·çÆ¾
+    IEnumerator ObstacleKnockbackRoutine(Vector2 hitSource)
+    {
+        SoundManager.instance.SoundPlayer(SoundType.PlayerHit);
+
+        rigid.velocity = Vector2.zero;
+        isknockback = true;
+
+        //#. »ö»ó ¼³Á¤
+        spriteRenderer.color = new Color(1f, 0.3632075f, 0.3632075f, 1f);
+
+        //#. ³Ë¹é
+        rigid.AddForce(hitSource, ForceMode2D.Impulse);
+
+        yield return new WaitForSeconds(knockbackTime);
+
+        spriteRenderer.color = Color.white;
+        isknockback = false;
+    }
+
 }

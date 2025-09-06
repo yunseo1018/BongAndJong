@@ -34,15 +34,15 @@ public class DamgePopup : MonoBehaviour
         //#. Damage에 따라 FontSize 변경
         if (damge <= 6)
         {
-            damgeText.fontSize = 45; Debug.Log("1");
+            damgeText.fontSize = 45; 
         }
         else if (damge <= 8)
         {
-            damgeText.fontSize = 55; Debug.Log("2");
+            damgeText.fontSize = 55; 
         }
         else if (damge <= 10)
         {
-            damgeText.fontSize = 80; Debug.Log("3");
+            damgeText.fontSize = 80;
         }
     }
 

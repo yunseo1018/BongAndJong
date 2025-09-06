@@ -86,6 +86,7 @@ public class RangeEnemyHP : MonoBehaviour
     {
         currentHealth -= damge;
 
+        //#. Á×À½
         if (currentHealth <= 0)
         {
             Die();
@@ -113,6 +114,7 @@ public class RangeEnemyHP : MonoBehaviour
     void Die()
     {
         addStack.Kill();
+        PlayerManager.instace.killCount++;
 
         if (rangeEnemyAI != null)
         {

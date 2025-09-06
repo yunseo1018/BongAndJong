@@ -46,6 +46,7 @@ public class MeleeEnemyAI : MonoBehaviour
     [Header("나머지")]
     public PlayerHP playerHP;
     [SerializeField] private RectTransform healthBarCanvas;
+    [HideInInspector] public int originalLayer;
 
     private Vector3 healthBarOriginalScale;
 
@@ -66,6 +67,7 @@ public class MeleeEnemyAI : MonoBehaviour
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
+        originalLayer = gameObject.layer;
     }
 
     void Update()
@@ -207,7 +209,6 @@ public class MeleeEnemyAI : MonoBehaviour
     public void Die()
     {
         currentState = EnemyState.Die;
-        Debug.Log("적이 죽었습니다!");
 
         //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성
         DieObjects();
@@ -424,6 +425,18 @@ public class MeleeEnemyAI : MonoBehaviour
         rb.velocity = Vector2.zero;
         int dir = transform.position.x - forceSource.x > 0 ? 1 : -1;
         rb.MovePosition(rb.position + Vector2.right * dir * knockbackPower);
+
+        // 3) 히트 애니메이션
+        animator.SetTrigger("isHit");
+    }
+
+    public void ObstacleKnockback(Vector2 forceSource)
+    {
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
+
+        // 2) 즉시 넉백 물리 이동
+        rb.velocity = Vector2.zero;
+        rb.AddForce(forceSource, ForceMode2D.Impulse);
 
         // 3) 히트 애니메이션
         animator.SetTrigger("isHit");

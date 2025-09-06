@@ -31,8 +31,8 @@ TagManager:
   - 
   - MiniMapIcon
   - 
-  - 
-  - 
+  - Obstacle
+  - BeObstacle
   - 
   - 
   - 
@@ -56,6 +56,9 @@ TagManager:
     locked: 0
   - name: Item
     uniqueID: 507270973
+    locked: 0
+  - name: Npc
+    uniqueID: 294944853
     locked: 0
   - name: Enemy
     uniqueID: 4122823729

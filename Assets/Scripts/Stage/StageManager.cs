@@ -1,6 +1,7 @@
 using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class StageManager : MonoBehaviour
@@ -9,9 +10,10 @@ public class StageManager : MonoBehaviour
     public class Stage
     {
         public GameObject stage;
+        public Collider2D coll;
         public List<Transform> enemySpawner = new List<Transform>();
         public Vector3 playerPos;
-        public Collider2D coll;
+        public int curStageKill;
     }
 
     [Header("Camera")]
@@ -31,8 +33,16 @@ public class StageManager : MonoBehaviour
 
     public void NextStage(int curStageNum)
     {
-        stageIndex++;
+        //#. 플레이어 킬 수 초기화
+        PlayerManager.instace.killCount = 0;
+
+        //#. 현재 스테이지 비활성화.
         stages[curStageNum].stage.SetActive(false);
+
+        // 스테이지 UP
+        stageIndex++;
+
+        //#. 다음 스테이지 활성화
         stages[stageIndex].stage.SetActive(true);
         player.transform.position = stages[stageIndex].playerPos;
 

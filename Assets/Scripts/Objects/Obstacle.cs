@@ -56,7 +56,7 @@ public class Obstacle : MonoBehaviour
 
     void RangeTakeDamage(Collider2D collision)
     {
-        Debug.Log("Ãæµ¹");
+        Debug.Log("Range");
         RangeEnemyAI rangeEnemy = collision.GetComponent<RangeEnemyAI>();
         RangeEnemyHP rangeEnemyHP = collision.GetComponent<RangeEnemyHP>();
 

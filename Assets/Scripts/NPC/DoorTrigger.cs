@@ -4,6 +4,7 @@ public class DoorTrigger : MonoBehaviour
 {
     [Header("# 스크립트")]
     public FadeController fade;
+    public StageManager stageManager;
 
     [Header("# 팝업 띄울 오프셋")]
     public Vector3 worldOffset = new Vector3(0, -2f, 0);
@@ -11,11 +12,46 @@ public class DoorTrigger : MonoBehaviour
     [Header("# 팝업에 표시할 메시지")]
     public string massage = "들어가기";
 
-    [Header("# 스테이지 이동")]
+    [Header("# 스테이지")]
     public int curStageNum;
+    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문
 
+    private Collider2D coll;
     private bool isPlayerIn = false;
     private bool isTransitioning = false;
+
+    void Awake()
+    {
+        coll = GetComponent<Collider2D>();    
+    }
+
+    void Start()
+    {
+        //#. 초기화. 문 잠구기
+        coll.enabled = false;
+        gameObject.GetComponent<SpriteRenderer>().color = Color.black;
+    }
+
+    void Update()
+    { 
+        //#. 플레이어가 스테이지 별 킬 수 채우면 문 열리기
+        if (stageManager.stages[curStageNum].curStageKill == PlayerManager.instace.killCount)
+        {
+            coll.enabled = true;
+            gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+            Debug.Log("Door Open");
+        }
+
+        //#. 열렸을때 F키 누르면 다음 스테이지
+        if (isPlayerIn && !isTransitioning && Input.GetKeyDown(KeyCode.F))
+        {
+            isTransitioning = true;
+            InventoryUI.instance.isInventory = true;
+
+            // 페이드 시작, 다음 스테이지
+            fade.StartFadeOutAndLoadScene(curStageNum, doorIndex);
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -35,15 +71,4 @@ public class DoorTrigger : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        if(isPlayerIn && !isTransitioning && Input.GetKeyDown(KeyCode.F))
-        {
-            isTransitioning = true;
-            InventoryUI.instance.isInventory = true;
-
-            // 페이드 시작, 다음 스테이지
-            fade.StartFadeOutAndLoadScene(curStageNum);
-        }
-    }
 }

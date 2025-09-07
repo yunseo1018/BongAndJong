@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8825139837825214224}
   - component: {fileID: 577290209513562226}
   m_Layer: 0
-  m_Name: Door 1
+  m_Name: GoldDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2286195233198290188}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayerID: 1638771127
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 895259887, guid: 402b1b3acd6d6634c949fe5aece02fd7, type: 3}
+  m_Sprite: {fileID: 929428496, guid: 9463dcf375a014643bfafed60ae8d66b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -164,8 +164,8 @@ Transform:
   m_GameObject: {fileID: 4199793329156918657}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0269, y: -0.0377, z: 0}
-  m_LocalScale: {x: 3.1423647, y: 3.982276, z: 1}
+  m_LocalPosition: {x: -0.0223, y: -0.1113, z: 0}
+  m_LocalScale: {x: 3.1514776, y: 4.12962, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 307540911780895895}

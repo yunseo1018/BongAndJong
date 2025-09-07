@@ -31,13 +31,24 @@ public class StageManager : MonoBehaviour
     public List<Stage> stages;
     public int stageIndex = 0;
 
-    public void NextStage(int curStageNum)
+    public void NextStage(int curStageNum, int doorIndex)
     {
         //#. 플레이어 킬 수 초기화
         PlayerManager.instace.killCount = 0;
 
         //#. 현재 스테이지 비활성화.
         stages[curStageNum].stage.SetActive(false);
+
+        //#. 골드, 아이템 스테이지 판단
+        switch (doorIndex)
+        {
+            case 0:
+                Debug.Log("골드 스테이지");
+                break;
+            case 1:
+                Debug.Log("아이템 스테이지");
+                break;
+        }
 
         // 스테이지 UP
         stageIndex++;

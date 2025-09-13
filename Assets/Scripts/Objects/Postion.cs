@@ -9,10 +9,12 @@ public class Postion : MonoBehaviour
     public int healMaxValue = 15;
 
     Collider2D[] colls;
+    Rigidbody2D rigid;
     
     private void Awake()
     {
-        colls = GetComponentsInChildren<Collider2D>();    
+        colls = GetComponentsInChildren<Collider2D>();   
+        rigid = GetComponent<Rigidbody2D>();
     }
 
     void OnEnable()
@@ -33,6 +35,9 @@ public class Postion : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.CompareTag("Ground") || collision.CompareTag("Floor"))
+            rigid.velocity =  new Vector2(0, rigid.velocity.y);
+
         if (collision.CompareTag("Player"))
         {
             //#. ·£´ý ÇÔ¼ö

@@ -15,11 +15,11 @@ MonoBehaviour:
   itmeId: 15
   itemName: "\uC801\uAC11\uBD80"
   icon: {fileID: 558374264, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
-  description: 
-  effect: 
-  tier: 3
+  description: "\uBAA8\uB4E0 \uC77C\uC5D0 \uC88B\uC740 \uAE30\uC6B4\uC744 \uC791\uC6A9
+    \uD558\uB294  \uBD80\uC801\_"
+  effect: "\uCE58\uBA85\uD0C0 15% \uC99D\uAC00"
   price: 1500
-  synergyTypes: 
+  synergyTypes: 09000000
   stat:
     attackPower: 0
     critChance: 0

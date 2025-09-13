@@ -82,7 +82,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: npc_SoldOut
+  m_Name: AcNpc_SoldOut
   serializedVersion: 5
   m_AnimatorParameters:
   - m_Name: SoldOut

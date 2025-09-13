@@ -11,6 +11,10 @@ public class InventoryUI : MonoBehaviour
     public ItemNPC itemNpc;
 
     [Header("# Panel")]
+    public GameObject miniMapCamera;
+    public Animator miniAnim;
+
+    [Header("# Panel")]
     public GameObject inventoryPanel;
     [HideInInspector] public bool active = false;
 
@@ -22,7 +26,7 @@ public class InventoryUI : MonoBehaviour
     public Text itemNameText;
     public Text itemDescText;
     public Text itemEffectText;
-    public Text itemTierText;
+    public Text itemSynergyTypesText;
     public Text itemDestroyText;
     public GameObject itemSellPanel;
     bool isSellPanel = true;
@@ -83,6 +87,18 @@ public class InventoryUI : MonoBehaviour
     void Update()
     {
         InventoryPanel();
+
+        //#.미니맵 활성화 
+        if (isInventory || isEsc || isShop)
+        {
+            miniMapCamera.SetActive(false);
+            miniAnim.SetTrigger("isClose");
+        }
+        else // 비활성화
+        {
+            miniMapCamera.SetActive(true);
+            miniAnim.SetTrigger("isOpen");
+        }
 
         if (!active) return;
 
@@ -177,7 +193,7 @@ public class InventoryUI : MonoBehaviour
         itemNameText.text = item.itemName;
         itemDescText.text = item.description;
         itemEffectText.text = item.effect;
-        itemTierText.text = item.tier.ToString(); // 등급: 일반, 희귀, 전설, ...
+        itemSynergyTypesText.text = item.synergyTypes[0].ToString(); // 등급: 일반, 희귀, 전설, ...
         itemDestroyText.text = $"파괴하기 ($ {sellPrice})";
 
         if (isSellPanel) { itemSellPanel.SetActive(true); }
@@ -192,7 +208,7 @@ public class InventoryUI : MonoBehaviour
         itemNameText.text = "빈 슬롯";
         itemDescText.text = "";
         itemEffectText.text = "";
-        itemTierText.text = "";
+        itemSynergyTypesText.text = "";
         itemDestroyText.text = "";
         itemSellPanel.SetActive(false);
     }

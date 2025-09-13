@@ -17,9 +17,8 @@ MonoBehaviour:
   icon: {fileID: -1863005094, guid: a032f1a4b292d464d9ac56cfea58ddc8, type: 3}
   description: "\uC5B4\uB514\uB85C\uB4E0 \uC774\uB3D9\uD558\uB294 \uAD6C\uB984"
   effect: 
-  tier: 3
   price: 1500
-  synergyTypes: 
+  synergyTypes: 03000000
   stat:
     attackPower: 0
     critChance: 0

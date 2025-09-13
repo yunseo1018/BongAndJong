@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 8253201983634560126}
   - component: {fileID: 1971381705106152025}
   - component: {fileID: 8152731942893997439}
+  - component: {fileID: 5438317605074614620}
   m_Layer: 0
   m_Name: Stats_Shop
   m_TagString: Untagged
@@ -111,7 +112,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7278769169682039471}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -231,3 +232,32 @@ MonoBehaviour:
   statsPanel: {fileID: 0}
   npcPos: {x: 0, y: -4, z: 0}
   waitEsc: 0.1
+--- !u!114 &5438317605074614620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7278769169682039471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed25e56783475ce45899c26e242541dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerStats: {fileID: 11400000, guid: 3248379f26f45a945924a38bcd881ae4, type: 2}
+  playerInventory: {fileID: 0}
+  progression: {fileID: 11400000, guid: d48bfeafc76635b47b69ef5b31015e79, type: 2}
+  maxLevel: 5
+  baseHealth: 100
+  baseAttack: 10
+  baseStack: 100
+  baseSpeed: 5
+  healthIncrement: 10
+  attackIncrement: 0.05
+  stackIncrement: 10
+  speedIncrement: 0.02
+  healthLevel: 1
+  attackLevel: 1
+  speedLevel: 1
+  stackLevel: 1
+  totalGold: 0

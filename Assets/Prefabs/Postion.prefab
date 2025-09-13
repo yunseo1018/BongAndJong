@@ -77,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: -172143567
   m_SortingLayer: 5
   m_SortingOrder: 22
-  m_Sprite: {fileID: 21300000, guid: b6c6c38c224b8e84e8fb5d5d4cb13822, type: 3}
+  m_Sprite: {fileID: 231914753, guid: cfb0aab34507b3e429544a1684f528c9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -122,7 +122,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4974958248571552903}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -147,8 +147,8 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0048139095, y: -0.019254893}
-  m_Size: {x: 0.2550807, y: 0.6014902}
+  m_Offset: {x: -0.0023733377, y: -0.014373809}
+  m_Size: {x: 0.5625899, y: 0.6307768}
   m_Direction: 0
 --- !u!114 &3462113442326179707
 MonoBehaviour:
@@ -228,7 +228,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.00061678886, y: -0.2696163}
+  m_Offset: {x: 0.01, y: -0.23186177}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -239,5 +239,5 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.19991398, y: 0.057002187}
+  m_Size: {x: 0.26811528, y: 0.069181085}
   m_EdgeRadius: 0

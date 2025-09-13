@@ -11,6 +11,7 @@ public class Gold : MonoBehaviour
     public float goldDistance = 15f;
 
     Collider2D[] colls;
+    Rigidbody2D rigid;
     bool isColl = false;
 
     void Awake()
@@ -39,6 +40,7 @@ public class Gold : MonoBehaviour
     //#. √ ±‚»≠
     void Init()
     {
+        rigid = GetComponent<Rigidbody2D>();
         colls = GetComponentsInChildren<Collider2D>(true);
         player = PlayerManager.instace.player.gameObject.transform;
 
@@ -49,6 +51,9 @@ public class Gold : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.CompareTag("Ground") || collision.CompareTag("Floor"))
+            rigid.velocity = new Vector2(0, rigid.velocity.y);
+
         if (!collision.CompareTag("Player") || !isColl)
             return;
 

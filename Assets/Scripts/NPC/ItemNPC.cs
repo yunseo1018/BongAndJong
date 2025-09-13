@@ -10,7 +10,7 @@ public class ItemNPC : MonoBehaviour
     [SerializeField] private RectTransform itemNpcPanel;
     [SerializeField] private Text itemName;
     [SerializeField] private Text description;
-    [SerializeField] private Text tier;
+    [SerializeField] private Text synergyType;
 
     [Header("ShopItem")]
     [SerializeField] private GameObject shopItemPanel;
@@ -36,7 +36,7 @@ public class ItemNPC : MonoBehaviour
         sellPrice = ItemSellText(data);
         itemName.text = data.itemName;
         description.text = data.description;
-        tier.text = data.tier.ToString();
+        synergyType.text = data.synergyTypes[0].ToString();
 
         if (itemId == 0) //#. ShopItem
         {
@@ -69,22 +69,22 @@ public class ItemNPC : MonoBehaviour
     public int ItemSellText(ItemData data)
     {
         int sellPrice = 0;
-
-        switch (data.tier)
-        {
-            case ItemTier.ÀÏ¹Ý:
-                sellPrice = 350;
-                break;
-            case ItemTier.Èñ±Í:
-                sellPrice = 422;
-                break;
-            case ItemTier.Àü¼³:
-                sellPrice = 545;
-                break;
-            case ItemTier.°í´ë:
-                sellPrice = 700;
-                break;
-        }
+        sellPrice = 500;
+        //switch (data.tier)
+        //{
+        //    case ItemTier.ÀÏ¹Ý:
+        //        sellPrice = 350;
+        //        break;
+        //    case ItemTier.Èñ±Í:
+        //        sellPrice = 422;
+        //        break;
+        //    case ItemTier.Àü¼³:
+        //        sellPrice = 545;
+        //        break;
+        //    case ItemTier.°í´ë:
+        //        sellPrice = 700;
+        //        break;
+        //}
 
         return sellPrice;
     }

@@ -18,9 +18,8 @@ MonoBehaviour:
   description: "\uD6A8\uB140\uAC00 \uC544\uBC84\uC9C0\uB97C \uC0B4\uB9AC\uAE30 \uC704\uD574
     \uAD6C\uD574\uC628 \uBB3C"
   effect: 
-  tier: 3
   price: 1500
-  synergyTypes: 
+  synergyTypes: 03000000
   stat:
     attackPower: 0
     critChance: 0

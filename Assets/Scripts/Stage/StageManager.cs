@@ -28,7 +28,8 @@ public class StageManager : MonoBehaviour
     public GameObject rangeEnemy;
 
     [Header("Stage")]
-    public List<Stage> stages;
+    public List<Stage> stages = new List<Stage>();
+    public List<Stage> stages2 = new List<Stage>();
     public int stageIndex = 0;
 
     public void NextStage(int curStageNum, int doorIndex)

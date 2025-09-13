@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efe07878a2f9470449f31e7ed9e35bee, type: 3}
+  m_Name: Item18
+  m_EditorClassIdentifier: 
+  itmeId: 17
+  itemName: "\uC801\uB839\uBD80"
+  icon: {fileID: -897281254, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
+  description: "\uC7AC\uC559\uC744 \uB9C9\uB294 \uB370 \uC4F0\uC778 \uBD80\uC801"
+  effect: "\uD328\uB9C1 \uBC94\uC704 15%\uC99D\uAC00"
+  price: 1500
+  synergyTypes: 09000000
+  stat:
+    attackPower: 0
+    critChance: 0
+    attackSpeed: 0
+    moveSpeed: 0
+    skillDamage: 0
+    coolTime: 0
+    increaseHealth: 0
+    defense: 0
+    increaseStack: 0

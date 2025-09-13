@@ -38,7 +38,7 @@ public class ShopStatUpgrade : MonoBehaviour
 
     void Update()
     {
-        
+        totalGold = PlayerManager.instace.totalGold;
     }
 
     // 공통 함수 초기화
@@ -66,7 +66,7 @@ public class ShopStatUpgrade : MonoBehaviour
             Debug.Log("돈이 모자름..");
             return;
         }
-        totalGold -= cost;
+        PlayerManager.instace.totalGold -= cost;
         healthLevel++;
 
         ApplyAllStats();
@@ -82,7 +82,7 @@ public class ShopStatUpgrade : MonoBehaviour
             Debug.Log("돈이 모자름..");
             return;
         }
-        totalGold -= cost;
+        PlayerManager.instace.totalGold -= cost;
         attackLevel++;
 
         ApplyAllStats();
@@ -98,7 +98,7 @@ public class ShopStatUpgrade : MonoBehaviour
             Debug.Log("돈이 모자름..");
             return;
         }
-        totalGold -= cost;
+        PlayerManager.instace.totalGold -= cost;
         stackLevel++;
 
         ApplyAllStats();
@@ -114,7 +114,7 @@ public class ShopStatUpgrade : MonoBehaviour
             Debug.Log("돈이 모자름..");
             return;
         }
-        totalGold -= cost;
+        PlayerManager.instace.totalGold -= cost;
         speedLevel++;
 
         ApplyAllStats();

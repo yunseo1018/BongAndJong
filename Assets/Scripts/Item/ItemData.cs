@@ -27,7 +27,7 @@ public class ItemData : ScriptableObject
     public Sprite icon;
     [TextArea] public string description;
     [TextArea] public string effect;
-    public ItemTier tier;
+    //public ItemTier tier;
     public int price;
 
     public List<SynergyType> synergyTypes;

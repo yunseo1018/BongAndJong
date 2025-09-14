@@ -207,7 +207,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &3729133169953762222
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -285,7 +285,6 @@ MonoBehaviour:
   tossForceMax: 5
   playerHP: {fileID: 0}
   healthBarCanvas: {fileID: 7753926991937759268}
-  originalLayer: 0
 --- !u!114 &7635936164446546166
 MonoBehaviour:
   m_ObjectHideFlags: 0

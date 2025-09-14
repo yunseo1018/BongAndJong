@@ -68,6 +68,11 @@ public class MeleeEnemyAI : MonoBehaviour
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
     }
 
+    void OnEnable()
+    {
+        StartCoroutine(IdleWait());
+    }
+
     void Update()
     {
         //플레이어가 죽거나, 넉백 중일땐 동작 금지
@@ -134,10 +139,10 @@ public class MeleeEnemyAI : MonoBehaviour
         }
 
         // 6) 플레이어를 한 번이라도 봐야지만 + 추격중이다가 놓쳐야지 순찰 시작 → Patrol  
-        if (hasSpottedPlayer && currentState != EnemyState.Patrol && currentState != EnemyState.Idle)
-        {
-            StartCoroutine(IdleWait()); 
-        }
+        //if (hasSpottedPlayer && currentState != EnemyState.Patrol && currentState != EnemyState.Idle)
+        //{
+        //    StartCoroutine(IdleWait());
+        //}
     }
 
     void Idle()
@@ -439,7 +444,7 @@ public class MeleeEnemyAI : MonoBehaviour
 
         // 3) 히트 애니메이션
         animator.SetTrigger("isHit");
-    }
+    }    
 
     // 넉백 타이머 업데이트마다 마지막 피격 받았을 때의 타임을 갱신
     bool KnockbackStunTimer()
@@ -448,6 +453,7 @@ public class MeleeEnemyAI : MonoBehaviour
         {
             knockbackTimer -= Time.deltaTime;
             currentState = EnemyState.Idle;
+            StartCoroutine(IdleWait());
             return true;
         }
 

@@ -14,7 +14,7 @@ public class DoorTrigger : MonoBehaviour
 
     [Header("# 스테이지")]
     public int curStageNum;
-    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문
+    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문, 3 = 상점 문
 
     private Collider2D coll;
     private bool isPlayerIn = false;

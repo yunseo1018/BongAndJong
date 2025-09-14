@@ -89,6 +89,11 @@ public class RangeEnemyAI : MonoBehaviour
         laser.enabled = false;
     }
 
+    void OnEnable()
+    {
+        StartCoroutine(IdleWait());
+    }
+
     void Update()
     {
         //플레이어가 죽거나, 넉백 중일땐 동작 금지
@@ -153,10 +158,10 @@ public class RangeEnemyAI : MonoBehaviour
         }
 
         // 6) 플레이어를 한 번이라도 봐야지만, 순찰 시작 → Patrol  
-        if (hasSpottedPlayer && currentState != EnemyLongState.Patrol && currentState != EnemyLongState.Idle)
-        {
-            StartCoroutine(IdleWait());
-        }
+        //if (hasSpottedPlayer && currentState != EnemyLongState.Patrol && currentState != EnemyLongState.Idle)
+        //{
+        //    StartCoroutine(IdleWait());
+        //}
     }
 
     void Idle()
@@ -558,7 +563,8 @@ public class RangeEnemyAI : MonoBehaviour
         if (knockbackTimer > 0f)
         {
             knockbackTimer -= Time.deltaTime;
-            //currentState = EnemyLongState.Idle;
+            currentState = EnemyLongState.Idle;
+            StartCoroutine(IdleWait());
             return true;
         }
 

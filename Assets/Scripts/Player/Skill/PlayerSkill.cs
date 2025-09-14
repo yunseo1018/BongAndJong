@@ -43,14 +43,17 @@ public class PlayerSkill : MonoBehaviour
     bool isAttacking = false;
     bool bufferedAttack = false;
     float bufferTimer = 0f;
+    float playerDir;
 
     StackManager stackManager;
     Animator animator;
+    Rigidbody2D rigid;
 
     void Start()
     {
         stackManager = PlayerManager.instace.stackHP;
         animator = GetComponent<Animator>();
+        rigid = GetComponent<Rigidbody2D>();
 
         foreach (var skill in skillColliders) { skill.enabled = false; }
 
@@ -260,20 +263,27 @@ public class PlayerSkill : MonoBehaviour
     // 현재 누르고 있는 좌/우 입력을 읽어서 즉시 바라보는 방향으로 스냅
     void SnapFacingToCurrentInput()
     {
-        float h = Input.GetAxisRaw("Horizontal");
+        playerDir = Input.GetAxisRaw("Horizontal");
 
-        if (Math.Abs(h) < 0.01f)
+        if (Math.Abs(playerDir) < 0.01f)
         {
-            if (Input.GetKey(KeyCode.LeftArrow)) h = -1f;
-            if (Input.GetKey(KeyCode.RightArrow)) h = 1f;
+            if (Input.GetKey(KeyCode.LeftArrow)) playerDir = -1f;
+            if (Input.GetKey(KeyCode.RightArrow)) playerDir = 1f;
         }
 
-        if (Math.Abs(h) > 0.01f)
+        if (Math.Abs(playerDir) > 0.01f)
         {
             var sc = transform.localScale;
-            sc.x = Math.Sign(h) * Mathf.Abs(sc.x);
+            sc.x = Math.Sign(playerDir) * Mathf.Abs(sc.x);
             transform.localScale = sc;
         }
+    }
+
+    // 플레이어 콤보 3타 공격때 앞으로 전진하면서 어택 -> 애니메이션 이벤트에서 설정
+    public void moveAttack()
+    {
+        float dir = transform.localScale.x;
+        rigid.MovePosition(rigid.position + Vector2.right * dir * 0.5f);
     }
 
     // 1) 콤보 창 열기/닫기 — Animator Bool을 켜고 끄기

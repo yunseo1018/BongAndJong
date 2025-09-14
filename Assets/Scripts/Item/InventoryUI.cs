@@ -188,7 +188,8 @@ public class InventoryUI : MonoBehaviour
     {
         sellPrice = itemNpc.ItemSellText(item); // 아이템 판매 가격 가져오기
         selectedSlotIcon.sprite = item.icon;
-        selectedSlotIcon.color = (item.icon != null) ? Color.white : new Color(1, 1, 1, 0.3f);
+        selectedSlotIcon.color = (item.icon != null) ? Color.white : Color.clear;
+        selectedSlotIcon.SetNativeSize();
 
         itemNameText.text = item.itemName;
         itemDescText.text = item.description;
@@ -204,6 +205,7 @@ public class InventoryUI : MonoBehaviour
     void ClearDetail()
     {
         selectedSlotIcon.sprite = emptySlotSprite;
+        selectedSlotIcon.color = Color.clear;
 
         itemNameText.text = "빈 슬롯";
         itemDescText.text = "";
@@ -219,6 +221,8 @@ public class InventoryUI : MonoBehaviour
         {
             Image image = itemSlots[i].GetComponent<Image>();
             image.sprite = (i < items.Count) ? items[i].icon : emptySlotSprite;
+            image.color = (i < items.Count) ? Color.white : Color.clear;
+            image.SetNativeSize();
         }
 
         if (items.Count > 0 && currentIndex < items.Count)

@@ -136,9 +136,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fade: {fileID: 0}
   stageManager: {fileID: 0}
+  compensationBox: {fileID: 5756103700271512641, guid: e0f234ead7be3e94c84977c3845f58e3, type: 3}
   worldOffset: {x: 0, y: -2.5, z: 0}
   massage: "\uB4E4\uC5B4\uAC00\uAE30"
-  curStageNum: 0
   doorIndex: 1
 --- !u!1 &4199793329156918657
 GameObject:
@@ -212,7 +212,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1638771127
   m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_Sprite: {fileID: 1312383074, guid: d71a3dc7aa20fad4f9a99fc76a9254ba, type: 3}
   m_Color: {r: 0, g: 1, b: 0.39628077, a: 1}
   m_FlipX: 0

@@ -91,7 +91,7 @@ public class RangeEnemyAI : MonoBehaviour
 
     void OnEnable()
     {
-        StartCoroutine(IdleWait());
+        currentState = EnemyLongState.Patrol;
     }
 
     void Update()
@@ -103,6 +103,10 @@ public class RangeEnemyAI : MonoBehaviour
         if (currentState == EnemyLongState.Die) return;
 
         CheckState();
+    }
+
+    void FixedUpdate()
+    {
         switch (currentState)
         {
             case EnemyLongState.Idle:
@@ -121,7 +125,7 @@ public class RangeEnemyAI : MonoBehaviour
                 break;
         }
     }
-    
+
     //#. 상태 전환 로직
     void CheckState()
     {
@@ -564,7 +568,6 @@ public class RangeEnemyAI : MonoBehaviour
         {
             knockbackTimer -= Time.deltaTime;
             currentState = EnemyLongState.Idle;
-            StartCoroutine(IdleWait());
             return true;
         }
 

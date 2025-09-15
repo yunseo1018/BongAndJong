@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum EnemyState
@@ -70,7 +71,7 @@ public class MeleeEnemyAI : MonoBehaviour
 
     void OnEnable()
     {
-        StartCoroutine(IdleWait());
+        currentState = EnemyState.Patrol;
     }
 
     void Update()
@@ -80,9 +81,13 @@ public class MeleeEnemyAI : MonoBehaviour
             return;
 
         //사망, 공격 중엔 AI 동작 금지!
-        if (currentState == EnemyState.Die || isAttacking) return;    
+        if (currentState == EnemyState.Die || isAttacking) return;
 
         CheckState();
+    }
+
+    void FixedUpdate()
+    {
         switch (currentState)
         {
             case EnemyState.Idle:
@@ -453,7 +458,6 @@ public class MeleeEnemyAI : MonoBehaviour
         {
             knockbackTimer -= Time.deltaTime;
             currentState = EnemyState.Idle;
-            StartCoroutine(IdleWait());
             return true;
         }
 

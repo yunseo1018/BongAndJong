@@ -22,6 +22,7 @@ public class Gold : MonoBehaviour
     void OnEnable()
     {
         StartCoroutine(DelayCollider());
+        StartCoroutine(GetGoldDelay());
     }
 
     void OnDisable()
@@ -97,4 +98,13 @@ public class Gold : MonoBehaviour
 
         isColl = true;
     }
+
+    IEnumerator GetGoldDelay()
+    {
+        yield return new WaitForSeconds(5f);
+        PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
+        SoundManager.instance.SoundPlayer(SoundType.Gold);
+        GiveGold();
+    }
+
 }

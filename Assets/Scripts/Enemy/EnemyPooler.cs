@@ -46,26 +46,26 @@ public class EnemyPooler : MonoBehaviour
         }
     }
 
-    //#. 근접 스폰 이펙트
+    //#. Melee 스폰 이펙트
     public void SpawnMelee(Transform transform)
     {
         GameObject meleeSpawn = spawnMeleePool.Dequeue();
         meleeSpawn.SetActive(true);
         meleeSpawn.transform.position = transform.position;
 
-        //#. 근접 생성
+        //#. Melee 생성
         SpawnEnemy spawn = meleeSpawn.GetComponent<SpawnEnemy>();
         spawn.EnemySpawn(0);
     }
 
-    //#. 원거리 스폰 이펙트
+    //#. Range 스폰 이펙트
     public void SpawnRange(Transform transform)
     {
         GameObject rangeSpawn = spawnRangePool.Dequeue();
         rangeSpawn.SetActive(true);
         rangeSpawn.transform.position = transform.position;
 
-        //#. 원거리 생성
+        //#. Range 생성
         SpawnEnemy spawn = rangeSpawn.GetComponent<SpawnEnemy>();
         spawn.EnemySpawn(1);
     }
@@ -84,30 +84,44 @@ public class EnemyPooler : MonoBehaviour
         spawnRangePool.Enqueue(rangeSpawn);
     }
 
-    //#. 근접 사용
+    //#. Melee 사용
     public void UseMelee(Transform transform)
     {
-        GameObject melee = meleePool.Dequeue();
+        GameObject melee;
+
+        if (meleePool.Count > 0)
+            melee = meleePool.Dequeue();
+        else
+            melee = Instantiate(meleeEnemy, gameObject.transform);
+
+        melee.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         melee.SetActive(true);
         melee.transform.position = transform.position;
     }
 
-    //#. 원거리 사용
+    //#. Range 사용
     public void UseRange(Transform transform)
     {
-        GameObject range = rangePool.Dequeue();
+        GameObject range;
+        
+        if(rangePool.Count > 0)
+            range = rangePool.Dequeue();
+        else
+            range = Instantiate(rangeEnemy, gameObject.transform);
+
+        range.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         range.SetActive(true);
         range.transform.position = transform.position;
     }
 
-    //#. 근접 반납
+    //#. Melee 반납
     public void ReturnMelee(GameObject melee)
     {
         melee.SetActive(false);
         meleePool.Enqueue(melee);
     }
 
-    //#. 원거리 반납
+    //#. Range 반납
     public void ReturnRange(GameObject range)
     {
         range.SetActive(false);

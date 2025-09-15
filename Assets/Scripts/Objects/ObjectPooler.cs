@@ -110,11 +110,4 @@ public class ObjectPooler : MonoBehaviour
         go.SetActive(false);
         poolPostion.Enqueue(go);
     }
-
-    // 8) 일정 시간 기다렸다가 자동 반납
-    /*IEnumerator ReturnAfterDelay(GameObject go)
-    {
-        yield return new WaitForSeconds(goldLifeTime);
-        ReturnToPool(go);
-    }*/
 }

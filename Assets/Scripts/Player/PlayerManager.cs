@@ -121,6 +121,8 @@ public class PlayerManager : MonoBehaviour
     //#.죽었을때
     public void Replay()
     {
+        player.spriteRenderer.color = new Color(1f, 0.3632075f, 0.3632075f, 1f);
+        //Time.timeScale = 0f;
         StartCoroutine(PlayerDie());
     }
 
@@ -162,7 +164,7 @@ public class PlayerManager : MonoBehaviour
     //#. 플레이어 죽었을때 유예시간
     IEnumerator PlayerDie()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(5f);
         SceneManager.LoadScene(0);
     }
 

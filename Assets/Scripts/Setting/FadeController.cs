@@ -20,13 +20,13 @@ public class FadeController : MonoBehaviour
         //PlayerManager.instace.PlayerStop();
     }
 
-    public void StartFadeOutAndLoadScene(int curStageNum, int doorIndex)
+    public void StartFadeOutAndLoadScene( int doorIndex)
     {
-        StartCoroutine(FadeOut(curStageNum, doorIndex));
+        StartCoroutine(FadeOut( doorIndex));
     }
 
     // ÆäÀÌµå ¾Æ¿ô (¹àÀº ¡æ ¾îµÎ¿î)
-    IEnumerator FadeOut(int curStageNum, int doorIndex)
+    IEnumerator FadeOut( int doorIndex)
     {
         float elapsed = 0f;
         Color c = fadeImage.color;
@@ -45,7 +45,7 @@ public class FadeController : MonoBehaviour
 
         // ¾À ÀüÈ¯
         PlayerManager.instace.PlayerStop();
-        stageManager.NextStage(curStageNum, doorIndex);
+        stageManager.NextStage(doorIndex);
         yield return new WaitForSeconds(sceneChangeTime);
         StartCoroutine(FadeIn());
     }

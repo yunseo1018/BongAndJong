@@ -5,6 +5,7 @@ public class DoorTrigger : MonoBehaviour
     [Header("# 스크립트")]
     public FadeController fade;
     public StageManager stageManager;
+    public CompensationBox compensationBox;
 
     [Header("# 팝업 띄울 오프셋")]
     public Vector3 worldOffset = new Vector3(0, -2f, 0);
@@ -12,9 +13,8 @@ public class DoorTrigger : MonoBehaviour
     [Header("# 팝업에 표시할 메시지")]
     public string massage = "들어가기";
 
-    [Header("# 스테이지")]
-    public int curStageNum;
-    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문, 3 = 상점 문
+    [Header("# Door Kind")]
+    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문, 3 = 상점 문, 4 = 보스 문
 
     private Collider2D coll;
     private bool isPlayerIn = false;
@@ -25,32 +25,49 @@ public class DoorTrigger : MonoBehaviour
         coll = GetComponent<Collider2D>();    
     }
 
-    void Start()
+    void OnEnable()
     {
+        if (stageManager.stageIndex < 0) return;
+
         //#. 초기화. 문 잠구기
         coll.enabled = false;
         gameObject.GetComponent<SpriteRenderer>().color = Color.black;
     }
 
     void Update()
-    { 
-        //#. 플레이어가 스테이지 별 킬 수 채우면 문 열리기
-        if (stageManager.stages[curStageNum].curStageKill == PlayerManager.instace.killCount)
-        {
-            coll.enabled = true;
-            gameObject.GetComponent<SpriteRenderer>().color = Color.white;
-            Debug.Log("Door Open");
-        }
-
+    {
         //#. 열렸을때 F키 누르면 다음 스테이지
         if (isPlayerIn && !isTransitioning && Input.GetKeyDown(KeyCode.F))
         {
+            //#. 아이템을 안먹고 스테이지 이동하면 자동으로 돈으로 Exchange
+            if (PlayerManager.instace.playerInventory.boxItem.Count > 0)
+            {
+                for(int i = 0; i < 3; i++)
+                {
+                    Destroy(PlayerManager.instace.playerInventory.boxItem[i].gameObject);
+                }
+
+                PlayerManager.instace.totalGold += 500;
+            }
+
+            //#. 스테이지 관련
             isTransitioning = true;
             InventoryUI.instance.isInventory = true;
 
             // 페이드 시작, 다음 스테이지
-            fade.StartFadeOutAndLoadScene(curStageNum, doorIndex);
+            fade.StartFadeOutAndLoadScene(doorIndex);
         }
+        
+        //#. 시작 스테이지면 리턴
+        if (stageManager.stageIndex < 0) return;
+
+        //#. 플레이어가 보상 상자를 열면
+        if (compensationBox.isUse)
+        {
+            coll.enabled = true;
+            gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+        }
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

@@ -6,10 +6,10 @@ public class Player : MonoBehaviour
 {
     [HideInInspector] public PlayerSkill playerSkill;
     [HideInInspector] public ParryingSkill parryingLogic;
+    [HideInInspector] public SpriteRenderer spriteRenderer;
     Rigidbody2D rigid;
     PlayerHP playerHP;
     Animator animator;
-    SpriteRenderer spriteRenderer;
         
     [Header("플레이어 속성")]
     public PlayerStats stats;

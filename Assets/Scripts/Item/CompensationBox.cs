@@ -5,6 +5,11 @@ using UnityEngine;
 public class CompensationBox : MonoBehaviour
 {
     Animator animator;
+    Transform dropPoint;
+    Collider2D coll;
+
+    [Header("# 스크립트")]
+    public StageManager stageManager;
 
     [Header("# Setting")]
     public string boxName;
@@ -21,18 +26,33 @@ public class CompensationBox : MonoBehaviour
     [SerializeField] private GameObject itemPrefab;
     [SerializeField] private ItemData[] itemDatas;
     [SerializeField] private float dropSpacing = 1.5f;
-    Transform dropPoint;
 
     void Awake()
     {
         dropPoint = gameObject.GetComponent<Transform>();
         animator = GetComponent<Animator>();
+        coll = gameObject.GetComponent<Collider2D>();
 
         isUse = false;
     }
 
+    void OnEnable()
+    {
+        //#. 초기화. 상자 잠구기
+        coll.enabled = false;
+        isUse = false;
+        gameObject.GetComponent<SpriteRenderer>().color = Color.black;
+    }
+
     void Update()
     {
+        //#. 해당 스테이지 킬 수 만족하면 보상 rock 해제
+        if (PlayerManager.instace.killCount >= stageManager.goldStage[stageManager.stageIndex].curStageKill)
+        {
+            coll.enabled = true;
+            gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+        }
+
         //#. 사용
         if (isOpen && Input.GetKeyDown(KeyCode.F))
         {

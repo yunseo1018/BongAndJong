@@ -12,15 +12,15 @@ public class SpawnTrigger : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            for (int i = 0; i < StageManager.goldStage[StageManager.stageIndex].enemySpawner.Count; i++)
+            for (int i = 0; i < StageManager.goldStage[StageManager.stageIndex].meleeSpawner.Count; i++)
             {
                 switch(enemyCase)
                 {
                     case 0:
-                        enemyPooler.SpawnMelee(StageManager.goldStage[StageManager.stageIndex].enemySpawner[i]);
+                        enemyPooler.SpawnMelee(StageManager.goldStage[StageManager.stageIndex].meleeSpawner[i]);
                         break;
                     case 1:
-                        enemyPooler.SpawnRange(StageManager.goldStage[StageManager.stageIndex].enemySpawner[i]);
+                        enemyPooler.SpawnRange(StageManager.goldStage[StageManager.stageIndex].meleeSpawner[i]);
                         break;
                 }
             }

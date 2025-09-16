@@ -73,6 +73,7 @@ public class FadeController : MonoBehaviour
         fadeImage.color = c;
 
         PlayerManager.instace.PlayerSpawn();
+        stageManager.EnemySpawn();
     }
 
 }

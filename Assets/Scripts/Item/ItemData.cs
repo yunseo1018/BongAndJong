@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum SynergyType { 신수, 불, 물, 바람, 철갑, 고대의힘, 뇌전, 무구, 법보, 부적, 사천왕 }
+public enum SynergyType { 신수, 불, 물, 바람, 철갑, 고대의힘, 뇌전, 무구, 법보, 부적, 사천왕}
 public enum ItemTier { 일반, 희귀, 전설, 고대 }
 
 [System.Serializable]

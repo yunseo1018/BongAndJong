@@ -137,6 +137,7 @@ MonoBehaviour:
   fade: {fileID: 0}
   stageManager: {fileID: 0}
   compensationBox: {fileID: 7840542510826621297, guid: f6f9c7a99dc2f8e4cb3ce627560a04a5, type: 3}
+  gold: {fileID: 5238534783374921238, guid: 9ec381856bd912a42929e2324a6c5031, type: 3}
   worldOffset: {x: 0, y: -2.5, z: 0}
   massage: "\uB4E4\uC5B4\uAC00\uAE30"
   doorIndex: 0

@@ -62,8 +62,9 @@ public class Player : MonoBehaviour
         //#.플레이어가 죽었을때 동작 금지
         if (playerHP.isDead)
         {
-            rigid.velocity = Vector2.zero;
             //#. 플레이어 사망
+            spriteRenderer.color = new Color(1f, 0.3632075f, 0.3632075f, 1f);
+            rigid.velocity = Vector2.zero;
             return;
         }
 

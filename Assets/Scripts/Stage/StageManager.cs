@@ -12,7 +12,8 @@ public class StageManager : MonoBehaviour
     {
         public GameObject stage;
         public Collider2D coll;
-        public List<Transform> enemySpawner = new List<Transform>();
+        public List<Transform> meleeSpawner = new List<Transform>();
+        public List<Transform> rangeSpawner = new List<Transform>();
         public Vector3 playerPos;
         public int curStageKill;
     }
@@ -27,17 +28,30 @@ public class StageManager : MonoBehaviour
     [Header("Enemys")]
     public GameObject meleeEnemy;
     public GameObject rangeEnemy;
+    public EnemyPooler enemyPooler;
 
-    [Header("Stage")]
+    [Header("# Coice Stage")]
     public GameObject coiceStage;
+
+    [Header("# Default Stage")]
     public List<Stage> goldStage = new List<Stage>();
     public List<Stage> itemStage = new List<Stage>();
+
+    [Header("# 상점 들어가기전 스테이지")]
     //# 상점, 보스 스테이지 들어가기전, 문 하나만 있는 스테이지
-    public List<Stage> shopAgo = new List<Stage>(); 
+    public List<Stage> shopAgo_1 = new List<Stage>();
+    public List<Stage> shopAgo_2 = new List<Stage>();
+
+    [Header("# Shop Stage")]
     public List<Stage> shopStage = new List<Stage>();
+
+    [Header("# Final Stage")]
     public Stage finalStage = new Stage();
+
+    [Header("# StageIndex")]
     public int stageIndex = 0;
     int shopVisit = 0;
+    int doorKind = 0;
 
     void Awake()
     {
@@ -47,6 +61,8 @@ public class StageManager : MonoBehaviour
 
     public void NextStage(int doorIndex)
     {
+        doorKind = doorIndex;
+
         //#. 플레이어 킬 수 초기화
         PlayerManager.instace.killCount = 0;
 
@@ -122,6 +138,7 @@ public class StageManager : MonoBehaviour
                 //#. 다음 스테이지 활성화
                 goldStage[stageIndex].stage.SetActive(true);
 
+                //#. 플레이어 위치 초기화
                 player.transform.position = goldStage[stageIndex].playerPos;
 
                 //카메라 경계선
@@ -133,6 +150,7 @@ public class StageManager : MonoBehaviour
                 //#. 다음 스테이지 활성화
                 itemStage[stageIndex].stage.SetActive(true);
 
+                //#. 플레이어 위치 초기화
                 player.transform.position = itemStage[stageIndex].playerPos;
 
                 //카메라 경계선
@@ -144,6 +162,31 @@ public class StageManager : MonoBehaviour
 
         // 카메라 댐핑 잠깐 꺼주기
         StartCoroutine(ResetCameraDamping());
+    }
+
+    //#. 적 스폰
+    public void EnemySpawn()
+    {
+        switch (doorKind)
+        {
+            case 0:
+                //#. 적 스폰
+                for (int i = 0; i < goldStage[stageIndex].meleeSpawner.Count; i++)
+                    enemyPooler.SpawnMelee(goldStage[stageIndex].meleeSpawner[i]);
+                for (int i = 0; i < goldStage[stageIndex].rangeSpawner.Count; i++)
+                    enemyPooler.SpawnRange(goldStage[stageIndex].rangeSpawner[i]);
+                break;
+            case 1:
+                //#. 적 스폰
+                for (int i = 0; i < itemStage[stageIndex].meleeSpawner.Count; i++)
+                    enemyPooler.SpawnMelee(itemStage[stageIndex].meleeSpawner[i]);
+                for (int i = 0; i < itemStage[stageIndex].rangeSpawner.Count; i++)
+                    enemyPooler.SpawnRange(itemStage[stageIndex].rangeSpawner[i]);
+                break;
+            default:
+                Debug.Log("상점");
+                break;
+        }
     }
 
     //#. 스테이지 셔플

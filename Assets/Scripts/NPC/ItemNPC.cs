@@ -36,8 +36,9 @@ public class ItemNPC : MonoBehaviour
         sellPrice = ItemSellText(data);
         itemName.text = data.itemName;
         description.text = data.description;
-        synergyType.text = data.synergyTypes[0].ToString();
-
+        synergyType.text = data.synergyTypes.Count > 1 ? $"{data.synergyTypes[0]}, {data.synergyTypes[1]}"
+                                                         : data.synergyTypes[0].ToString();
+ 
         if (itemId == 0) //#. ShopItem
         {
             dropItemPanel.SetActive(false);

@@ -5,6 +5,8 @@ public class NPC : MonoBehaviour
 {
     public static NPC npc;
 
+    public ItemNPC itemNpc;
+
     [Header("NPC ÆÐ³Î")]
     [SerializeField] private RectTransform promptPanel;
     [SerializeField] private RectTransform promptSize;

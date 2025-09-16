@@ -63,6 +63,8 @@ public class PlayerSkill : MonoBehaviour
 
     void Update()
     {
+        if(PlayerManager.instace.playerHP.isDead) { return; }
+
         bool isInven = InventoryUI.instance.isInventory;
         bool isShop = InventoryUI.instance.isShop;
         bool isEsc = InventoryUI.instance.isEsc;

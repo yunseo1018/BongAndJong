@@ -78,7 +78,10 @@ public class MeleeEnemyAI : MonoBehaviour
     {
         //플레이어가 죽거나, 넉백 중일땐 동작 금지
         if (KnockbackStunTimer() || playerHP.isDead)
+        {
+            currentState = EnemyState.Idle;
             return;
+        }
 
         //사망, 공격 중엔 AI 동작 금지!
         if (currentState == EnemyState.Die || isAttacking) return;

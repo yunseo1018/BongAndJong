@@ -98,7 +98,10 @@ public class RangeEnemyAI : MonoBehaviour
     {
         //플레이어가 죽거나, 넉백 중일땐 동작 금지
         if (KnockbackStunTimer() || playerHP.isDead)
+        {
+            currentState = EnemyLongState.Idle;
             return;
+        }
 
         if (currentState == EnemyLongState.Die) return;
 

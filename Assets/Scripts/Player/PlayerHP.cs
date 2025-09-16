@@ -110,7 +110,8 @@ public class PlayerHP : MonoBehaviour
     void Die()
     {
         isDead = true;
-        Debug.Log("플레이어 사망");
+        Time.timeScale = 0f;
+        PlayerManager.instace.shakeCamera.OnShakeCamera(0.25f, 1f);
         PlayerManager.instace.Replay();
     }
 

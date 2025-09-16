@@ -194,7 +194,8 @@ public class InventoryUI : MonoBehaviour
         itemNameText.text = item.itemName;
         itemDescText.text = item.description;
         itemEffectText.text = item.effect;
-        itemSynergyTypesText.text = item.synergyTypes[0].ToString(); // 등급: 일반, 희귀, 전설, ...
+        itemSynergyTypesText.text = item.synergyTypes.Count > 1 ? $"{item.synergyTypes[0]}, {item.synergyTypes[1]}"
+                                    : item.synergyTypes[0].ToString(); // 등급: 일반, 희귀, 전설, ...
         itemDestroyText.text = $"파괴하기 ($ {sellPrice})";
 
         if (isSellPanel) { itemSellPanel.SetActive(true); }

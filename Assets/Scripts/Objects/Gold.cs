@@ -22,7 +22,7 @@ public class Gold : MonoBehaviour
     void OnEnable()
     {
         StartCoroutine(DelayCollider());
-        StartCoroutine(GetGoldDelay());
+        Invoke(nameof(GetGold), 5f);
     }
 
     void OnDisable()
@@ -90,6 +90,17 @@ public class Gold : MonoBehaviour
         PlayerManager.instace.UpdateGlodUI(goldValue);
     }
 
+    //#. °ñµå ¼ö°Å
+    public void GetGold()
+    {
+        if (gameObject.activeSelf)
+        {
+            PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
+            SoundManager.instance.SoundPlayer(SoundType.Gold);
+            GiveGold();
+        }
+    }
+
     IEnumerator DelayCollider()
     {
         yield return new WaitForSeconds(0.8f);
@@ -99,12 +110,5 @@ public class Gold : MonoBehaviour
         isColl = true;
     }
 
-    IEnumerator GetGoldDelay()
-    {
-        yield return new WaitForSeconds(5f);
-        PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
-        SoundManager.instance.SoundPlayer(SoundType.Gold);
-        GiveGold();
-    }
 
 }

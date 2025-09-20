@@ -73,7 +73,12 @@ public class RangeEnemyAI : MonoBehaviour
     Animator animator;
     Rigidbody2D rb;
 
-    private EnemyLongState currentState = EnemyLongState.Idle; 
+    private EnemyLongState currentState = EnemyLongState.Idle;
+
+    void Awake()
+    {
+        SetNewPatrolTargetRandom();
+    }
 
     void Start()
     {
@@ -182,24 +187,24 @@ public class RangeEnemyAI : MonoBehaviour
     {
         if (isAttacking) return; //#. 공격중엔 순찰 금지
 
-        //#. 벽 or 낭떠러지 만나면
-        if (IsBlocked())
-        {
-            currentState = EnemyLongState.Idle;
-            StartCoroutine(WaitAndTurn()); // 대기 후 반대 방향으로 전환
-            return;
-        }
-
         //#. 목표로 이동
         animator.SetBool("isWalking", true);
         transform.position = Vector2.MoveTowards(transform.position, patrolTarget, speed * Time.deltaTime);
 
         //#. 순찰 목표에 도달하면 Idle 대기후 다시 순찰
-        if (Vector2.Distance(transform.position, patrolTarget) < 0.2f)
+        if (Vector2.Distance(transform.position, patrolTarget) < 0.02f)
         {
             animator.SetBool("isWalking", false);
             currentState = EnemyLongState.Idle;
             StartCoroutine(IdleWait());
+            return;
+        }
+
+        //#. 벽 or 낭떠러지 만나면
+        if (IsBlocked())
+        {
+            currentState = EnemyLongState.Idle;
+            StartCoroutine(WaitAndTurn()); // 대기 후 반대 방향으로 전환
             return;
         }
 

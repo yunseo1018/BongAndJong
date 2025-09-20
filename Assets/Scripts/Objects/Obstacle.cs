@@ -27,6 +27,12 @@ public class Obstacle : MonoBehaviour
         {
             RangeTakeDamage(collision);
         }
+
+        //#. 중간보스
+        if (collision.CompareTag("BigEnemy"))
+        {
+            BigTakeDamage(collision);
+        }
     }
 
 
@@ -64,5 +70,17 @@ public class Obstacle : MonoBehaviour
         int damage = Random.Range(minDamage, maxDamage);
         rangeEnemy.ObstacleKnockback(knockDir);
         rangeEnemyHP.TakeDamge(damage + 10);
+    }
+
+    void BigTakeDamage(Collider2D collision)
+    {
+        Debug.Log("Range");
+        BigEnemyAI bigEnemy = collision.GetComponent<BigEnemyAI>();
+        BigEnemyHP bigEnemyHP = collision.GetComponent<BigEnemyHP>();
+
+        Vector2 knockDir = new Vector2(Random.Range(-1f, 2f), 5f);
+        int damage = Random.Range(minDamage, maxDamage);
+        bigEnemy.ObstacleKnockback(knockDir);
+        bigEnemyHP.TakeDamge(damage + 10);
     }
 }

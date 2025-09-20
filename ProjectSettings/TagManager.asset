@@ -11,6 +11,7 @@ TagManager:
   - ShopItem
   - MeleeEnemy
   - RangeEnemy
+  - BigEnemy
   layers:
   - Default
   - TransparentFX

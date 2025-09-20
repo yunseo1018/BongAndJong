@@ -38,6 +38,8 @@ public class PlayerManager : MonoBehaviour
     [Header("소지한 골드")]
     public int totalGold = 0;
 
+    [HideInInspector] public bool isSpawn = false;
+
     void Awake()
     {
         if(instace == null) instace = this;
@@ -136,6 +138,8 @@ public class PlayerManager : MonoBehaviour
         //#. 떨어지는 모션
         player.GetComponent<Animator>().SetTrigger("isDroping");
         player.GetComponent<Animator>().SetBool("isLanding", false);
+
+        isSpawn = true;
     }
 
     //#. 스테이지 문 들어갈때

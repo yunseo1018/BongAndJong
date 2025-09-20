@@ -13,6 +13,30 @@ MonoBehaviour:
   m_Name: UpgradeProgression
   m_EditorClassIdentifier: 
   healthCostPerLevel: 64000000c80000002c01000090010000f4010000
+  healthContents:
+  - "\uCCB4\uB825 10 \uC99D\uAC00"
+  - "\uCCB4\uB825 15 \uC99D\uAC00"
+  - "\uCCB4\uB825 20 \uC99D\uAC00"
+  - "\uCCB4\uB825 25 \uC99D\uAC00"
+  - "\uCCB4\uB825 30 \uC99D\uAC00"
   attackCostPerLevel: 64000000c80000002c01000090010000f4010000
-  speedCostPerLevel: 64000000c80000002c01000090010000f4010000
+  attackContents:
+  - "\uACF5\uACA9\uB825 5% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 5% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 5% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 5% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 5% \uC99D\uAC00"
   stackCostPerLevel: 64000000c80000002c01000090010000f4010000
+  stackContents:
+  - "\uC2A4\uD0DD\uB7C9 10 \uC99D\uAC00"
+  - "\uC2A4\uD0DD\uB7C9 20 \uC99D\uAC00"
+  - "\uC2A4\uD0DD\uB7C9 30 \uC99D\uAC00"
+  - "\uC2A4\uD0DD\uB7C9 40 \uC99D\uAC00"
+  - "\uC2A4\uD0DD\uB7C9 50 \uC99D\uAC00"
+  speedCostPerLevel: 64000000c80000002c01000090010000f4010000
+  speedContents:
+  - "\uACF5\uACA9\uB825 3% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 3% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 3% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 3% \uC99D\uAC00"
+  - "\uACF5\uACA9\uB825 3% \uC99D\uAC00"

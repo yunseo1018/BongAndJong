@@ -149,7 +149,7 @@ public class CompensationBox : MonoBehaviour
             item.itemIndex = i;
 
             //4. 아이템 상자에서 튀어나오는 연출 
-            StartCoroutine(MoveWithArc(itemObj.transform, start, end, 1.2f, 1f));
+            StartCoroutine(MoveWithArc(itemObj.transform, start, end, 1.2f, 0.6f));
         }
     }
 

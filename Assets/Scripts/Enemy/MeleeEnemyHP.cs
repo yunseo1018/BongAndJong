@@ -126,6 +126,7 @@ public class MeleeEnemyHP : MonoBehaviour
         if (currentHealth <= 0)
         {
             Die();
+            StopAllCoroutines();
         }
 
         currentHealth = Mathf.Max(0, currentHealth);

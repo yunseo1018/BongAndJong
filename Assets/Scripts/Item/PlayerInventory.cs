@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO.IsolatedStorage;
@@ -17,6 +18,69 @@ public class PlayerInventory : MonoBehaviour
     private string[] tags = new string[2] { "ShopItem", "BoxItem" };
     private int boxID;
 
+    [Header("# 시너지")]
+    public int[] synergyCounts;
+    public int totalSynergyTags;
+
+    void Awake()
+    {
+        int len = Enum.GetValues(typeof(SynergyType)).Length;
+        synergyCounts = new int[len];
+    }
+
+    //#. 시너지 개수
+    public void RecalculateSynergies()
+    {
+        Array.Clear(synergyCounts, 0, synergyCounts.Length);
+        totalSynergyTags = 0;
+
+        for(int i = 0; i < items.Count; i++)
+        {
+            var it = items[i];
+            if(it == null || it.synergyTypes == null) continue;
+
+            for(int j = 0; j < it.synergyTypes.Count; j++)
+            {
+                int idx = (int)it.synergyTypes[j];
+                if ((uint)idx < (uint)synergyCounts.Length)
+                {
+                    synergyCounts[idx]++;
+                    totalSynergyTags++;
+                }
+            }
+        }
+    }
+
+    public string CurSynergyType()
+    {
+        int max = 0;
+        int curSynergyIndex = -1;
+        string curSynergyType = "없음";
+        for(int i = 0; i < synergyCounts.Length; i++)
+        {
+            if (synergyCounts[i] > max)
+            {
+                max = synergyCounts[i];
+                curSynergyIndex = i;
+            }
+        }
+
+        switch(curSynergyIndex)
+        {
+            case 0:
+                curSynergyType = "무구";
+                break;
+            case 1:
+                curSynergyType = "법보";
+                break;
+            case 2:
+                curSynergyType = "부적";
+                break;
+        }
+
+        return curSynergyType;
+    }
+
     // #. 아이템 먹기
     public bool AddItem(ItemData newItem, int itemID)
     {
@@ -31,6 +95,7 @@ public class PlayerInventory : MonoBehaviour
         }
 
         items.Add(newItem);
+        RecalculateSynergies();
 
         // 아이템 스탯 적용
         PlayerManager.instace.playerStats.ApplyItemStats(items);
@@ -62,6 +127,7 @@ public class PlayerInventory : MonoBehaviour
         PlayerManager.instace.playerStats.ApplyItemStats(items);
         InventoryUI.instance.UpdateInventoryDisplay(items);
 
+        RecalculateSynergies();
         ClearReplaceState();
     }
 

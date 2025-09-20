@@ -91,11 +91,14 @@ public class Player : MonoBehaviour
             animator.SetBool("isRun", false);
             return;
         }
-        else if (playerSkill.useSkill && !isInven && !isEsc)
+        else
         {
             //#. 스킬 사용중이 아니거나, 인벤토리, ESC 창 닫혀있을때만 행동
             Move();
-            Jump();
+            if (Input.GetKeyDown(KeyCode.Space) && canJump)
+            {
+                Jump();
+            }
         }
 
         //#. 플랙폼 통과할때 C + DownArrow 조건 추가하고 싶을때 사용
@@ -140,25 +143,21 @@ public class Player : MonoBehaviour
 
         rigid.velocity = new Vector2(moveValue * stats.totalMoveSpeed, rigid.velocity.y);
         animator.SetBool("isRun", moveValue != 0f);
-        
-        //#. 테스트
-        animator.SetFloat("ss", moveValue);
     }
 
 
     //#. 점프
-    void Jump()
+    public void Jump()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && canJump)
-        {
-            rigid.velocity = new Vector2(rigid.velocity.x, jumpPower);
-            canJump = false;
-       
-            animator.SetBool("isJump", true);
-            animator.SetBool("isRun", false);
+        if (!canJump) return;
 
-            StartCoroutine(BlockGroundCheckTempoRarily());
-        }
+        rigid.velocity = new Vector2(rigid.velocity.x, jumpPower);
+        canJump = false;
+       
+        animator.SetBool("isJump", true);
+        animator.SetTrigger("isCancelJump");
+
+        StartCoroutine(BlockGroundCheckTempoRarily());
     }
 
     //#. 중력 가속 디테일
@@ -197,7 +196,7 @@ public class Player : MonoBehaviour
     void CheckGround()
     {
         //#. BlockGroundCheckTempoRarily 시간 기다리고 시작
-        if (checkGroundBlocked || isDroping) return;
+        if (checkGroundBlocked) return;
 
         RaycastHit2D hit = Physics2D.Raycast(groundCheackPoint.position, Vector2.down, groundCheckDistance, groundLayerMask);
         Debug.DrawRay(groundCheackPoint.position, Vector2.down * 0.1f, Color.green);
@@ -218,15 +217,16 @@ public class Player : MonoBehaviour
             if(isLandingSurface && isFalling)
             {
                 //#. 태그가 Ground, Floor인지 확인
-                foreach( var tag in groundTags)
+                foreach ( var tag in groundTags)
                 {
                     if (hit.collider.CompareTag(tag))
                     {
-                            canJump = true;
-                            isGround = true; //#. 땅인지 판단
-                            animator.SetBool("isJump", false);
-
-                            return;               
+                        canJump = true;
+                        isGround = true; //#. 땅인지 판단
+                        isDroping = false;   
+                        PlayerManager.instace.isSpawn = false;
+                        animator.SetBool("isJump", false);
+                        return;               
                     }
                 }
             }
@@ -234,7 +234,14 @@ public class Player : MonoBehaviour
         else
         {
             //#. 공중
-            isGround = false; 
+            isGround = false;
+
+            //#. 낙하 
+            if (rigid.velocity.y < -4f && canJump && !isDroping && !PlayerManager.instace.isSpawn)
+            {
+                animator.SetBool("isLanding", false);
+                animator.SetTrigger("isDroping");
+            }
         }
     }
 
@@ -257,11 +264,12 @@ public class Player : MonoBehaviour
     //#. 플랫폼 통과
     IEnumerator DropThrough()
     {
+        StartCoroutine(BlockGroundCheckTempoRarily());
         isDroping = true;
         gameObject.layer = LayerMask.NameToLayer("PlatformDrop");
         yield return new WaitForSeconds(dropDuration);
         gameObject.layer = originalLayer;
-        isDroping = false;
+        //isDroping = false;
     }
 
     //#. 예) 점프 후 올라가는 중에 땅에 스치듯 닿아도 착지로 오인하기 않기 위한 코드

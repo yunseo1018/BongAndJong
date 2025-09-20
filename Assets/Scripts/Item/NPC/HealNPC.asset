@@ -15,8 +15,8 @@ MonoBehaviour:
   itmeId: 1000
   itemName: "\uCCB4\uB825 \uD68C\uBCF5"
   icon: {fileID: 21300000, guid: 3528386aba1939f4e871f1d94c609bd2, type: 3}
-  description: "\uCCB4\uB825\uC744 \uD68C\uBCF5\uD569\uB2C8\uB2E4"
-  effect: "\uC5C6\uC74C"
+  description: "\uCCB4\uB825 20\uC744 \uD68C\uBCF5\uD569\uB2C8\uB2E4"
+  effect: NPC
   price: 500
   synergyTypes: 
   stat:

@@ -16,16 +16,19 @@ MonoBehaviour:
   itemName: "\uBA38\uB9AC\uB760"
   icon: {fileID: 2041049976, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
   description: "\uC810\uC810 \uC791\uC544\uC9C0\uB294 \uBA38\uB9AC\uB760"
-  effect: "\uC774\uB3D9\uC18D\uB3C4 5% \uAC10\uC18C \uACF5\uACA9\uB825 10%\uC0C1\uC2B9"
+  effect: "\uC774\uB3D9\uC18D\uB3C4 5% \uC0C1\uC2B9, \uACF5\uACA9\uB825 10%\uC0C1\uC2B9"
   price: 1500
-  synergyTypes: 07000000
+  synergyTypes: 00000000
   stat:
-    attackPower: 0
-    critChance: 0
+    attackDamage: 0.1
     attackSpeed: 0
-    moveSpeed: 0
-    skillDamage: 0
+    critChance: 0
+    moveSpeed: 0.05
+    synergyDamage: 0
     coolTime: 0
     increaseHealth: 0
     defense: 0
     increaseStack: 0
+    paryyingRange: 0
+    paryyingDamage: 0
+    knockbackPower: 0

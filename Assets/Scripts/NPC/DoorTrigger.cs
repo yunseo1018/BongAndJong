@@ -15,7 +15,7 @@ public class DoorTrigger : MonoBehaviour
     public string massage = "들어가기";
 
     [Header("# Door Kind")]
-    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문, 3 = 상점 문, 4 = 보스 문
+    public int doorIndex = 0; // 0 = 골드 문, 1 = 아이템 문, 2 = 상점 문, 3 = 보스 문
 
     private Collider2D coll;
     private bool isPlayerIn = false;
@@ -23,12 +23,15 @@ public class DoorTrigger : MonoBehaviour
 
     void Awake()
     {
-        coll = GetComponent<Collider2D>();    
+        coll = GetComponent<Collider2D>();
     }
 
     void OnEnable()
     {
-        if (stageManager.stageIndex < 0) return;
+        //#. 해당 조건일때(1스테이지, 상점) 문 열기 
+        if (stageManager.stageIndex < 0 ||
+            stageManager.stageIndex == 7 ||
+            stageManager.stageIndex == 14) return;
 
         //#. 초기화. 문 잠구기
         coll.enabled = false;
@@ -48,6 +51,10 @@ public class DoorTrigger : MonoBehaviour
                     Destroy(PlayerManager.instace.playerInventory.boxItem[i].gameObject);
                 }
 
+                //#. 초기화
+                PlayerManager.instace.playerInventory.boxItem.Clear();
+
+                //#. 화폐교환
                 PlayerManager.instace.totalGold += 500;
             }
             gold.GetGold();

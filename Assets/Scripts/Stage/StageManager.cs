@@ -56,7 +56,7 @@ public class StageManager : MonoBehaviour
     void Awake()
     {
         //#. 랜덤으로 스테이지 섞기
-        //ShuffleInSync(goldStage, itemStage);
+        ShuffleInSync(goldStage, itemStage);
     }
 
     public void NextStage(int doorIndex)
@@ -78,10 +78,19 @@ public class StageManager : MonoBehaviour
             //#. 현재 스테이지 비활성화.
             goldStage[stageIndex].stage.SetActive(false);
             itemStage[stageIndex].stage.SetActive(false);
+            
+            for(int i = 0; i < 2; i++)
+            {
+                shopAgo_1[i].stage.SetActive(false);
+                shopAgo_2[i].stage.SetActive(false);
+                shopStage[i].stage.SetActive(false);
+            }
         }
 
-        //#. 상점
-        if (stageIndex == 7 || stageIndex == 14)
+        // 스테이지 UP
+        stageIndex++;
+
+        /*if (stageIndex == 7 || stageIndex == 14)
         {
             //#. 다음 스테이지 활성화
             shopStage[shopVisit].stage.SetActive(true);
@@ -93,14 +102,11 @@ public class StageManager : MonoBehaviour
             
             //#. 상점 방문 횟수
             shopVisit++;
-            // 스테이지 UP
-            stageIndex++;
 
             confiner.InvalidateCache();
 
             // 카메라 댐핑 잠깐 꺼주기
             StartCoroutine(ResetCameraDamping());
-
             return;
         }
 
@@ -124,16 +130,32 @@ public class StageManager : MonoBehaviour
             StartCoroutine(ResetCameraDamping());
 
             return;
-        }
+        }*/
 
-        // 스테이지 UP
-        stageIndex++;
-
+        
         //#. 골드, 아이템 스테이지 판단
         switch (doorIndex)
         {
-            case 0:
-                Debug.Log("골드 스테이지");
+            case 0: //#. 골드 스테이지
+                if (stageIndex == 6)
+                {
+                    shopAgo_1[0].stage.SetActive(true);
+
+                    player.transform.position = shopAgo_1[0].playerPos;
+
+                    confiner.m_BoundingShape2D = shopAgo_1[0].coll;
+                    return;
+                }
+
+                if (stageIndex == 13)
+                {
+                    shopAgo_2[0].stage.SetActive(true);
+
+                    player.transform.position = shopAgo_2[0].playerPos;
+
+                    confiner.m_BoundingShape2D = shopAgo_2[0].coll;
+                    return;
+                }
 
                 //#. 다음 스테이지 활성화
                 goldStage[stageIndex].stage.SetActive(true);
@@ -144,8 +166,26 @@ public class StageManager : MonoBehaviour
                 //카메라 경계선
                 confiner.m_BoundingShape2D = goldStage[stageIndex].coll;
                 break;
-            case 1:
-                Debug.Log("아이템 스테이지");
+            case 1: //#. 아이템 스테이지
+                if (stageIndex == 6)
+                {
+                    shopAgo_1[1].stage.SetActive(true);
+
+                    player.transform.position = shopAgo_1[1].playerPos;
+
+                    confiner.m_BoundingShape2D = shopAgo_1[1].coll;
+                    return;
+                }
+
+                if (stageIndex == 13)
+                {
+                    shopAgo_2[1].stage.SetActive(true);
+
+                    player.transform.position = shopAgo_2[1].playerPos;
+
+                    confiner.m_BoundingShape2D = shopAgo_2[1].coll;
+                    return;
+                }
 
                 //#. 다음 스테이지 활성화
                 itemStage[stageIndex].stage.SetActive(true);
@@ -155,6 +195,42 @@ public class StageManager : MonoBehaviour
 
                 //카메라 경계선
                 confiner.m_BoundingShape2D = itemStage[stageIndex].coll;
+                break;
+            case 2: //#. 상점 스테이지
+                Debug.Log("상점");
+                //#. 다음 스테이지 활성화
+                shopStage[shopVisit].stage.SetActive(true);
+
+                player.transform.position = shopStage[shopVisit].playerPos;
+
+                //카메라 경계선
+                confiner.m_BoundingShape2D = shopStage[shopVisit].coll;
+
+                //#. 상점 방문 횟수
+                shopVisit++;
+
+                confiner.InvalidateCache();
+
+                // 카메라 댐핑 잠깐 꺼주기
+                StartCoroutine(ResetCameraDamping());
+                break;
+            case 3: //#. 파이널 스테이지
+                Debug.Log("파이널");
+                //#. 다음 스테이지 활성화
+                finalStage.stage.SetActive(true);
+
+                player.transform.position = finalStage.playerPos;
+
+                //카메라 경계선
+                confiner.m_BoundingShape2D = finalStage.coll;
+
+                // 스테이지 UP
+                stageIndex++;
+
+                confiner.InvalidateCache();
+
+                // 카메라 댐핑 잠깐 꺼주기
+                StartCoroutine(ResetCameraDamping());
                 break;
         }
         
@@ -184,7 +260,7 @@ public class StageManager : MonoBehaviour
                     enemyPooler.SpawnRange(itemStage[stageIndex].rangeSpawner[i]);
                 break;
             default:
-                Debug.Log("상점");
+                Debug.Log("스폰 없음");
                 break;
         }
     }

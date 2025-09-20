@@ -19,14 +19,17 @@ MonoBehaviour:
     \uD558\uB294  \uBD80\uC801\_"
   effect: "\uCE58\uBA85\uD0C0 15% \uC99D\uAC00"
   price: 1500
-  synergyTypes: 09000000
+  synergyTypes: 02000000
   stat:
     attackPower: 0
-    critChance: 0
     attackSpeed: 0
+    critChance: 0.15
     moveSpeed: 0
     skillDamage: 0
     coolTime: 0
     increaseHealth: 0
     defense: 0
     increaseStack: 0
+    paryyingRange: 0
+    paryyingDamage: 0
+    knockbackPower: 0

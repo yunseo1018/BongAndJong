@@ -45,15 +45,27 @@ public class PlayerSkill : MonoBehaviour
     float bufferTimer = 0f;
     float playerDir;
 
+    [Header("점프 취소(윈도우 전용)")]
+    [SerializeField] private float earlyPressGrace = 0.06f;
+    bool canCancelToJump = false;
+    float jumpEarlyTimer = 0f;
+    bool earlyPressed = false;
+
     StackManager stackManager;
     Animator animator;
     Rigidbody2D rigid;
+    Player player;
+
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+        rigid = GetComponent<Rigidbody2D>();
+        player = GetComponent<Player>();
+    }
 
     void Start()
     {
         stackManager = PlayerManager.instace.stackHP;
-        animator = GetComponent<Animator>();
-        rigid = GetComponent<Rigidbody2D>();
 
         foreach (var skill in skillColliders) { skill.enabled = false; }
 
@@ -75,9 +87,10 @@ public class PlayerSkill : MonoBehaviour
             HandleInputs(); //입력 분리
         }
 
-        UpdateCombo(); // 콤보 상태 갱신(항상)
         SkillReuse();  // 쿨타임
         UpdateIconSkill(); // 스페셜 스킬 아이콘
+
+        UpdateCombo(); // 콤보 상태 갱신(항상)
         animator.SetFloat("AttackSpeed", attackSpeedMul); //공격 속도
     }
 
@@ -140,6 +153,23 @@ public class PlayerSkill : MonoBehaviour
         if(!isAttacking) return;
 
         comboTimer += Time.deltaTime;
+
+        //윈도우가 열려 있을 때만 점프 캔슬 판단
+        if (canCancelToJump)
+        {
+            // 윈도우가 막 열렸을 때의 조기 입력 유예 감소
+            if (jumpEarlyTimer > 0f) jumpEarlyTimer -= Time.deltaTime;
+
+            bool pressedNow = Input.GetKey(KeyCode.Space);
+            bool consumeEarly = earlyPressed && jumpEarlyTimer > 0f;
+
+            if (pressedNow || consumeEarly)
+            {
+                earlyPressed = false; // 소모
+                CancelComboToJump();
+                return;
+            }
+        }
 
         // 다음 입력 윈도우에서 버퍼가 있으면 다음 타로
         if (comboIndex < 2) // 0,1타만 다음 윈도우 존재
@@ -279,6 +309,41 @@ public class PlayerSkill : MonoBehaviour
             sc.x = Math.Sign(playerDir) * Mathf.Abs(sc.x);
             transform.localScale = sc;
         }
+    }
+
+    //#. 다음 콤보 이어지는 구간 스페이바 -> 점프 취소 
+    void CancelComboToJump()
+    {
+        isAttacking = false;
+        comboIndex = -1;
+        comboTimer = 0f;
+
+        animator.ResetTrigger("isAttack1");
+        animator.ResetTrigger("isAttack2");
+        animator.ResetTrigger("isAttack3");
+        animator.SetBool("ComboWindow", false);
+
+        useSkill = true; // 다른 스킬 허용
+
+        if (player != null) player.Jump(); // Player.cs 쪽 강제 점프
+    }
+
+    void JumpCancel_Open()
+    {
+        // 윈도우 “열릴 때만” 점프 판단을 시작
+        canCancelToJump = true;
+
+        // 윈도우 직전에 이미 스페이스를 누르고 있었던 경우를 짧게 허용
+        earlyPressed = Input.GetKey(KeyCode.Space) || Input.GetKeyDown(KeyCode.Space);
+        jumpEarlyTimer = earlyPressGrace;
+    }
+
+    //#. 애니메이션 이벤트 참조
+    void JumpCancel_Close()
+    {
+        canCancelToJump = false;
+        jumpEarlyTimer = 0f;
+        earlyPressed = false;
     }
 
     // 플레이어 콤보 3타 공격때 앞으로 전진하면서 어택 -> 애니메이션 이벤트에서 설정

@@ -21,6 +21,10 @@ public class AttackSkill : MonoBehaviour
                 RangeEnemyHP RangeHP = collision.GetComponent<RangeEnemyHP>();
                 RangeHP.TakeDamge((int)damage);
                 break;
+            case "BigEnemy":
+                BigEnemyHP bigEnemyHP = collision.GetComponent<BigEnemyHP>();
+                bigEnemyHP.TakeDamge((int)damage);
+                break;
         }
     }
 }

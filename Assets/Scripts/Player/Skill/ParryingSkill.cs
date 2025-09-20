@@ -71,6 +71,14 @@ public class ParryingSkill : MonoBehaviour
                     tatalDamage = Random.Range(minDamage, maxDamage);
                     RangeHP.TakeDamge((int)tatalDamage);
                     break;
+                case "BigEnemy":
+                    //RangeEnemyAI rangeLogic = ray.collider.GetComponent<RangeEnemyAI>();
+                    //rangeLogic.ApplyKnockback(myPos);
+                    BigEnemyHP bigHP = ray.collider.GetComponent<BigEnemyHP>();
+
+                    tatalDamage = Random.Range(minDamage, maxDamage);
+                    bigHP.TakeDamge((int)tatalDamage);
+                    break;
             }
         }
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Accessibility;
 
 public enum EnemyState
 {
@@ -58,14 +59,20 @@ public class MeleeEnemyAI : MonoBehaviour
 
     private EnemyState currentState = EnemyState.Idle;
 
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+
+        SetNewPatrolTargetRandom();
+    }
+
     void Start()
     {
         //초기화
         player = PlayerManager.instace.playerHP.GetComponent<Transform>();
         playerHP = PlayerManager.instace.playerHP;
 
-        animator = GetComponent<Animator>();
-        rb = GetComponent<Rigidbody2D>();
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
     }
 
@@ -146,7 +153,7 @@ public class MeleeEnemyAI : MonoBehaviour
             return;
         }
 
-        // 6) 플레이어를 한 번이라도 봐야지만 + 추격중이다가 놓쳐야지 순찰 시작 → Patrol  
+        // 6) 플레이어를 한 번이라도 봐야지만 +추격중이다가 놓쳐야지 순찰 시작 → Patrol
         //if (hasSpottedPlayer && currentState != EnemyState.Patrol && currentState != EnemyState.Idle)
         //{
         //    StartCoroutine(IdleWait());
@@ -164,6 +171,19 @@ public class MeleeEnemyAI : MonoBehaviour
     {
         if (isAttacking) return; //#. 공격중엔 순찰 금지
 
+        //#. 목표로 이동
+        animator.SetBool("isWalking", true);
+        transform.position = Vector2.MoveTowards(transform.position, patrolTarget, speed * Time.deltaTime);
+
+        //#. 순찰 목표에 도달하면 Idle 대기후 다시 순찰
+        if (Vector2.Distance(transform.position, patrolTarget) < 0.02f)
+        {
+            animator.SetBool("isWalking", false);
+            currentState = EnemyState.Idle;
+            StartCoroutine(IdleWait());
+            return;
+        }
+
         //#. 벽 or 낭떠러지 만나면
         if (IsBlocked())
         {
@@ -172,18 +192,6 @@ public class MeleeEnemyAI : MonoBehaviour
             return;
         }
 
-        //#. 목표로 이동
-        animator.SetBool("isWalking", true);
-        transform.position = Vector2.MoveTowards(transform.position, patrolTarget, speed * Time.deltaTime);
-
-        //#. 순찰 목표에 도달하면 Idle 대기후 다시 순찰
-        if(Vector2.Distance(transform.position, patrolTarget)< 0.2f)
-        {
-            animator.SetBool("isWalking", false);
-            currentState = EnemyState.Idle;
-            StartCoroutine(IdleWait());
-            return;
-        }
 
         //#. 순찰 방향에 따라 시선 전환
         if (patrolTarget.x > transform.position.x && !movingRight) Flip();
@@ -418,6 +426,19 @@ public class MeleeEnemyAI : MonoBehaviour
         patrolTarget = new Vector2(transform.position.x + randomOffset, transform.position.y);
     }
 
+    //#. Obstacle 넉백 처리
+    public void ObstacleKnockback(Vector2 forceSource)
+    {
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
+
+        // 2) 즉시 넉백 물리 이동
+        rb.velocity = Vector2.zero;
+        rb.AddForce(forceSource, ForceMode2D.Impulse);
+
+        // 3) 히트 애니메이션
+        animator.SetTrigger("isHit");
+    }
+    
     //#. 넉백 처리
     public void ApplyKnockback(Vector2 forceSource)
     {
@@ -441,18 +462,6 @@ public class MeleeEnemyAI : MonoBehaviour
         animator.SetTrigger("isHit");
     }
 
-    //#. Obstacle 넉백 처리
-    public void ObstacleKnockback(Vector2 forceSource)
-    {
-        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
-
-        // 2) 즉시 넉백 물리 이동
-        rb.velocity = Vector2.zero;
-        rb.AddForce(forceSource, ForceMode2D.Impulse);
-
-        // 3) 히트 애니메이션
-        animator.SetTrigger("isHit");
-    }    
 
     // 넉백 타이머 업데이트마다 마지막 피격 받았을 때의 타임을 갱신
     bool KnockbackStunTimer()

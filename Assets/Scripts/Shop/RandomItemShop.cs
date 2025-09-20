@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class RandomItemShop : MonoBehaviour
@@ -47,7 +46,7 @@ public class RandomItemShop : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isChange = true;
-            NPC.npc.ShowPrompt($"재입고({price})", transform.position + npcPos, new Vector2(100,0));
+            NPC.npc.ShowPrompt($"재입고(${price})", transform.position + npcPos, new Vector2(100,0));
         }
     }
 
@@ -75,7 +74,7 @@ public class RandomItemShop : MonoBehaviour
             PlayerManager.instace.totalGold -= price;
 
             //#. NPC Update
-            NPC.npc.ShowPrompt($"재입고({price})", transform.position + npcPos, new Vector2(0, 0));
+            NPC.npc.ShowPrompt($"재입고(${price})", transform.position + npcPos, new Vector2(0, 0));
         }
         else
         {

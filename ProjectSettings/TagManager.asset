@@ -12,6 +12,7 @@ TagManager:
   - MeleeEnemy
   - RangeEnemy
   - BigEnemy
+  - BossEnemy
   layers:
   - Default
   - TransparentFX

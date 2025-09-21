@@ -9,20 +9,24 @@ public class EnemyPooler : MonoBehaviour
     [SerializeField] private int enemyCount = 15;
     [SerializeField] private GameObject meleeEnemy;
     [SerializeField] private GameObject rangeEnemy;
+    [SerializeField] private GameObject bigEnemy;
 
     private Queue<GameObject> meleePool = new Queue<GameObject>();
     private Queue<GameObject> rangePool = new Queue<GameObject>();
+    private Queue<GameObject> bigPool = new Queue<GameObject>();
 
     [Header("Spawns")]
     [SerializeField] private GameObject spawnMelee;
     [SerializeField] private GameObject spawnRange;
+    [SerializeField] private GameObject spawnBig;
 
     private Queue<GameObject> spawnMeleePool = new Queue<GameObject>();
     private Queue<GameObject> spawnRangePool = new Queue<GameObject>();
+    private Queue<GameObject> spawnBigPool = new Queue<GameObject>();
 
     void Start()
     {
-        for(int i = 0; i < enemyCount; i++)
+        for (int i = 0; i < enemyCount; i++)
         {
             //#. Melee
             GameObject melee = Instantiate(meleeEnemy, gameObject.transform);
@@ -33,7 +37,10 @@ public class EnemyPooler : MonoBehaviour
             GameObject meleeSpawn = Instantiate(spawnMelee, gameObject.transform);
             meleeSpawn.SetActive(false);
             spawnMeleePool.Enqueue(meleeSpawn);
+        }
 
+        for (int i = 0; i < enemyCount; i++)
+        {
             //#. Range
             GameObject range = Instantiate(rangeEnemy, gameObject.transform);
             range.SetActive(false);
@@ -43,6 +50,19 @@ public class EnemyPooler : MonoBehaviour
             GameObject rangeSpawn = Instantiate(spawnRange, gameObject.transform);
             rangeSpawn.SetActive(false);
             spawnRangePool.Enqueue(rangeSpawn);
+        }
+
+        for (int i = 0; i < enemyCount; i++)
+        {
+            //#. Big
+            GameObject big = Instantiate(bigEnemy, gameObject.transform);
+            big.SetActive(false);
+            bigPool.Enqueue(big);
+
+            //#. Spawn Big
+            GameObject bigSpawn = Instantiate(spawnBig, gameObject.transform);
+            bigSpawn.SetActive(false);
+            spawnBigPool.Enqueue(bigSpawn);
         }
     }
 
@@ -70,6 +90,18 @@ public class EnemyPooler : MonoBehaviour
         spawn.EnemySpawn(1);
     }
 
+    //#. Big ½ºÆù ÀÌÆåÆ®
+    public void SpawnBig(Transform transform)
+    {
+        GameObject bigSpawn = spawnBigPool.Dequeue();
+        bigSpawn.SetActive(true);
+        bigSpawn.transform.position = transform.position;
+
+        //#. Range »ý¼º
+        SpawnEnemy spawn = bigSpawn.GetComponent<SpawnEnemy>();
+        spawn.EnemySpawn(2);
+    }
+
     //#. ½ºÆù ÀÌÆåÆ® ¹Ý³³(±ÙÁ¢)
     public void ReturnSpawnMelee(GameObject meleeSpawn)
     {
@@ -82,6 +114,13 @@ public class EnemyPooler : MonoBehaviour
     {
         rangeSpawn.SetActive(false);
         spawnRangePool.Enqueue(rangeSpawn);
+    }
+
+    //#. ½ºÆù ÀÌÆåÆ® ¹Ý³³(Áß°£º¸½º)
+    public void ReturnSpawnBig(GameObject bigSpawn)
+    {
+        bigSpawn.SetActive(false);
+        spawnBigPool.Enqueue(bigSpawn);
     }
 
     //#. Melee »ç¿ë
@@ -114,6 +153,20 @@ public class EnemyPooler : MonoBehaviour
         range.transform.position = transform.position;
     }
 
+    public void UseBig(Transform transform)
+    {
+        GameObject big;
+
+        if (bigPool.Count > 0)
+            big = bigPool.Dequeue();
+        else
+            big = Instantiate(bigEnemy, gameObject.transform);
+
+        big.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        big.SetActive(true);
+        big.transform.position = transform.position;
+    }
+
     //#. Melee ¹Ý³³
     public void ReturnMelee(GameObject melee)
     {
@@ -126,5 +179,12 @@ public class EnemyPooler : MonoBehaviour
     {
         range.SetActive(false);
         rangePool.Enqueue(range);
+    }
+
+    //#. Big ¹Ý³³
+    public void ReturnBig(GameObject big)
+    {
+        big.SetActive(false);
+        bigPool.Enqueue(big);
     }
 }

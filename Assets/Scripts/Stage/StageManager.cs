@@ -14,6 +14,7 @@ public class StageManager : MonoBehaviour
         public Collider2D coll;
         public List<Transform> meleeSpawner = new List<Transform>();
         public List<Transform> rangeSpawner = new List<Transform>();
+        public List<Transform> bigSpawner = new List<Transform>();
         public Vector3 playerPos;
         public int curStageKill;
     }
@@ -243,6 +244,7 @@ public class StageManager : MonoBehaviour
     //#. 적 스폰
     public void EnemySpawn()
     {
+        //#. 해당 문별(골드, 아이템)
         switch (doorKind)
         {
             case 0:
@@ -251,6 +253,13 @@ public class StageManager : MonoBehaviour
                     enemyPooler.SpawnMelee(goldStage[stageIndex].meleeSpawner[i]);
                 for (int i = 0; i < goldStage[stageIndex].rangeSpawner.Count; i++)
                     enemyPooler.SpawnRange(goldStage[stageIndex].rangeSpawner[i]);
+
+                if (stageIndex >= 7)
+                {
+                    //#. 중간보스 스폰
+                    for (int i = 0; i < itemStage[stageIndex].bigSpawner.Count; i++)
+                        enemyPooler.SpawnBig(itemStage[stageIndex].bigSpawner[i]);
+                }
                 break;
             case 1:
                 //#. 적 스폰
@@ -258,6 +267,13 @@ public class StageManager : MonoBehaviour
                     enemyPooler.SpawnMelee(itemStage[stageIndex].meleeSpawner[i]);
                 for (int i = 0; i < itemStage[stageIndex].rangeSpawner.Count; i++)
                     enemyPooler.SpawnRange(itemStage[stageIndex].rangeSpawner[i]);
+
+                if (stageIndex >= 7)
+                {
+                    //#. 중간보스 스폰
+                    for (int i = 0; i < itemStage[stageIndex].bigSpawner.Count; i++)
+                        enemyPooler.SpawnBig(itemStage[stageIndex].bigSpawner[i]);
+                }
                 break;
             default:
                 Debug.Log("스폰 없음");

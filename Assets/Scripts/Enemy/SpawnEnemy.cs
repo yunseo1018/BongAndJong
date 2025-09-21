@@ -49,6 +49,13 @@ public class SpawnEnemy : MonoBehaviour
                 //#. ½ºÆù ÀÌÆåÆ® ¹Ý³³
                 enemyPooler.ReturnSpawnRange(gameObject);
                 break;
+            case 2:
+                //#. Áß°£º¸½º
+                enemyPooler.UseBig(gameObject.transform);
+
+                //#. ½ºÆù ÀÌÆåÆ® ¹Ý³³
+                enemyPooler.ReturnSpawnBig(gameObject);
+                break;
         }
     }
 

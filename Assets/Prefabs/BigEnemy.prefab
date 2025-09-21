@@ -171,7 +171,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.049753547, y: -0.1197117}
+  m_Offset: {x: 0.049753547, y: -0.11491263}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -182,7 +182,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.5695531, y: 2.6859713}
+  m_Size: {x: 1.5695531, y: 2.6763732}
   m_EdgeRadius: 0
 --- !u!114 &2497296854107175267
 MonoBehaviour:
@@ -197,10 +197,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
+  requireSameFloor: 1
+  reaimYawTime: 0.05
+  dashMinRange: 1.4
+  dashMaxRange: 5
+  dashWindup: 0.15
+  dashSpeed: 8
+  dashTime: 0.25
+  dashCooldown: 2
+  slamRangeX: 2.2
+  slamWindup: 0.35
+  slamActiveTime: 0.2
+  slamCooldown: 3
+  punchRangeX: 1.2
+  punchWindup: 0.2
+  punchActiveTime: 0.25
+  punchStepDist: 0.25
+  punchCooldown: 1
   chaseRange: 10
   attackRange: 4
   moveSpeed: 2
   attackRecover: 1
+  patrolRange: 10
   groundLayer:
     serializedVersion: 2
     m_Bits: 520

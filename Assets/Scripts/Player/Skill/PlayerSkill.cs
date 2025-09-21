@@ -55,12 +55,14 @@ public class PlayerSkill : MonoBehaviour
     Animator animator;
     Rigidbody2D rigid;
     Player player;
+    SpecialSkill synergySkill;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
         rigid = GetComponent<Rigidbody2D>();
         player = GetComponent<Player>();
+        synergySkill = GetComponentInChildren<SpecialSkill>();
     }
 
     void Start()
@@ -120,18 +122,20 @@ public class PlayerSkill : MonoBehaviour
             Skill(1);
             useParrying = true;
             parryingTimer = 0;
+            useSkill = false;
             StartCoroutine(UsingSkill(1));
         }
 
         //#. 스페셜 공격
         if (isSpesialSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.Q))
         {
-            if (stackManager.currentStackHP >= 20)
+            if (stackManager.currentStackHP >= 20 && synergySkill.synergyKind != SynergyKind.None)
             {
                 animator.SetTrigger("isJong");
                 stackManager.Boom();
                 SpecialTimer = 0;
                 useSkill = false;
+                synergySkill.UseSynergySkill();
                 StartCoroutine(UsingSkill(2));
             }
             else
@@ -258,7 +262,7 @@ public class PlayerSkill : MonoBehaviour
             parrying.color = Color.white;
 
             //#. 스페셜 스킬 사용 여부
-            if (stackManager.currentStackHP >= 20)
+            if (stackManager.currentStackHP >= 20 && synergySkill.synergyKind != SynergyKind.None)
                 spesial.color = Color.white;
             else
                 spesial.color = Color.clear;

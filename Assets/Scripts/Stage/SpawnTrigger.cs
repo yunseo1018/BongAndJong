@@ -6,7 +6,7 @@ public class SpawnTrigger : MonoBehaviour
 {
     [SerializeField] private EnemyPooler enemyPooler;
     [SerializeField] private StageManager StageManager;
-    [SerializeField] private int enemyCase; // 0 = Melee, 1 = Range
+    private int enemyCase; // 0 = Melee, 1 = Range
 
     [Header("#Spawn Point")]
     public List<Transform> meleeSpawner = new List<Transform>();
@@ -17,7 +17,7 @@ public class SpawnTrigger : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            
+            //#. 근접
             if (meleeSpawner != null)
             {
                 for (int i = 0; i < meleeSpawner.Count; i++)
@@ -26,6 +26,7 @@ public class SpawnTrigger : MonoBehaviour
                 }
             }
 
+            //#. 원거리
             if (rangeSpawner != null)
             {
                 for (int i = 0; i < rangeSpawner.Count; i++)
@@ -34,36 +35,41 @@ public class SpawnTrigger : MonoBehaviour
                 }
             }
 
+            //#. 중간보스
             if (bigSpawner != null)
             {
-                for (int i = 0; i < bigSpawner.Count; i++)
+                //#. 스테이지 7부터
+                if (StageManager.stageIndex >= 7)
                 {
-                    enemyPooler.SpawnMelee(bigSpawner[i]);
+                    for (int i = 0; i < bigSpawner.Count; i++)
+                    {
+                        enemyPooler.SpawnBig(bigSpawner[i]);
+                    }
                 }
             }
 
-            //switch(enemyCase)
-            //{
-            //    case 0:
-            //        for (int i = 0; i < meleeSpawner.Count; i++)
-            //        {
-            //            enemyPooler.SpawnMelee(meleeSpawner[i]);
-            //        }
-            //        break;
-            //    case 1:
-            //        for (int i = 0; i < rangeSpawner.Count; i++)
-            //        {
-            //            enemyPooler.SpawnRange(rangeSpawner[i]);
-            //        }
-            //        break;
-            //    case 2:
-            //        //#. 중간보스
-            //        for (int i = 0; i < bigSpawner.Count; i++)
-            //        {
-            //            enemyPooler.SpawnRange(bigSpawner[i]);
-            //        }
-            //        break;
-            //}
+            /*switch (enemyCase)
+            {
+                case 0:
+                    for (int i = 0; i < meleeSpawner.Count; i++)
+                    {
+                        enemyPooler.SpawnMelee(meleeSpawner[i]);
+                    }
+                    break;
+                case 1:
+                    for (int i = 0; i < rangeSpawner.Count; i++)
+                    {
+                        enemyPooler.SpawnRange(rangeSpawner[i]);
+                    }
+                    break;
+                case 2:
+                    //#. 중간보스
+                    for (int i = 0; i < bigSpawner.Count; i++)
+                    {
+                        enemyPooler.SpawnRange(bigSpawner[i]);
+                    }
+                    break;
+            }*/
 
 
             Destroy(gameObject);

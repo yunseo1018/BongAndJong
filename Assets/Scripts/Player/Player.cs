@@ -95,6 +95,7 @@ public class Player : MonoBehaviour
         {
             //#. 스킬 사용중이 아니거나, 인벤토리, ESC 창 닫혀있을때만 행동
             Move();
+
             if (Input.GetKeyDown(KeyCode.Space) && canJump)
             {
                 Jump();

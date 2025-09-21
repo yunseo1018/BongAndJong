@@ -108,8 +108,7 @@ public class BigEnemyHP : MonoBehaviour
         addStack.Kill();
         PlayerManager.instace.killCount++;
 
-
         //#. ¿ÀºêÁ§Æ® ÆÄ±«, ÆÄ±« ÀÌÆåÆ® »ý¼º 
-        enemyPooler.ReturnMelee(gameObject);
+        enemyPooler.ReturnBig(gameObject);
     }
 }

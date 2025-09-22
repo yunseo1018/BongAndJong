@@ -9,6 +9,7 @@ public class ShopStatUpgrade : MonoBehaviour
     public PlayerStats playerStats;
     public PlayerInventory playerInventory;
     public UpgradeProgression progression;
+    public RuntimeStatsAggregator aggregator;
 
     [Header("# 레벨업 설정")]
     public int maxLevel = 5;
@@ -148,16 +149,17 @@ public class ShopStatUpgrade : MonoBehaviour
     // 공통 함수 초기화
     public void ApplyAllStats()
     {
-        var inv = playerInventory.items;
+        //var inv = playerInventory.items;
 
-        // 상점 업그레이드 기반 스탯 계산
-        playerStats.baseHealth = baseHealth + healthIncrement * (healthLevel - 1);
-        playerStats.baseStackLimit = baseStack + stackIncrement * (stackLevel - 1);
-        playerStats.baseAttackPower = Mathf.RoundToInt(baseAttack * Mathf.Pow(1f + attackIncrement, attackLevel - 1));
-        playerStats.baseMoveSpeed = baseSpeed * Mathf.Pow(1f + speedIncrement, speedLevel - 1);
+        //// 상점 업그레이드 기반 스탯 계산
+        //playerStats.health = baseHealth + healthIncrement * (healthLevel - 1);
+        //playerStats.stackLimit = baseStack + stackIncrement * (stackLevel - 1);
+        //playerStats.attackPower = Mathf.RoundToInt(baseAttack * Mathf.Pow(1f + attackIncrement, attackLevel - 1));
+        //playerStats.moveSpeed = baseSpeed * Mathf.Pow(1f + speedIncrement, speedLevel - 1);
 
-        // 아이템 기반 합산
-        playerStats.ApplyItemStats(inv);
+        //// 아이템 기반 합산
+        //playerStats.ApplyItemStats(inv);
+        aggregator?.RecalculateAll();
         UpdateUI();
     }
 

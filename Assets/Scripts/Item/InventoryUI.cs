@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using static UnityEditor.Progress;
@@ -129,6 +130,7 @@ public class InventoryUI : MonoBehaviour
                 SoundManager.instance.SoundPlayer(SoundType.Gold);
                 ItemSell();
                 fKeyHoldTime = 0f;
+                UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
             }
         }
         else
@@ -215,6 +217,15 @@ public class InventoryUI : MonoBehaviour
         itemEffectText.text = "";
         itemSynergyTypesText.text = "";
         itemDestroyText.text = "";
+        if (PlayerManager.instace.playerInventory.items.Count == 0)
+        {
+            curSynergyTypeText.text = "현재 시너지 타입 : 없음";
+        }
+        else
+        {
+            curSynergyTypeText.text = "현재 시너지 타입 : " + PlayerManager.instace.playerInventory.CurSynergyType();
+
+        }
         itemSellPanel.SetActive(false);
     }
 

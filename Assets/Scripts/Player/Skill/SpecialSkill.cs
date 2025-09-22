@@ -25,7 +25,26 @@ public class SpecialSkill : MonoBehaviour
 
     void Update()
     {
-        
+        CurGetSynergy();
+    }
+
+    void CurGetSynergy()
+    {
+        switch (PlayerManager.instace.playerInventory.CurSynergyType())
+        {
+            case "公备":
+                synergyKind = SynergyKind.Gangta;
+                break;
+            case "过焊":
+                synergyKind = SynergyKind.MagicalBall;
+                break;
+            case "何利":
+                synergyKind = SynergyKind.Amulet;
+                break;
+            default:
+                synergyKind = SynergyKind.None;
+                break;
+        }
     }
 
     public void UseSynergySkill()

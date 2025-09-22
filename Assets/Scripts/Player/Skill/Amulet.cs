@@ -6,9 +6,14 @@ using UnityEngine;
 public class Amulet : MonoBehaviour
 {
     [HideInInspector] public PlayerPooler playerPooler;
+
+    [Header("# 오브젝트 참조")]
+    public float minDamage = 15;
+    public float maxDamage = 30;
     public float shotSpeed = 5f;
     public float stayTime = 8f;
 
+    float tatalDamage;
     float dir = 1;
     Rigidbody2D rb;
 
@@ -48,12 +53,31 @@ public class Amulet : MonoBehaviour
         switch(collision.tag)
         {
             case "MeleeEnmey":
+                MeleeEnemyAI meleeLogic = collision.GetComponent<MeleeEnemyAI>();
+                meleeLogic.ApplyKnockback(transform.position);
+                MeleeEnemyHP meleeHP = collision.GetComponent<MeleeEnemyHP>();
+
+                tatalDamage = Random.Range(minDamage, maxDamage);
+                meleeHP.TakeDamge((int)tatalDamage);
+
                 playerPooler.ReturnAmulet(gameObject);
                 break;
             case "RangeEnemy":
+                RangeEnemyAI rangeLogic = collision.GetComponent<RangeEnemyAI>();
+                rangeLogic.ApplyKnockback(transform.position);
+                RangeEnemyHP RangeHP = collision.GetComponent<RangeEnemyHP>();
+
+                tatalDamage = Random.Range(minDamage, maxDamage);
+                RangeHP.TakeDamge((int)tatalDamage);
+
                 playerPooler.ReturnAmulet(gameObject);
                 break;
             case "BigEnemy":
+                BigEnemyHP bigHP = collision.GetComponent<BigEnemyHP>();
+
+                tatalDamage = Random.Range(minDamage, maxDamage);
+                bigHP.TakeDamge((int)tatalDamage);
+
                 playerPooler.ReturnAmulet(gameObject);
                 break;
             case "BossEnemy":

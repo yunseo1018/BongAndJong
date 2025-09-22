@@ -17,7 +17,7 @@ public class BigEnemyAI : MonoBehaviour
 {
     [Header("# Refs")]
     public Transform player;
-    Animator animator;
+    [HideInInspector] public Animator animator;
     Rigidbody2D rb;
 
     // MeleeEnemyAI 내부에 추가
@@ -32,14 +32,14 @@ public class BigEnemyAI : MonoBehaviour
     [SerializeField] private float dashSpeed = 8f;
     [SerializeField] private float dashTime = 0.25f;
     [SerializeField] private float dashCooldown = 2.0f;
-    private float nextDashTime = 0f;
+    [SerializeField] private float nextDashTime = 0f;
 
     [Header("지면강타(Slam)")]
     [SerializeField] private float slamRangeX = 2.2f;  // X 기준
     [SerializeField] private float slamWindup = 0.35f;
     [SerializeField] private float slamActiveTime = 0.20f; // 히트프레임 대략 길이(이벤트 맞추면 짧아도 됨)
     [SerializeField] private float slamCooldown = 3.0f;
-    private float nextSlamTime = 0f;
+    [SerializeField] private float nextSlamTime = 0f;
 
     [Header("펀치(Punch)")]
     [SerializeField] private float punchRangeX = 1.2f;
@@ -47,7 +47,7 @@ public class BigEnemyAI : MonoBehaviour
     [SerializeField] private float punchActiveTime = 0.25f;
     [SerializeField] private float punchStepDist = 0.25f; // 살짝 전진
     [SerializeField] private float punchCooldown = 1.0f;
-    private float nextPunchTime = 0f;
+    [SerializeField] private float nextPunchTime = 0f;
 
     // 같은 스킬 연속 완화
     private EnemySkill lastSkill = EnemySkill.None;
@@ -113,6 +113,16 @@ public class BigEnemyAI : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (playerHP.isDead)
+        {
+            currentState = BigEnemyState.Idle;
+            return;
+        }
+
+        //사망, 공격 중엔 AI 동작 금지!
+        if (currentState == BigEnemyState.Die || isAttacking) return;
+
+
         switch (currentState)
         {
             case BigEnemyState.Idle:
@@ -494,7 +504,7 @@ public class BigEnemyAI : MonoBehaviour
     }
 
     //#. 죽음 보상 오브젝트 생성 
-    void DieObjects()
+    public void DieObjects()
     {
         //#. 골드
         int goldCount = Random.Range(5, 11);
@@ -526,9 +536,7 @@ public class BigEnemyAI : MonoBehaviour
     public void Die()
     {
         currentState = BigEnemyState.Die;
-
-        //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성
-        DieObjects();
+        StopAllCoroutines();
     }
     
 }

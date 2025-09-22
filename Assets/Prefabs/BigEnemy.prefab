@@ -1,5 +1,118 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &895751044013186791
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6207447378012588738}
+  - component: {fileID: 470790974481863605}
+  - component: {fileID: 7056764393855940598}
+  m_Layer: 13
+  m_Name: AttackColl
+  m_TagString: EnemyAttack
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6207447378012588738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895751044013186791}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1272094088867139081}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &470790974481863605
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895751044013186791}
+  m_Enabled: 0
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!70 &7056764393855940598
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895751044013186791}
+  m_Enabled: 0
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.5, y: 1}
+  m_Direction: 0
 --- !u!1 &4100997586015701728
 GameObject:
   m_ObjectHideFlags: 0
@@ -37,6 +150,7 @@ Transform:
   m_Children:
   - {fileID: 5256724694428652168}
   - {fileID: 463799926150914573}
+  - {fileID: 6207447378012588738}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &760060848254318763
@@ -82,7 +196,7 @@ SpriteRenderer:
   m_SortingOrder: 10
   m_Sprite: {fileID: 704950765, guid: 6e0cc4c50c406d1469fe948a51b38e63, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 3.5, y: 3.6}
@@ -138,7 +252,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &2968006163335330899
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -201,19 +315,22 @@ MonoBehaviour:
   reaimYawTime: 0.05
   dashMinRange: 1.4
   dashMaxRange: 5
-  dashWindup: 0.15
+  dashWindup: 1
   dashSpeed: 8
   dashTime: 0.25
-  dashCooldown: 2
+  dashCooldown: 5
+  nextDashTime: 0
   slamRangeX: 2.2
-  slamWindup: 0.35
+  slamWindup: 1
   slamActiveTime: 0.2
-  slamCooldown: 3
+  slamCooldown: 5
+  nextSlamTime: 0
   punchRangeX: 1.2
-  punchWindup: 0.2
+  punchWindup: 1
   punchActiveTime: 0.25
   punchStepDist: 0.25
-  punchCooldown: 1
+  punchCooldown: 5
+  nextPunchTime: 0
   chaseRange: 10
   attackRange: 4
   moveSpeed: 2
@@ -241,7 +358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c84e7c52284be68479e6ff9d5f80222e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bigEnemyAi: {fileID: 2497296854107175267}
+  bigEnemyAI: {fileID: 2497296854107175267}
   addStack: {fileID: 0}
   popupPool: {fileID: 0}
   enemyPooler: {fileID: 0}

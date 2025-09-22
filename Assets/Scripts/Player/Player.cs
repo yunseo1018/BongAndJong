@@ -142,7 +142,7 @@ public class Player : MonoBehaviour
             transform.localScale = scale;
         }
 
-        rigid.velocity = new Vector2(moveValue * stats.totalMoveSpeed, rigid.velocity.y);
+        rigid.velocity = new Vector2(moveValue * stats.moveSpeed, rigid.velocity.y);
         animator.SetBool("isRun", moveValue != 0f);
     }
 

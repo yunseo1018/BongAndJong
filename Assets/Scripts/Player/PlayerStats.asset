@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1069faba4a4f23b43afea01d1fe69622, type: 3}
   m_Name: PlayerStats
   m_EditorClassIdentifier: 
-  baseHealth: 150
-  baseStackLimit: 100
-  baseAttackPower: 12
-  baseMoveSpeed: 5
+  baseHealth: 100
+  baseStackLimit: 0
+  baseAttackPower: 0
+  baseMoveSpeed: 0
   baseCritChance: 0
   baseDefense: 0
-  totalHealth: 150
-  totalStackLimit: 100
-  totalAttackPower: 12
-  totalMoveSpeed: 5
+  totalHealth: 0
+  totalStackLimit: 0
+  totalAttackPower: 0
+  totalMoveSpeed: 0
   totalCritChance: 0
   totalDefense: 0
   totalAttackSpeedMul: 1

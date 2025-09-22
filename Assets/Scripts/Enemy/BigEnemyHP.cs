@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class BigEnemyHP : MonoBehaviour
 {
     [Header("# Scripts")]
-    public BigEnemyAI bigEnemyAi;
+    public BigEnemyAI bigEnemyAI;
     [HideInInspector] public StackManager addStack;
     [HideInInspector] public DamagePopupPooler popupPool;
     [HideInInspector] public EnemyPooler enemyPooler;
@@ -107,8 +107,17 @@ public class BigEnemyHP : MonoBehaviour
     {
         addStack.Kill();
         PlayerManager.instace.killCount++;
+        bigEnemyAI.Die();
 
-        //#. 오브젝트 파괴, 파괴 이펙트 생성 
+        //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성
+        bigEnemyAI.DieObjects();
+        bigEnemyAI.animator.SetTrigger("isDie");
+    }
+
+    //애니메이션 이벤트 참조
+    void SelfReturn()
+    {
+        //#. 오브젝트 파괴
         enemyPooler.ReturnBig(gameObject);
     }
 }

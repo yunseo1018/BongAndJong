@@ -22,6 +22,8 @@ public class PlayerInventory : MonoBehaviour
     public int[] synergyCounts;
     public int totalSynergyTags;
 
+    string curSynergyType = "";
+
     void Awake()
     {
         int len = Enum.GetValues(typeof(SynergyType)).Length;
@@ -55,7 +57,8 @@ public class PlayerInventory : MonoBehaviour
     {
         int max = 0;
         int curSynergyIndex = -1;
-        string curSynergyType = "없음";
+        curSynergyType = "없음";
+
         for(int i = 0; i < synergyCounts.Length; i++)
         {
             if (synergyCounts[i] > max)
@@ -63,9 +66,14 @@ public class PlayerInventory : MonoBehaviour
                 max = synergyCounts[i];
                 curSynergyIndex = i;
             }
+
+            if (max == 0)
+            {
+                curSynergyIndex = 10;
+            }
         }
 
-        switch(curSynergyIndex)
+        switch (curSynergyIndex)
         {
             case 0:
                 curSynergyType = "무구";
@@ -75,6 +83,9 @@ public class PlayerInventory : MonoBehaviour
                 break;
             case 2:
                 curSynergyType = "부적";
+                break;
+            default:
+                curSynergyType = "없음";
                 break;
         }
 

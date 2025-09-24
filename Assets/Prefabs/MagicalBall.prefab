@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7086923453281386786}
   - component: {fileID: 2139370038924309465}
   - component: {fileID: 125311672547918473}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: MagicalBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162,5 +162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerPooler: {fileID: 0}
+  minDamage: 20
+  maxDamage: 30
   shotSpeed: 7
   stayTime: 1.5

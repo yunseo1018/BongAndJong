@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     public PlayerStats stats;
     public float speed;
     public float jumpPower;
+    public int jumpCount = 0;
 
     [Header("점프 디테일")]
     [SerializeField] private float fallMultiplier = 2.5f; //기본 점프 낙하 
@@ -26,6 +27,7 @@ public class Player : MonoBehaviour
     private bool isDroping = false;
     private bool checkGroundBlocked = false;
     private bool isGround = false;
+    public bool hasDoubleJumped { get; private set; } = false;
 
     [Header("Ground Detection(땅 탐지)")]
     [SerializeField] private float groundCheckBlockTime = 0.2f;
@@ -150,15 +152,38 @@ public class Player : MonoBehaviour
     //#. 점프
     public void Jump()
     {
-        if (!canJump) return;
+        if (!canJump && jumpCount != 0) return;
 
+        jumpCount++;
         rigid.velocity = new Vector2(rigid.velocity.x, jumpPower);
         canJump = false;
-       
+        hasDoubleJumped = false;
+
+        SoundManager.instance.SoundPlayer(SoundType.PlayerJump);
         animator.SetBool("isJump", true);
         animator.SetTrigger("isCancelJump");
 
         StartCoroutine(BlockGroundCheckTempoRarily());
+    }
+
+    public bool TryRhythmDoubleJump()
+    {
+        if (isGround) return false;        // 바닥이면 불가
+        if (canJump) return false;         // 아직 1단을 안 쐈다면(= canJump true) 불가
+        if (hasDoubleJumped) return false; // 이미 더블 사용했으면 불가
+        if (jumpCount != 1) return false;
+
+        jumpCount++;
+        // 더블점프 실행
+        rigid.velocity = new Vector2(rigid.velocity.x, jumpPower * 0.8f);
+        hasDoubleJumped = true;
+        SoundManager.instance.SoundPlayer(SoundType.PlayerJump);
+
+        // 애니메이션/이펙트 원하는 트리거가 있으면 추가
+        animator.SetBool("isJump", true);
+        animator.SetTrigger("isCancelJump");
+
+        return true;
     }
 
     //#. 중력 가속 디테일
@@ -222,8 +247,10 @@ public class Player : MonoBehaviour
                 {
                     if (hit.collider.CompareTag(tag))
                     {
+                        jumpCount = 0;
                         canJump = true;
                         isGround = true; //#. 땅인지 판단
+                        hasDoubleJumped = false;
                         isDroping = false;   
                         PlayerManager.instace.isSpawn = false;
                         animator.SetBool("isJump", false);

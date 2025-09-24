@@ -19,9 +19,9 @@ public class ShopStatUpgrade : MonoBehaviour
     public float baseSpeed = 5f;
 
     [Header("# 레벨업 증가값")]
-    public int healthIncrement = 10;
+    public int[] healthIncrement;
+    public int[] stackIncrement;
     public float attackIncrement = 0.05f;  // 5%
-    public int stackIncrement = 10;
     public float speedIncrement = 0.02f;
 
     [Header("# 현재 업그레이드 레벨")]

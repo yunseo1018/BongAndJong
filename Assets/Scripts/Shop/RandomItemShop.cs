@@ -114,25 +114,31 @@ public class RandomItemShop : MonoBehaviour
         switch (changeCount)
         {
             case 0:
-                price = 350;
+                price = 100;
                 break;
             case 1:
-                price = 420;
+                price = 150;
                 break;
             case 2:
-                price = 580;
+                price = 200;
                 break;
             case 3:
-                price = 730;
+                price = 250;
                 break;
             case 4:
-                price = 960;
+                price = 300;
                 break;
             case 5:
-                price = 1050;
+                price = 350;
                 break;
             case 6:
-                price = 1200;
+                price = 400;
+                break;
+            case 7:
+                price = 450;
+                break;
+            default:
+                price = 500;
                 break;
         }
     }

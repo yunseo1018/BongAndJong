@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 2773028259451245123}
   - component: {fileID: 6499161186326122106}
   - component: {fileID: 548355658691633668}
-  m_Layer: 0
+  - component: {fileID: 8075648521012516130}
+  m_Layer: 12
   m_Name: SynergyAmulet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8580144557255890256}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8270178524314341137
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -76,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: -1259210557
   m_SortingLayer: 6
   m_SortingOrder: 10
-  m_Sprite: {fileID: 21300000, guid: 7289640363d7473488aa0d6a8ad2a71c, type: 3}
+  m_Sprite: {fileID: 1944467027, guid: b6e3fd30a1b07d94488c5399041c2718, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -150,7 +151,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1.0555556}
+    oldSize: {x: 0.93333334, y: 0.5}
     newSize: {x: 1, y: 1.0555556}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -172,5 +173,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerPooler: {fileID: 0}
+  minDamage: 15
+  maxDamage: 30
   shotSpeed: 12
   stayTime: 5
+--- !u!95 &8075648521012516130
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8580144557255890256}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bf6a32b2d398d934dbf5835cb4917dcb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

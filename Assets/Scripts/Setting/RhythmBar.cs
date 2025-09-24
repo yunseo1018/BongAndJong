@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class RhythmBar : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class RhythmBar : MonoBehaviour
     public RectTransform trackRect;   // 바 전체
     public RectTransform handleRect;  // 움직이는 빨간 점
     public Player player;     // 더블점프 함수 가진 스크립트(예시)
+    public Image drum;
 
     [Header("Timing")]
     [Tooltip("전체 주기(초). 왼쪽 0초 → 오른쪽 period → 다시 0초")]
@@ -38,26 +40,23 @@ public class RhythmBar : MonoBehaviour
     {
         if (periodSeconds <= 0f || trackRect == null || handleRect == null) return;
 
-        // 0~period 구간의 현재 시간(좌→우 진행)
         float t = Mathf.Repeat(Time.time, periodSeconds);
-        // 0~1 정규화
         float norm = t / periodSeconds;
 
-        // 핸들을 바의 좌우 안에서 선형 이동
+        // 핸들 움직임
         var r = trackRect.rect;
         float xLocal = Mathf.Lerp(r.xMin, r.xMax, norm);
-        var local = handleRect.localPosition;
-        handleRect.localPosition = new Vector3(xLocal, local.y, local.z);
+        var lp = handleRect.localPosition;
+        handleRect.localPosition = new Vector3(xLocal, lp.y, lp.z);
 
         // 입력
-        if (Input.GetKeyDown(KeyCode.Space) && Time.time - lastInputTime > inputCooldown)
+        if (Input.GetKeyDown(KeyCode.Space) && Time.time - lastInputTime > inputCooldown && player.jumpCount == 1)
         {
             lastInputTime = Time.time;
             JudgeAndAct(t);
         }
     }
 
-    // loop 구간에서의 시간 거리(양수) : beat와 t 사이의 최단 거리
     float LoopDistance(float t, float beat, float period)
     {
         float raw = Mathf.Abs(t - beat);
@@ -68,32 +67,44 @@ public class RhythmBar : MonoBehaviour
     {
         float d = LoopDistance(currentT, beatTimeSec, periodSeconds);
 
+        //#. 일단 페펙트 타임만 사용 굿타임은 보류
         if (d <= perfectWindow)
         {
             onPerfect?.Invoke();
+            SoundManager.instance.SoundPlayer(SoundType.Drum);
             TryDoubleJump();
         }
-        else if (d <= goodWindow)
-        {
-            onGood?.Invoke();
-            TryDoubleJump();
-        }
+        //else if (d <= goodWindow)
+        //{
+        //    onGood?.Invoke();
+        //    TryDoubleJump();
+        //}
         else
         {
             onMiss?.Invoke();
-            // 미스 연출만 하고 끝
         }
     }
 
     void TryDoubleJump()
     {
         if (player == null) return;
-        // 네 프로젝트 규약에 맞게 바꿔줘
-        // 예시1) 전용 함수가 있을 때
-        player.Jump();
+        // 공중 + 1단 점프 후 + 아직 더블 미사용일 때만 true
+        bool ok = player.TryRhythmDoubleJump();
+        
+        // 원하면 ok 여부에 따라 추가 이펙트/사운드 분기 가능
+        // if (!ok) onMiss?.Invoke();
+    }
 
-        // 예시2) 점프 카운트를 1 추가하는 식이라면:
-        // player.ForceConsumeDoubleJump();  또는
-        // player.AllowNextJumpAsDouble();
+    //#. 성공 이벤트
+    public void DoubleJumpSuccess()
+    {
+        drum.color = Color.yellow;
+        Invoke(nameof(SelfRuturnDrum), 0.25f);
+    }
+
+    void SelfRuturnDrum()
+    {
+        drum.color = Color.white;
     }
 }
+

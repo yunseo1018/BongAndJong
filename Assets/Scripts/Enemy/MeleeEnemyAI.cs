@@ -56,15 +56,14 @@ public class MeleeEnemyAI : MonoBehaviour
 
     private bool movingRight = true;     //방향 플래그
     private bool hasSpottedPlayer = false; //최초 플레이어 감지 여부 
+    bool _idleWaiting = false;
 
-    private EnemyState currentState = EnemyState.Idle;
+    private EnemyState currentState = EnemyState.Patrol;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-
-        SetNewPatrolTargetRandom();
     }
 
     void Start()
@@ -78,6 +77,7 @@ public class MeleeEnemyAI : MonoBehaviour
 
     void OnEnable()
     {
+        SetNewPatrolTargetRandom();
         currentState = EnemyState.Patrol;
     }
 
@@ -164,6 +164,9 @@ public class MeleeEnemyAI : MonoBehaviour
     {
         animator.SetBool("isWalking", false);
         rb.velocity = new Vector2(0, rb.velocity.y);    // 멈춰서
+
+        if (!_idleWaiting && !IsStunned())
+            StartCoroutine(IdleWait());
     }
 
     //#. 랜덤 순찰
@@ -328,9 +331,13 @@ public class MeleeEnemyAI : MonoBehaviour
     //#. 목표에 도달하여 숨고를때
     IEnumerator IdleWait()
     {
+        _idleWaiting = true;
+
         SetNewPatrolTargetRandom();                 //새로운 랜덤 순찰 목표
         yield return new WaitForSeconds(Random.Range(1f,2f));   //숨 고르기
         currentState = EnemyState.Patrol;
+
+        _idleWaiting = false;
     }
 
     //#. 어택 루틴
@@ -442,8 +449,6 @@ public class MeleeEnemyAI : MonoBehaviour
     //#. 넉백 처리
     public void ApplyKnockback(Vector2 forceSource)
     {
-        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
-
         // 1) 스턴 타이머 초기화
         knockbackTimer = knockbackTime;
         currentState = EnemyState.Idle;

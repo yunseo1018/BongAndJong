@@ -17,18 +17,18 @@ MonoBehaviour:
   icon: {fileID: -897281254, guid: 844ab3f5b9c6ecb41b1b358091d4bb32, type: 3}
   description: "\uC7AC\uC559\uC744 \uB9C9\uB294 \uB370 \uC4F0\uC778 \uBD80\uC801"
   effect: "\uD328\uB9C1 \uBC94\uC704 15%\uC99D\uAC00"
-  price: 1500
+  price: 1200
   synergyTypes: 02000000
   stat:
-    attackPower: 0
+    attackDamage: 0
     attackSpeed: 0
     critChance: 0
     moveSpeed: 0
-    skillDamage: 0
+    synergyDamage: 0
     coolTime: 0
-    increaseHealth: 0
     defense: 0
-    increaseStack: 0
     paryyingRange: 0.15
     paryyingDamage: 0
     knockbackPower: 0
+    increaseHealth: 0
+    increaseStack: 0

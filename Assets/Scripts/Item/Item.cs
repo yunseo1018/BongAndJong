@@ -163,6 +163,7 @@ public class Item : MonoBehaviour
                     else
                     {
                         PlayerManager.instace.totalGold -= itemData.price;
+                        SoundManager.instance.SoundPlayer(SoundType.Gold);
                         Destroy(gameObject); // 아이템 제거
                     }
                 }
@@ -181,6 +182,7 @@ public class Item : MonoBehaviour
                 }
                 else
                 {
+                    SoundManager.instance.SoundPlayer(SoundType.SlotMove);
                     DestroyItem(); // 보기 3개중 선택하면 아이템 제거
                 }
                 break;

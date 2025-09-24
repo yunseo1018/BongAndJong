@@ -35,7 +35,7 @@ public class ItemNPC : MonoBehaviour
         // 1) 메시지 세팅
         sellPrice = ItemSellText(data);
         itemName.text = data.itemName;
-        description.text = data.description;
+        description.text = data.description + " /\n " + data.effect;
         synergyType.text = (data.synergyTypes != null && data.synergyTypes.Count > 0) ?
                            (data.synergyTypes.Count > 1 ? $"{data.synergyTypes[0]}, {data.synergyTypes[1]}"
                            : data.synergyTypes[0].ToString()) : " ";
@@ -44,14 +44,14 @@ public class ItemNPC : MonoBehaviour
         {
             dropItemPanel.SetActive(false);
             shopItemPanel.SetActive(true);
-            purchase.text = $"구매하기 ($ {data.price})";
+            purchase.text = $"구매하기 (${data.price})";
         }
         else if (itemId == 1) //#. BoxItem
         {
             shopItemPanel.SetActive(false);
             dropItemPanel.SetActive(true);
             pickUp.text = "줍기";
-            destroy.text = $"파괴하기 ($ {sellPrice})";
+            destroy.text = $"파괴하기 (${sellPrice})";
         }
 
         // 2) 패널 위치에 월드 좌표 대입

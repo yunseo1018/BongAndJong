@@ -23,20 +23,20 @@ public class RangeEnemyHP : MonoBehaviour
 
     void Start()
     {
+        //초기화
+        addStack = PlayerManager.instace.stackHP;
+        popupPool = PlayerManager.instace.dmgPopupPooler;
+        enemyPooler = GetComponentInParent<EnemyPooler>();
+    }
+
+    void OnEnable()
+    {
         currentHealth = maxHealth;
         enemyHpBar.maxValue = maxHealth;
         enemyHpBar.value = maxHealth;
 
         // 체력바 비활성화
         enemyHpBar.gameObject.SetActive(false);
-    }
-
-    void OnEnable()
-    {
-        //초기화
-        addStack = PlayerManager.instace.stackHP;
-        popupPool = PlayerManager.instace.dmgPopupPooler;
-        enemyPooler = GetComponentInParent<EnemyPooler>();
     }
 
     void LateUpdate()
@@ -85,6 +85,7 @@ public class RangeEnemyHP : MonoBehaviour
     public void TakeDamge(int damge)
     {
         currentHealth -= damge;
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
 
         //#. 죽음
         if (currentHealth <= 0)

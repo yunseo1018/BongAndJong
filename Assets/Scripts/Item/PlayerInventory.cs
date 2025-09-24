@@ -5,6 +5,23 @@ using System.IO.IsolatedStorage;
 using Unity.VisualScripting;
 using UnityEngine;
 
+public struct SynergyBonuses
+{
+    public float physAtkMul;   // 무구
+    public float skillDmgMul;  // 법보
+    public float hpMul;        // 부적(체력)
+    public float parryDmgMul;  // 부적(패링)
+    public float critAdd;      // 부적(치확 +p)
+    public static SynergyBonuses Identity => new()
+    {
+        physAtkMul = 1f,
+        skillDmgMul = 1f,
+        hpMul = 1f,
+        parryDmgMul = 1f,
+        critAdd = 0f
+    };
+}
+
 public class PlayerInventory : MonoBehaviour
 {
     public List<ItemData> items = new List<ItemData>();
@@ -53,6 +70,31 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
+    //#. 시너지 개수별 스탯 증가
+    public SynergyBonuses CalculateSynergyBonuses()
+    {
+        RecalculateSynergies(); // ← 여기서 최신화
+
+        var b = SynergyBonuses.Identity;
+        int mugu = synergyCounts[0];
+        int beopbo = synergyCounts[1];
+        int bujeok = synergyCounts[2];
+
+        if (mugu >= 7) b.physAtkMul *= 1.40f;
+        else if (mugu >= 4) b.physAtkMul *= 1.30f;
+        else if (mugu >= 2) b.physAtkMul *= 1.20f;
+
+        if (beopbo >= 5) b.skillDmgMul *= 1.40f;
+        else if (beopbo >= 2) b.skillDmgMul *= 1.20f;
+
+        if (bujeok >= 2) b.critAdd += 0.10f;
+        if (bujeok >= 4) b.hpMul *= 1.20f;
+        if (bujeok >= 7) b.parryDmgMul *= 1.20f;
+
+        return b;
+    }
+
+    //#. 현재 시너지 이름 반환
     public string CurSynergyType()
     {
         int max = 0;
@@ -109,7 +151,7 @@ public class PlayerInventory : MonoBehaviour
         RecalculateSynergies();
 
         // 아이템 스탯 적용
-        PlayerManager.instace.playerStats.ApplyItemStats(items);
+        PlayerManager.instace.statsAgency.RecalculateAll();
         InventoryUI.instance.UpdateInventoryDisplay(items);
         return true;
     }
@@ -133,9 +175,9 @@ public class PlayerInventory : MonoBehaviour
 
         //#. 결제: Shop에서 판매할때만 가격 차감, 스테이지 보상 아이템은 차감 XXXXX 
         PlayerManager.instace.totalGold -= boxID == 0 ? pendingItem.price : 0;
-        
+
         //적용 및 UI
-        PlayerManager.instace.playerStats.ApplyItemStats(items);
+        PlayerManager.instace.statsAgency.RecalculateAll();
         InventoryUI.instance.UpdateInventoryDisplay(items);
 
         RecalculateSynergies();

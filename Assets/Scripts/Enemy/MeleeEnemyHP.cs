@@ -30,7 +30,6 @@ public class MeleeEnemyHP : MonoBehaviour
         addStack = PlayerManager.instace.stackHP;
         popupPool = PlayerManager.instace.dmgPopupPooler;
         enemyPooler = GetComponentInParent<EnemyPooler>();
-
     }
 
     void OnEnable()
@@ -68,7 +67,7 @@ public class MeleeEnemyHP : MonoBehaviour
     //테스트 중~~!!
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //#. Attack 피격당함
+        //#. 플레이어에게 피격당함
         if (collision.gameObject.name == "Attack")
         {
             addStack.Attack();
@@ -82,6 +81,7 @@ public class MeleeEnemyHP : MonoBehaviour
         
         if (player.playerSkill.useParrying && collision.CompareTag("Player")) //#. 패링 판단
         {
+            StopAllCoroutines();
             StartCoroutine(ParryingJudgment(player, playerHP));
         }
         else // #. 적 -> 플레이어 공격
@@ -121,6 +121,7 @@ public class MeleeEnemyHP : MonoBehaviour
     public void TakeDamge(int damge)
     {
         currentHealth -= damge;
+        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
 
         //#. 죽음
         if (currentHealth <= 0)

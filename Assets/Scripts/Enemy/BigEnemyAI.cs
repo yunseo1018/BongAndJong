@@ -79,12 +79,19 @@ public class BigEnemyAI : MonoBehaviour
     private Vector3 healthBarOriginalScale;
     private bool movingRight = true;     //방향 플래그
 
-    BigEnemyState currentState = BigEnemyState.Idle;
+    BigEnemyState currentState = BigEnemyState.Patrol;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+    }
+
+    void OnEnable()
+    {
+        // 풀에서 재사용될 수도 있으니 OnEnable 권장
+        SetNewPatrolTargetRandom();
+        currentState = BigEnemyState.Patrol;
     }
 
     void Start()
@@ -175,6 +182,14 @@ public class BigEnemyAI : MonoBehaviour
             currentState = BigEnemyState.Chase;
             return;
         }
+
+        // 여기 추가: 위 조건에 안 걸리면 순찰 유지/진입
+        //if (currentState != BigEnemyState.Patrol)
+        //{
+        //    if (Vector2.Distance(transform.position, patrolTarget) < 0.05f)
+        //        SetNewPatrolTargetRandom();   // 타깃이 너무 가까우면 새로 뽑기(옵션)
+        //    currentState = BigEnemyState.Patrol;
+        //}
     }
 
     void Idle()
@@ -367,6 +382,7 @@ public class BigEnemyAI : MonoBehaviour
 
         // 강타 (히트박스/카메라쉐이크 등은 이벤트에서)
         animator.SetTrigger("isSlam");
+        PlayerManager.instace.shakeCamera.OnShakeCamera(0.25f, 1f);
         yield return new WaitForSeconds(slamActiveTime);
     }
 
@@ -461,7 +477,7 @@ public class BigEnemyAI : MonoBehaviour
     //#. 벽 or 낭떠러지 만났을때
     IEnumerator WaitAndTurn()
     {
-        yield return new WaitForSeconds(0.5f);  //숨 고르기
+        yield return new WaitForSeconds(1f);  //숨 고르기
         Flip();
         SetNewPatrolTargetDirectional();    //반대 방향으로 순찰
         currentState = BigEnemyState.Patrol;
@@ -472,7 +488,7 @@ public class BigEnemyAI : MonoBehaviour
     {
         Vector2 wallDir = movingRight ? Vector2.right : Vector2.left;
         Vector2 groundOffset = movingRight ? Vector2.right : Vector2.left; // 낭떠러지 검사 길이
-        Vector2 groundOrigin = (Vector2)transform.position + groundOffset;
+        Vector2 groundOrigin = (Vector2)transform.position + (groundOffset * 1.2f);
 
         RaycastHit2D wallHit = Physics2D.Raycast(transform.position, wallDir, wallCheckDistance, groundLayer);
         RaycastHit2D groundHit = Physics2D.Raycast(groundOrigin, Vector2.down, groundCheckDistance, groundLayer);
@@ -507,7 +523,7 @@ public class BigEnemyAI : MonoBehaviour
     public void DieObjects()
     {
         //#. 골드
-        int goldCount = Random.Range(5, 11);
+        int goldCount = Random.Range(10, 15);
         for (int i = 0; i < goldCount; i++)
         {
             float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;

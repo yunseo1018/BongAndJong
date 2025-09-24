@@ -63,6 +63,7 @@ public class RangeEnemyAI : MonoBehaviour
     private Vector3 healthBarOriginalScale;
     private bool movingRight = true;     //방향 플래그
     private bool hasSpottedPlayer = false; //최초 플레이어 감지 여부 
+    bool _idleWaiting = false;
 
     //#. 어택 관련
     private bool isAttacking = false; // 장전 중
@@ -73,11 +74,12 @@ public class RangeEnemyAI : MonoBehaviour
     Animator animator;
     Rigidbody2D rb;
 
-    private EnemyLongState currentState = EnemyLongState.Idle;
+    private EnemyLongState currentState = EnemyLongState.Patrol;
 
     void Awake()
     {
-        SetNewPatrolTargetRandom();
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
     }
 
     void Start()
@@ -85,8 +87,6 @@ public class RangeEnemyAI : MonoBehaviour
         //초기화
         player = PlayerManager.instace.playerHP.GetComponent<Transform>();
         playerHP = PlayerManager.instace.playerHP;
-        animator = GetComponent<Animator>();
-        rb = GetComponent<Rigidbody2D>();
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
 
         //#. 레이저 초기설정
@@ -96,6 +96,7 @@ public class RangeEnemyAI : MonoBehaviour
 
     void OnEnable()
     {
+        SetNewPatrolTargetRandom();
         currentState = EnemyLongState.Patrol;
     }
 
@@ -180,6 +181,9 @@ public class RangeEnemyAI : MonoBehaviour
     {
         animator.SetBool("isWalking", false);
         rb.velocity = new Vector2(0, rb.velocity.y);    // 멈춰서
+
+        if (!_idleWaiting && !IsStunned())
+            StartCoroutine(IdleWait());
     }
 
     //#. 랜덤 순찰
@@ -508,9 +512,13 @@ public class RangeEnemyAI : MonoBehaviour
     //#. 목표에 도달하여 숨고를때
     IEnumerator IdleWait()
     {
+        _idleWaiting = true;
+
         SetNewPatrolTargetRandom();                 //새로운 랜덤 순찰 목표
         yield return new WaitForSeconds(Random.Range(1f, 2f));   //숨 고르기
         currentState = EnemyLongState.Patrol;
+
+        _idleWaiting = false;
     }
 
     //#. 방향 고정해서 목표 생성 (벽/낭떠러지 만났을 때)
@@ -535,9 +543,7 @@ public class RangeEnemyAI : MonoBehaviour
 
     //#. 넉백 처리
     public void ApplyKnockback(Vector2 forceSource)
-    {
-        SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
-
+    {       
         // 1) 스턴 타이머 초기화
         knockbackTimer = knockbackTime;
         currentState = EnemyLongState.Idle;

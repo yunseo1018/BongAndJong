@@ -18,8 +18,10 @@ public class SpecialSkill : MonoBehaviour
     public ParticleSystem Gangta;
 
     [Header("# 시너지 참조")]
+    public bool isGangta = false;
     public float gangtaDuration = 3f;
-    public Transform skillPos;
+    public Transform skillMagicPos;
+    public Transform[] skillAmuletPos;
 
     public SynergyKind synergyKind = SynergyKind.None;
 
@@ -75,7 +77,7 @@ public class SpecialSkill : MonoBehaviour
     //#. 법보
     void SynergyMagic()
     {
-        playerPooler.UseMagicBall(skillPos, player);
+        playerPooler.UseMagicBall(skillMagicPos, player);
     }
 
     //#.부적
@@ -87,16 +89,18 @@ public class SpecialSkill : MonoBehaviour
     IEnumerator UseGangta()
     {
         Gangta.Play();
-        yield return new WaitForSeconds(gangtaDuration);    
+        isGangta = true;
+        yield return new WaitForSeconds(gangtaDuration);
+        isGangta = false;
         Gangta.Stop();
         StopCoroutine(UseGangta());
     }
 
     IEnumerator UseAmulet()
     {
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < 6; i++)
         {
-            playerPooler.UseAmulet(skillPos, player);
+            playerPooler.UseAmulet(skillAmuletPos[i], player);
             yield return new WaitForSeconds(0.2f);
         }
     }

@@ -52,11 +52,10 @@ public class Amulet : MonoBehaviour
     {
         switch(collision.tag)
         {
-            case "MeleeEnmey":
+            case "MeleeEnemy":
                 MeleeEnemyAI meleeLogic = collision.GetComponent<MeleeEnemyAI>();
                 meleeLogic.ApplyKnockback(transform.position);
                 MeleeEnemyHP meleeHP = collision.GetComponent<MeleeEnemyHP>();
-
                 tatalDamage = Random.Range(minDamage, maxDamage);
                 meleeHP.TakeDamge((int)tatalDamage);
 

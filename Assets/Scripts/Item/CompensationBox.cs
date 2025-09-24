@@ -89,7 +89,7 @@ public class CompensationBox : MonoBehaviour
     {
         if (isUse) return; // 2중 사용 금지
 
-        SoundManager.instance.SoundPlayer(SoundType.Gold); // 사운드
+        SoundManager.instance.SoundPlayer(SoundType.BoxOpen); // 사운드
 
         //#. 아이템 상자별 다른 로직
         switch (boxName)

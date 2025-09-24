@@ -18,8 +18,8 @@ public class BigEnemyHP : MonoBehaviour
 
     [Header("# Attack")]
     public bool isAttack;
-    [SerializeField] private int minAttackDamage = 5;
-    [SerializeField] private int maxAttackDamage = 10;
+    [SerializeField] private int minAttackDamage = 15;
+    [SerializeField] private int maxAttackDamage = 20;
     private float hideDelay = 20f;
     private float timer;
 
@@ -64,11 +64,54 @@ public class BigEnemyHP : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //#. Attack 피격당함
+        //#. 플레이어에게 피격당함
         if (collision.gameObject.name == "Attack")
         {
             addStack.Attack();
         }
+
+        Player player = collision.GetComponent<Player>();
+        PlayerHP playerHP = collision.GetComponent<PlayerHP>();
+
+        if (player == null && playerHP == null) { return; }
+
+        if (player.playerSkill.useParrying && collision.CompareTag("Player")) //#. 패링 판단
+        {
+            StopAllCoroutines();
+            StartCoroutine(ParryingJudgment(player, playerHP));
+        }
+        else // #. 적 -> 플레이어 공격
+        {
+            int attackDamage = Random.Range(minAttackDamage, maxAttackDamage);
+            playerHP.TakeDamge(attackDamage);
+            player.ApplyKnockback(transform.position);
+            StartCoroutine(AttackSuccess());
+        }
+    }
+
+    //#. 패링 성공 여부 판단
+    IEnumerator ParryingJudgment(Player player, PlayerHP playerHP)
+    {
+        //#. 바로 판단을 해버리면 패링 성공해도 적이 먼저 어택 판정됨, 그래서 시간 타임 주기 
+        yield return new WaitForSeconds(0.2f);
+        if (player.parryingLogic.isParryingSuccess)
+        {
+            Debug.Log("패링성공");
+        }
+        else
+        {
+            int attackDamage = Random.Range(minAttackDamage, maxAttackDamage);
+            playerHP.TakeDamge(attackDamage);
+            player.ApplyKnockback(transform.position);
+        }
+    }
+
+    //성공 했을때. 플레이어 패링때 필요한 로직
+    IEnumerator AttackSuccess()
+    {
+        isAttack = true;
+        yield return new WaitForSeconds(0.5f);
+        isAttack = false;
     }
 
     public void TakeDamge(int damge)
@@ -112,6 +155,24 @@ public class BigEnemyHP : MonoBehaviour
         //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성
         bigEnemyAI.DieObjects();
         bigEnemyAI.animator.SetTrigger("isDie");
+    }
+
+    void QuakeSound()
+    {
+        SoundManager.instance.SoundPlayer(SoundType.BigEnemyQuake);
+    }
+
+    void DashSound()
+    {
+        SoundManager.instance.SoundPlayer(SoundType.BigEnemyDash);
+    }
+    void PunchSound()
+    {
+        SoundManager.instance.SoundPlayer(SoundType.BigEnemyPunch);
+    }
+    void DieSound()
+    {
+        SoundManager.instance.SoundPlayer(SoundType.BigEnemyDie);
     }
 
     //애니메이션 이벤트 참조

@@ -6,10 +6,17 @@ public enum SoundType
 {
     EnemyHit,
     PlayerHit,
+    PlayerJump,
     Attack,
     RangeEnemyFire,
     SlotMove,
-    Gold
+    Gold,
+    Drum,
+    BoxOpen,
+    BigEnemyQuake,
+    BigEnemyDash,
+    BigEnemyPunch,
+    BigEnemyDie
 }
 
 public class SoundManager : MonoBehaviour
@@ -18,11 +25,22 @@ public class SoundManager : MonoBehaviour
 
     public int poolSize;
 
-    [Header("# 오디오 클립")]
-    [SerializeField] private AudioClip enemyHit;
+    [Header("# 플레이어 클립")]
     [SerializeField] private AudioClip playerHit;
     [SerializeField] private AudioClip attack;
+    [SerializeField] private AudioClip playerJump;
+
+    [Header("# 에너미 클립")]
+    [SerializeField] private AudioClip enemyHit;
     [SerializeField] private AudioClip rangeEnemyFire;
+    [SerializeField] private AudioClip bigEnemyQuake;
+    [SerializeField] private AudioClip bigEnemyDash;
+    [SerializeField] private AudioClip bigEnemyPunch;
+    [SerializeField] private AudioClip bigEnemyDie;
+
+    [Header("# UI 클립")]
+    [SerializeField] private AudioClip drum;
+    [SerializeField] private AudioClip boxOpen;
     [SerializeField] private AudioClip slotMove;
     [SerializeField] private AudioClip money;
 
@@ -65,6 +83,9 @@ public class SoundManager : MonoBehaviour
             case SoundType.PlayerHit:
                 clip = playerHit;
                 break;
+            case SoundType.PlayerJump:
+                clip = playerJump;
+                break;
             case SoundType.Attack:
                 clip = attack;
                 break;
@@ -76,6 +97,24 @@ public class SoundManager : MonoBehaviour
                 break;
             case SoundType.Gold:
                 clip = money;
+                break;
+            case SoundType.Drum:
+                clip = drum;
+                break;
+            case SoundType.BigEnemyQuake:
+                clip = bigEnemyQuake;
+                break;
+            case SoundType.BigEnemyDash:
+                clip = bigEnemyDash;
+                break;
+            case SoundType.BigEnemyPunch:
+                clip = bigEnemyPunch;
+                break;
+            case SoundType.BigEnemyDie:
+                clip = bigEnemyDie;
+                break;
+            case SoundType.BoxOpen:
+                clip = boxOpen;
                 break;
         }
 

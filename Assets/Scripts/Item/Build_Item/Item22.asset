@@ -18,7 +18,7 @@ MonoBehaviour:
   description: "\uC5B4\uB5A4 \uBB34\uB2F9\uC774 \uC545\uADC0\uB97C \uCC98\uCE58\uD55C
     \uCE7C"
   effect: "\uBB3C\uB9AC\uACF5\uACA9\uB825 15% \uC0C1\uC2B9"
-  price: 1500
+  price: 1200
   synergyTypes: 00000000
   stat:
     attackDamage: 0.15
@@ -27,9 +27,9 @@ MonoBehaviour:
     moveSpeed: 0
     synergyDamage: 0
     coolTime: 0
-    increaseHealth: 0
     defense: 0
-    increaseStack: 0
     paryyingRange: 0
     paryyingDamage: 0
     knockbackPower: 0
+    increaseHealth: 0
+    increaseStack: 0

@@ -130,7 +130,8 @@ public class InventoryUI : MonoBehaviour
                 SoundManager.instance.SoundPlayer(SoundType.Gold);
                 ItemSell();
                 fKeyHoldTime = 0f;
-                UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
+                if(PlayerManager.instace.playerInventory.items.Count > currentIndex)
+                    UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
             }
         }
         else
@@ -200,7 +201,7 @@ public class InventoryUI : MonoBehaviour
         itemSynergyTypesText.text = item.synergyTypes.Count > 1 ? $"{item.synergyTypes[0]}, {item.synergyTypes[1]}"
                                     : item.synergyTypes[0].ToString(); // 등급: 일반, 희귀, 전설, ...
         curSynergyTypeText.text = "현재 시너지 타입 : " + PlayerManager.instace.playerInventory.CurSynergyType();
-        itemDestroyText.text = $"파괴하기 ($ {sellPrice})";
+        itemDestroyText.text = $"파괴하기 (${sellPrice})";
 
         if (isSellPanel) { itemSellPanel.SetActive(true); }
         else { itemSellPanel.SetActive(false); }
@@ -260,7 +261,7 @@ public class InventoryUI : MonoBehaviour
         PlayerManager.instace.playerInventory.items.RemoveAt(currentIndex);
 
         // UI 갱신(체력, 스택 최대량 등등..)
-        PlayerManager.instace.playerStats.ApplyItemStats(PlayerManager.instace.playerInventory.items);
+        PlayerManager.instace.statsAgency.RecalculateAll();
 
         // 인벤토리 갱신 (자동 정렬)
         UpdateInventoryDisplay(PlayerManager.instace.playerInventory.items);

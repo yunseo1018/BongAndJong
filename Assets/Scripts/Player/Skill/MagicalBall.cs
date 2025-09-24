@@ -52,17 +52,18 @@ public class MagicalBall : MonoBehaviour
     {
         switch (collision.tag)
         {
-            case "MeleeEnmey":
+            case "MeleeEnemy":
                 MeleeEnemyAI meleeLogic = collision.GetComponent<MeleeEnemyAI>();
-                meleeLogic.ApplyKnockback(transform.position);
+                //meleeLogic.ApplyKnockback(transform.position);
                 MeleeEnemyHP meleeHP = collision.GetComponent<MeleeEnemyHP>();
-
+                Debug.Log("근접");
                 tatalDamage = Random.Range(minDamage, maxDamage);
                 meleeHP.TakeDamge((int)tatalDamage);
                 break;
             case "RangeEnemy":
+                Debug.Log("원거리");
                 RangeEnemyAI rangeLogic = collision.GetComponent<RangeEnemyAI>();
-                rangeLogic.ApplyKnockback(transform.position);
+                //rangeLogic.ApplyKnockback(transform.position);
                 RangeEnemyHP RangeHP = collision.GetComponent<RangeEnemyHP>();
 
                 tatalDamage = Random.Range(minDamage, maxDamage);

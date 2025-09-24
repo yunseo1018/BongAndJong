@@ -16,6 +16,7 @@ public class PlayerManager : MonoBehaviour
     public PlayerInventory playerInventory;
     public Gold gold;
     public ShakeCamera shakeCamera;
+    public RuntimeStatsAggregator statsAgency;
 
     [Header("# Pool")]
     public ObjectPooler objectPooler;

@@ -147,18 +147,18 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.14383382, y: -0.016921535}
+  m_Offset: {x: 0.0016250014, y: 0.0006852746}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.93333334, y: 0.5}
+    oldSize: {x: 1.4, y: 0.75}
     newSize: {x: 1, y: 1.0555556}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.57695925, y: 1.0217125}
+  m_Size: {x: 1.0022312, y: 0.35807145}
   m_EdgeRadius: 0
 --- !u!114 &548355658691633668
 MonoBehaviour:
@@ -173,8 +173,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerPooler: {fileID: 0}
-  minDamage: 15
-  maxDamage: 30
+  minDamage: 10
+  maxDamage: 15
   shotSpeed: 12
   stayTime: 5
 --- !u!95 &8075648521012516130

@@ -20,16 +20,16 @@ public class ShakeCamera : MonoBehaviour
         this.shakeTime = shakeTime;
         this.shakeIntensity = shakeIntensity;
 
-        StopCoroutine(ShakeByPosition());
-        StartCoroutine(ShakeByPosition());
+        StopCoroutine(ShakeByPosition(shakeIntensity));
+        StartCoroutine(ShakeByPosition(shakeIntensity));
     }
 
-    IEnumerator ShakeByPosition()
+    IEnumerator ShakeByPosition(float shakeIntensity )
     {
         // 흔들리기 직전의 시작 위치(흔들림 종료 후 돌아올 위치)
         Vector3 startRotation = transform.eulerAngles;
 
-        float power = 10f;
+        float power = shakeIntensity;
 
         while (shakeTime > 0f)
         {

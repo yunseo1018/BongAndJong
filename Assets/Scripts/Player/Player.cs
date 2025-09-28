@@ -12,8 +12,7 @@ public class Player : MonoBehaviour
     Animator animator;
         
     [Header("플레이어 속성")]
-    public PlayerStats stats;
-    public float speed;
+    public float baseSpeed = 5f;
     public float jumpPower;
     public int jumpCount = 0;
 
@@ -123,9 +122,12 @@ public class Player : MonoBehaviour
     {
         //#. 바라보는 방향
         float dirValue = 0f;
-
+        
         //#. 이동 방향
         float moveValue = Input.GetAxisRaw("Horizontal");
+
+        float moveMul = RuntimeStatsAggregator.instance?.stats.mul.moveSpeed ?? 1f;
+        float finalSpeed = baseSpeed * moveMul;
 
         if (Input.GetKey(KeyCode.LeftArrow))
         {
@@ -144,8 +146,9 @@ public class Player : MonoBehaviour
             transform.localScale = scale;
         }
 
-        rigid.velocity = new Vector2(moveValue * stats.moveSpeed, rigid.velocity.y);
+        rigid.velocity = new Vector2(moveValue * finalSpeed, rigid.velocity.y);
         animator.SetBool("isRun", moveValue != 0f);
+        animator.SetFloat("MoveSpeed", moveMul);
     }
 
 
@@ -175,9 +178,9 @@ public class Player : MonoBehaviour
 
         jumpCount++;
         // 더블점프 실행
-        rigid.velocity = new Vector2(rigid.velocity.x, jumpPower * 0.8f);
+        rigid.velocity = new Vector2(rigid.velocity.x, jumpPower * 0.9f);
         hasDoubleJumped = true;
-        SoundManager.instance.SoundPlayer(SoundType.PlayerJump);
+        SoundManager.instance.SoundPlayer(SoundType.Drum);
 
         // 애니메이션/이펙트 원하는 트리거가 있으면 추가
         animator.SetBool("isJump", true);
@@ -252,7 +255,7 @@ public class Player : MonoBehaviour
                         isGround = true; //#. 땅인지 판단
                         hasDoubleJumped = false;
                         isDroping = false;   
-                        PlayerManager.instace.isSpawn = false;
+                        PlayerManager.instance.isSpawn = false;
                         animator.SetBool("isJump", false);
                         return;               
                     }
@@ -265,7 +268,7 @@ public class Player : MonoBehaviour
             isGround = false;
 
             //#. 낙하 
-            if (rigid.velocity.y < -4f && canJump && !isDroping && !PlayerManager.instace.isSpawn)
+            if (rigid.velocity.y < -4f && canJump && !isDroping && !PlayerManager.instance.isSpawn)
             {
                 animator.SetBool("isLanding", false);
                 animator.SetTrigger("isDroping");

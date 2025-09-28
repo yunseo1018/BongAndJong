@@ -32,7 +32,7 @@ public class SpecialSkill : MonoBehaviour
 
     void CurGetSynergy()
     {
-        switch (PlayerManager.instace.playerInventory.CurSynergyType())
+        switch (PlayerManager.instance.playerInventory.CurSynergyType())
         {
             case "¹«±¸":
                 synergyKind = SynergyKind.Gangta;

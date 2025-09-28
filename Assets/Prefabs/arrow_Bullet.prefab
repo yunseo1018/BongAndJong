@@ -183,5 +183,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e774eefaaa8e2c244b8a3a64bd8a6cfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minAttackDamage: 8
-  maxAttackDamage: 13
+  minAttackDamage: 5
+  maxAttackDamage: 10

@@ -1,5 +1,4 @@
 using System.Collections;
-using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,12 +22,18 @@ public class MeleeEnemyHP : MonoBehaviour
     [SerializeField] private int maxAttackDamage = 10;
     private float hideDelay = 20f;
     private float timer;
+    private int orginLayer;
+
+    private void Awake()
+    {
+        orginLayer = gameObject.layer;
+    }
 
     void Start()
     {
         //초기화
-        addStack = PlayerManager.instace.stackHP;
-        popupPool = PlayerManager.instace.dmgPopupPooler;
+        addStack = PlayerManager.instance.stackHP;
+        popupPool = PlayerManager.instance.dmgPopupPooler;
         enemyPooler = GetComponentInParent<EnemyPooler>();
     }
 
@@ -67,6 +72,9 @@ public class MeleeEnemyHP : MonoBehaviour
     //테스트 중~~!!
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.CompareTag("MagicBall"))
+            StartCoroutine(MagicBallKnockback());
+
         //#. 플레이어에게 피격당함
         if (collision.gameObject.name == "Attack")
         {
@@ -91,6 +99,14 @@ public class MeleeEnemyHP : MonoBehaviour
             player.ApplyKnockback(transform.position);
             StartCoroutine(AttackSuccess());
         }
+    }
+
+    //#. 매직볼 넉백시
+    IEnumerator MagicBallKnockback()
+    {
+        gameObject.layer = LayerMask.NameToLayer("NoMagicBall");
+        yield return new WaitForSeconds(2f);
+        gameObject.layer = orginLayer;
     }
 
     //#. 패링 성공 여부 판단
@@ -118,6 +134,8 @@ public class MeleeEnemyHP : MonoBehaviour
         isAttack = false;
     }
 
+    
+
     public void TakeDamge(int damge)
     {
         currentHealth -= damge;
@@ -127,7 +145,6 @@ public class MeleeEnemyHP : MonoBehaviour
         if (currentHealth <= 0)
         {
             Die();
-            StopAllCoroutines();
         }
 
         currentHealth = Mathf.Max(0, currentHealth);
@@ -152,7 +169,7 @@ public class MeleeEnemyHP : MonoBehaviour
     void Die()
     {
         addStack.Kill();
-        PlayerManager.instace.killCount++;
+        PlayerManager.instance.killCount++;
 
         if (meleeEnemyAI != null)
         {

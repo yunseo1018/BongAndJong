@@ -19,6 +19,7 @@ public class BigEnemyAI : MonoBehaviour
     public Transform player;
     [HideInInspector] public Animator animator;
     Rigidbody2D rb;
+    Collider2D coll;
 
     // MeleeEnemyAI 내부에 추가
     [Header("스킬 공통")]
@@ -63,6 +64,23 @@ public class BigEnemyAI : MonoBehaviour
     public float patrolRange = 10f;  //순찰 범위
     private Vector2 patrolTarget;   //순찰 목표 지정
 
+    [Header("Patrol Tuning")]
+    [SerializeField] float arriveDistance = 0.12f; // 목표 도착 허용 거리
+    [SerializeField] float flipDeadzone = 0.05f; // 플립(시선 전환) 데드존
+    [SerializeField] float blockedDebounce = 0.10f; // 막힘 판정 누적시간(초)
+    float _blockedAccum = 0f;                        // 내부 누적용
+
+    [Header("덜컹 방지(지면 스냅)")]
+    [SerializeField] float groundSnapDist = 0.35f;  // 발 아래 레이 길이
+    [SerializeField] float groundStickSpeed = 20f;    // 지면에 붙는 속도
+    [SerializeField] float footSkin = 0.02f;  // 발바닥 여유
+    float footOffsetY;
+
+    [Header("스턱 가드(제자리 뛰기 방지)")]
+    [SerializeField] float stuckCheckInterval = 0.5f;
+    [SerializeField] float minProgressX = 0.03f;
+    float stuckTimer, lastStuckX;
+
     [Header("# 바닥 & 벽 감지")]
     public LayerMask groundLayer;
     public float wallCheckDistance = 0.5f;
@@ -85,20 +103,77 @@ public class BigEnemyAI : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        coll = GetComponent<Collider2D>();
+
+        // 물리 이동이 보기에 더 부드럽게
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.freezeRotation = true;
+
+        // 지면 스냅용 발바닥 오프셋
+        footOffsetY = coll ? coll.bounds.extents.y + footSkin : 0.5f;
+    }
+
+    // 소환 초기화(풀에서 꺼낼 때 호출)
+    public void ResetOnSpawn()
+    {
+        // 1) 코루틴/플래그 리셋
+        StopAllCoroutines();
+        isAttacking = false;
+        currentState = BigEnemyState.Idle;
+
+        // 2) 물리 리셋
+        rb.velocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.Sleep();   // 내부 상태 초기화
+        rb.WakeUp();
+
+        // 3) 애니메이터 리셋
+        animator.Rebind();
+        animator.Update(0f);
+        animator.SetBool("isRun", false);
+
+        // 4) 기본 바라보는 방향으로 강제 세팅(이전 스폰의 flip 잔상 제거)
+        SetFacing(true);
+
+        // 5) 순찰 목표 미리 선정 후, 잠깐 Idle → Patrol
+        SetNewPatrolTargetRandom();
+        StartCoroutine(SpawnIdleThenPatrol());
+    }
+
+    IEnumerator SpawnIdleThenPatrol()
+    {
+        // 소환 직후 버벅임/튀는 현상 방지용 잠깐 멈춤
+        animator.SetBool("isRun", false);
+        rb.velocity = new Vector2(0f, rb.velocity.y);
+
+        yield return new WaitForSeconds(0.5f);
+
+        currentState = BigEnemyState.Patrol;
+    }
+
+    void SetFacing(bool faceRight)
+    {
+        movingRight = faceRight;
+        var s = transform.localScale;
+        s.x = Mathf.Abs(s.x) * (faceRight ? 1 : -1);
+        transform.localScale = s;
+
+        // 체력바 스케일 보정 유지
+        Vector3 uiScale = healthBarOriginalScale;
+        uiScale.x = healthBarOriginalScale.x / s.x;
+        healthBarCanvas.localScale = uiScale;
     }
 
     void OnEnable()
     {
-        // 풀에서 재사용될 수도 있으니 OnEnable 권장
-        SetNewPatrolTargetRandom();
-        currentState = BigEnemyState.Patrol;
+        ResetOnSpawn();
     }
 
     void Start()
     {
         //초기화
-        player = PlayerManager.instace.playerHP.GetComponent<Transform>();
-        playerHP = PlayerManager.instace.playerHP;
+        player = PlayerManager.instance.playerHP.GetComponent<Transform>();
+        playerHP = PlayerManager.instance.playerHP;
 
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
     }
@@ -182,14 +257,6 @@ public class BigEnemyAI : MonoBehaviour
             currentState = BigEnemyState.Chase;
             return;
         }
-
-        // 여기 추가: 위 조건에 안 걸리면 순찰 유지/진입
-        //if (currentState != BigEnemyState.Patrol)
-        //{
-        //    if (Vector2.Distance(transform.position, patrolTarget) < 0.05f)
-        //        SetNewPatrolTargetRandom();   // 타깃이 너무 가까우면 새로 뽑기(옵션)
-        //    currentState = BigEnemyState.Patrol;
-        //}
     }
 
     void Idle()
@@ -201,33 +268,96 @@ public class BigEnemyAI : MonoBehaviour
     //#. 랜덤 순찰
     void Patrol()
     {
-        if (isAttacking) return; //#. 공격중엔 순찰 금지
+        if (isAttacking) return;
 
-        //#. 목표로 이동
         animator.SetBool("isRun", true);
-        transform.position = Vector2.MoveTowards(transform.position, patrolTarget, moveSpeed * Time.deltaTime);
 
-        //#. 순찰 목표에 도달하면 Idle 대기후 다시 순찰
-        if (Vector2.Distance(transform.position, patrolTarget) < 0.02f)
+        Vector2 cur = rb.position;
+        float dx = patrolTarget.x - cur.x;
+        float adx = Mathf.Abs(dx);
+
+        // 1) X 도착 판정
+        if (adx <= arriveDistance)
+        {
+            Vector2 final = ComputeGroundSnappedPosition(patrolTarget.x, cur.y);
+            rb.MovePosition(final);
+
+            animator.SetBool("isRun", false);
+            currentState = BigEnemyState.Idle;
+
+            StartCoroutine(IdleWait());
+            _blockedAccum = 0f;
+            StuckReset();
+            return;
+        }
+
+        // 2) 플립 데드존
+        if (adx > flipDeadzone)
+        {
+            bool wantRight = dx > 0f;
+            if (wantRight != movingRight) Flip();
+        }
+
+        // 3) 막힘(벽/낭떠러지) 디바운스
+        if (IsBlocked())
+        {
+            _blockedAccum += Time.fixedDeltaTime;
+            if (_blockedAccum >= blockedDebounce)
+            {
+                animator.SetBool("isRun", false);
+                currentState = BigEnemyState.Idle;
+                StartCoroutine(WaitAndTurn());
+                _blockedAccum = 0f;
+                StuckReset();
+                return;
+            }
+        }
+        else _blockedAccum = 0f;
+
+        // 4) 수평 이동 + 지면 스냅
+        float nextX = Mathf.MoveTowards(cur.x, patrolTarget.x, moveSpeed * Time.fixedDeltaTime);
+        Vector2 next = ComputeGroundSnappedPosition(nextX, cur.y);
+        rb.MovePosition(next);
+
+        // 5) 스턱 가드
+        StuckGuard();
+    }
+
+    Vector2 ComputeGroundSnappedPosition(float nextX, float curY)
+    {
+        Vector2 origin = new Vector2(nextX, curY + 0.1f);
+        var hit = Physics2D.Raycast(origin, Vector2.down, groundSnapDist, groundLayer);
+        if (hit.collider != null && rb.velocity.y <= 0.01f)
+        {
+            float targetY = hit.point.y + footOffsetY;
+            float newY = Mathf.MoveTowards(curY, targetY, groundStickSpeed * Time.fixedDeltaTime);
+            return new Vector2(nextX, newY);
+        }
+        return new Vector2(nextX, curY);
+    }
+
+    void StuckGuard()
+    {
+        stuckTimer += Time.fixedDeltaTime;
+        if (stuckTimer < stuckCheckInterval) return;
+
+        float curX = rb.position.x;
+        float progressed = Mathf.Abs(curX - lastStuckX);
+
+        if (animator.GetBool("isRun") && progressed < minProgressX)
         {
             animator.SetBool("isRun", false);
             currentState = BigEnemyState.Idle;
-            StartCoroutine(IdleWait());
-            return;
+            StartCoroutine(WaitAndTurn());
+            _blockedAccum = 0f;
         }
 
-        //#. 벽 or 낭떠러지 만나면
-        if (IsBlocked())
-        {
-            currentState = BigEnemyState.Idle;
-            StartCoroutine(WaitAndTurn()); // 대기 후 반대 방향으로 전환
-            return;
-        }
-
-
-        //#. 순찰 방향에 따라 시선 전환
-        if (patrolTarget.x > transform.position.x && !movingRight) Flip();
-        else if (patrolTarget.x < transform.position.x && movingRight) Flip();
+        StuckReset();
+    }
+    void StuckReset()
+    {
+        stuckTimer = 0f;
+        lastStuckX = rb.position.x;
     }
 
     //#. 플레이어 추격
@@ -382,7 +512,7 @@ public class BigEnemyAI : MonoBehaviour
 
         // 강타 (히트박스/카메라쉐이크 등은 이벤트에서)
         animator.SetTrigger("isSlam");
-        PlayerManager.instace.shakeCamera.OnShakeCamera(0.25f, 1f);
+        PlayerManager.instance.shakeCamera.OnShakeCamera(0.25f, 5f);
         yield return new WaitForSeconds(slamActiveTime);
     }
 
@@ -531,7 +661,7 @@ public class BigEnemyAI : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.objectPooler.GoldSpawn(transform.position, dir * force);
+            PlayerManager.instance.objectPooler.GoldSpawn(transform.position, dir * force);
         }
 
         //#. 포션 
@@ -544,7 +674,7 @@ public class BigEnemyAI : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.objectPooler.PostionSpawn(transform.position, dir * force);
+            PlayerManager.instance.objectPooler.PostionSpawn(transform.position, dir * force);
         }
     }
 

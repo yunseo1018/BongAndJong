@@ -270,8 +270,8 @@ GameObject:
   m_Component:
   - component: {fileID: 303352534164851899}
   - component: {fileID: 5157361937000343249}
-  - component: {fileID: 8094874971249424064}
   - component: {fileID: 634810401557795668}
+  - component: {fileID: 8094874971249424064}
   - component: {fileID: 2498595982487866093}
   - component: {fileID: 2859827743888492671}
   - component: {fileID: 2157657577441825875}
@@ -354,6 +354,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!50 &634810401557795668
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7326588611533827581}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!61 &8094874971249424064
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -399,33 +426,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.050458, y: 1.8707042}
   m_EdgeRadius: 0
---- !u!50 &634810401557795668
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7326588611533827581}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
 --- !u!95 &2498595982487866093
 Animator:
   serializedVersion: 5
@@ -462,11 +462,11 @@ MonoBehaviour:
   player: {fileID: 0}
   chaseRange: 8
   speed: 4
-  patrolRange: 10
+  patrolRange: 15
   groundLayer:
     serializedVersion: 2
     m_Bits: 520
-  wallCheckDistance: 1
+  wallCheckDistance: 1.5
   groundCheckDistance: 1.5
   laser: {fileID: 5212466974249231622}
   projectilePrefab: {fileID: 515928562345996150, guid: a77b1ca0d58efc341aba46a5f73d6b22, type: 3}
@@ -481,6 +481,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   laserPosition: {fileID: 1804048726284791408}
+  arriveDistance: 0.12
+  flipDeadzone: 0.05
+  blockedDebounce: 0.1
   startWidth: 0.5
   endWidth: 0.2
   knockbackPower: 0.2

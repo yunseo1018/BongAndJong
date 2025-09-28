@@ -151,7 +151,7 @@ public class PlayerInventory : MonoBehaviour
         RecalculateSynergies();
 
         // 아이템 스탯 적용
-        PlayerManager.instace.statsAgency.RecalculateAll();
+        PlayerManager.instance.AllStatsUpgrade();
         InventoryUI.instance.UpdateInventoryDisplay(items);
         return true;
     }
@@ -174,10 +174,10 @@ public class PlayerInventory : MonoBehaviour
         items[indexToReplace] = pendingItem;
 
         //#. 결제: Shop에서 판매할때만 가격 차감, 스테이지 보상 아이템은 차감 XXXXX 
-        PlayerManager.instace.totalGold -= boxID == 0 ? pendingItem.price : 0;
+        PlayerManager.instance.totalGold -= boxID == 0 ? pendingItem.price : 0;
 
         //적용 및 UI
-        PlayerManager.instace.statsAgency.RecalculateAll();
+        PlayerManager.instance.AllStatsUpgrade();
         InventoryUI.instance.UpdateInventoryDisplay(items);
 
         RecalculateSynergies();

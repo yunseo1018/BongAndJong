@@ -20,12 +20,18 @@ public class RangeEnemyHP : MonoBehaviour
     private float hideDelay = 20f;
     private float timer;
     private bool canBeHit = true;
+    private int orginLayer;
+
+    private void Awake()
+    {
+        orginLayer = gameObject.layer;
+    }
 
     void Start()
     {
         //초기화
-        addStack = PlayerManager.instace.stackHP;
-        popupPool = PlayerManager.instace.dmgPopupPooler;
+        addStack = PlayerManager.instance.stackHP;
+        popupPool = PlayerManager.instance.dmgPopupPooler;
         enemyPooler = GetComponentInParent<EnemyPooler>();
     }
 
@@ -64,6 +70,9 @@ public class RangeEnemyHP : MonoBehaviour
     //테스트 중~~!!
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.CompareTag("MagicBall"))
+            StartCoroutine(MagicBallKnockback());
+
         //#. Attack 피격당함
         if (collision.gameObject.name == "Attack" && canBeHit)
         {
@@ -71,6 +80,14 @@ public class RangeEnemyHP : MonoBehaviour
             rangeEnemyAI.ApplyKnockback(collision.transform.position);
             //StartCoroutine(HitInvulnerability());
         }
+    }
+
+    //#. 매직볼 넉백시
+    IEnumerator MagicBallKnockback()
+    {
+        gameObject.layer = LayerMask.NameToLayer("NoMagicBall");
+        yield return new WaitForSeconds(2f);
+        gameObject.layer = orginLayer;
     }
 
     //#. 보류
@@ -115,7 +132,7 @@ public class RangeEnemyHP : MonoBehaviour
     void Die()
     {
         addStack.Kill();
-        PlayerManager.instace.killCount++;
+        PlayerManager.instance.killCount++;
 
         if (rangeEnemyAI != null)
         {

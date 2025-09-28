@@ -14,8 +14,9 @@ public class ParryingSkill : MonoBehaviour
 
     [Header("# 패링")]
     public LayerMask targetLayer;
-    public float range;
+    public float range = 4f;
     public bool isParryingSuccess;
+    private float finalRange = 0f;
 
     [Header("# 패링 이펙트")]
     ParticleSystem effect;
@@ -24,6 +25,7 @@ public class ParryingSkill : MonoBehaviour
 
     private void Awake()
     {
+        finalRange = range;
         effect = GetComponentInChildren<ParticleSystem>(true);
     }
 
@@ -48,36 +50,46 @@ public class ParryingSkill : MonoBehaviour
         isParryingSuccess = true;
         raycast = Physics2D.CircleCastAll(transform.position, range, Vector2.zero, 0, targetLayer);
 
+        // 집계기에서 배율 읽기 (없으면 1)
+        var aggr = RuntimeStatsAggregator.instance;
+        float rangeMul = aggr?.stats.mul.parryRange ?? 1f;
+        float dmgMul = aggr?.stats.mul.parryDamage ?? 1f;
+
+        // 최종 범위: 베이스 × 배율
+        finalRange = range * rangeMul;
+
+        // 범위 내 타겟 찾기 (CircleCastAll 대신 OverlapCircleAll이 더 적합)
+        var hits = Physics2D.OverlapCircleAll(transform.position, finalRange, targetLayer);
+
         Vector2 myPos = transform.position;
 
         //#. 데미지 적용 및, 넉백 
-        foreach(RaycastHit2D ray in raycast)
+        foreach (var hit in hits)
         {
-            switch(ray.collider.tag)
+            // 최종 데미지: 랜덤 베이스 × 배율(치명타 없음)
+            int finalDamage = Mathf.RoundToInt(Random.Range(minDamage, maxDamage) * dmgMul);
+
+            switch (hit.tag)
             {
                 case "MeleeEnemy":
-                    MeleeEnemyAI meleeLogic = ray.collider.GetComponent<MeleeEnemyAI>();
+                    MeleeEnemyAI meleeLogic = hit.GetComponent<MeleeEnemyAI>();
                     meleeLogic.ApplyKnockback(myPos);
-                    MeleeEnemyHP meleeHP = ray.collider.GetComponent<MeleeEnemyHP>();
-
-                    tatalDamage = Random.Range(minDamage, maxDamage);
-                    meleeHP.TakeDamge((int)tatalDamage);
+                    MeleeEnemyHP meleeHP = hit.GetComponent<MeleeEnemyHP>();
+                    meleeHP.TakeDamge(finalDamage);
                     break;
                 case "RangeEnemy":
-                    RangeEnemyAI rangeLogic = ray.collider.GetComponent<RangeEnemyAI>();
+                    RangeEnemyAI rangeLogic = hit.GetComponent<RangeEnemyAI>();
                     rangeLogic.ApplyKnockback(myPos);
-                    RangeEnemyHP RangeHP = ray.collider.GetComponent<RangeEnemyHP>();
-
-                    tatalDamage = Random.Range(minDamage, maxDamage);
-                    RangeHP.TakeDamge((int)tatalDamage);
+                    RangeEnemyHP RangeHP = hit.GetComponent<RangeEnemyHP>();
+                    RangeHP.TakeDamge(finalDamage);
                     break;
                 case "BigEnemy":
-                    //RangeEnemyAI rangeLogic = ray.collider.GetComponent<RangeEnemyAI>();
-                    //rangeLogic.ApplyKnockback(myPos);
-                    BigEnemyHP bigHP = ray.collider.GetComponent<BigEnemyHP>();
-
-                    tatalDamage = Random.Range(minDamage, maxDamage);
-                    bigHP.TakeDamge((int)tatalDamage);
+                    BigEnemyHP bigHP = hit.GetComponent<BigEnemyHP>();
+                    bigHP.TakeDamge(finalDamage);
+                    break;
+                case "BossEnemy":
+                    BossEnemyHP bossHp = hit.GetComponent<BossEnemyHP>();
+                    bossHp.TakeDamge(finalDamage);
                     break;
             }
         }
@@ -88,7 +100,7 @@ public class ParryingSkill : MonoBehaviour
         effect.GetComponent<AudioSource>().Play();
 
         //#. 스택 추가
-        PlayerManager.instace.stackHP.Paring();
+        PlayerManager.instance.stackHP.Parrying();
 
         // 패링 범위 안에 있는 갯수만큼 스택 포인트 추가
         //for (int i = 0; i < raycast.Length; i++)
@@ -102,5 +114,12 @@ public class ParryingSkill : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
         isParryingSuccess = false;
+    }
+
+    // 디버그: 에디터에서 베이스 범위 확인 (런타임 배율은 반영 안됨)
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, finalRange);
     }
 }

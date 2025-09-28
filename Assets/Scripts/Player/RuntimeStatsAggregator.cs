@@ -1,171 +1,127 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
+public class RuntimeStats
+{
+    public StatMultipliers mul = new StatMultipliers();
+    public StatAdditives add = new StatAdditives();
+
+    // ---------- ì„ íƒì : ìµœì¢…ì¹˜ í—¬í¼ ----------
+    // ì›í•˜ëŠ” ê³³ì—ì„œë§Œ ì‚¬ìš©. ì•ˆ ì“°ë©´ ë¬´ì‹œí•´ë„ ë¨.
+
+    public int FinalAttack(int baseAtk) => Mathf.RoundToInt(baseAtk * mul.attackPower);
+    public float FinalMoveSpeed(float baseMove) => Mathf.Max(0.01f, baseMove * mul.moveSpeed);
+    public float FinalAttackSpeed(float baseAspd) => Mathf.Max(0.01f, baseAspd * mul.attackSpeed);
+    public int FinalSkillDamage(int baseDmg) => Mathf.RoundToInt(baseDmg * mul.skillDamage);
+    public float FinalCooldown(float baseCd) => baseCd * mul.cooldown;
+    public float FinalParryRange(float baseRange) => baseRange * mul.parryRange;
+    public int FinalParryDamage(int baseMin, int baseMax)
+        => Mathf.RoundToInt(Random.Range(baseMin, baseMax) * mul.parryDamage);
+
+    public int FinalMaxHP(int baseHP) => baseHP + add.health;        // hp ë°°ìœ¨ì„ ì“°ë ¤ë©´ ì™¸ë¶€ì—ì„œ ê³±í•´ë„ ë¨
+    public int FinalStack(int baseStack) => baseStack + add.stack;
+    public float FinalCrit(float baseCrit) => Mathf.Clamp01(baseCrit + add.crit);
+    public float FinalDefense(float baseDef) => baseDef + add.defense;
+    public float FinalKnockback(float baseKnock) => baseKnock + add.knockback;
+}
+
 public class RuntimeStatsAggregator : MonoBehaviour
 {
-    [Header("# ÂüÁ¶")]
-    public PlayerStats template;         
-    public PlayerInventory playerInventory;
-    public ShopStatUpgrade shop;
-    public PlayerHP playerHP;
-    public StackManager stackManager;
+    public static RuntimeStatsAggregator instance;
 
-    // ·±Å¸ÀÓ¿¡¼­ »ç¿ëÇÏ´Â ÃÖÁ¾ ½ºÅÈ
-    public PlayerStats runtime;
+    [Header("# ì°¸ì¡°")]
+    public PlayerInventory playerInventory;   // ì•„ì´í…œ
+    public ShopStatUpgrade shop;              // ìƒì (ë°°ìœ¨/ê°€ì‚° í—¬í¼)
 
-    [Header("ÄğÅ¸ÀÓ ÃÖ¼Ò ¹èÀ²")]
+    [Header("# ê²°ê³¼: ë°°ìœ¨ + ê°€ì‚°")]
+    public RuntimeStats stats = new RuntimeStats();
+
+    [Header("# ì¿¨íƒ€ì„ ìµœì†Œ ë°°ìœ¨(ë°”ë‹¥)")]
     [Range(0.3f, 1f)] public float cooldownMin = 0.6f;
 
-    void Awake()
+
+    void Awake() 
     {
-        // ÅÛÇÃ¸´À» º¹Á¦ÇØ¼­ ·±Å¸ÀÓ Àü¿ë ÀÎ½ºÅÏ½º »ı¼º
-        runtime = Instantiate(template);
+        if (instance == null)
+            instance = this;
+        else
+            Destroy(gameObject);
     }
 
     public void RecalculateAll()
     {
-        if (runtime == null) runtime = Instantiate(template);
+        stats.mul.Reset();
+        stats.add.Reset();
 
-        // 1) »óÁ¡ ¾÷±×·¹ÀÌµå -> º£ÀÌ½º ¼¼ÆÃ
-        ApplyShopBase();
+        ApplyShop();     // ìƒì  íš¨ê³¼ ë°˜ì˜(ë°°ìœ¨/ê°€ì‚°)
+        ApplyItems();    // ì•„ì´í…œ íš¨ê³¼ ë°˜ì˜(ë°°ìœ¨/ê°€ì‚°)
+        ApplySynergy();  // ì‹œë„ˆì§€ íš¨ê³¼ ë°˜ì˜(ë°°ìœ¨/ê°€ì‚° í•„ìš” ì‹œ)
+    }
 
-        // 2) ¾ÆÀÌÅÛ ¸ğµğÆÄÀÌ¾î ´©Àû (°¡°¨/¹èÀ²)
+    // ìƒì 
+    void ApplyShop()
+    {
+        // ë°°ìœ¨(Ã—)
+        stats.mul.attackPower *= shop.GetAttackMulFromLevels(shop.attackLevel); 
+        stats.mul.moveSpeed *= shop.GetSpeedMulFromLevels(shop.speedLevel);
+
+        // ê°€ì‚°(+)
+        stats.add.health += shop.GetHealthAddFromLevels(shop.healthLevel);
+        stats.add.stack += shop.GetStackAddFromLevels(shop.stackLevel);
+
+        // ìƒì ì´ ê³µì†/ì¿¨ê°/ìŠ¤í‚¬ë€/ë°©ì–´/ì¹˜í™• ë“±ì„ ì£¼ë©´ ì—¬ê¸°ì— ì¶”ê°€
+        // stats.mul.attackSpeed *= ...
+        // stats.mul.cooldown = Mathf.Max(cooldownMin, stats.mul.cooldown * (1f - ê°ì†Œìœ¨));
+        // stats.add.defense += ...
+        // stats.add.crit    += ...
+    }
+
+    // ì•„ì´í…œ
+    void ApplyItems()
+    {
         var items = playerInventory != null ? playerInventory.items : null;
-        ApplyItemModifiers(items);
-
-        // 3) ½Ã³ÊÁö º¸³Ê½º Àû¿ë (ÀÎº¥Åä¸®¿¡¼­ ±ÔÄ¢ °è»ê)
-        ApplySynergyBonuses();
-
-        // 4) ½ÇÁ¦ ½Ã½ºÅÛ¿¡ ¹İ¿µ (HP/½ºÅÃ µî)
-        ApplyToSystems();
-    }
-
-    // ================= Internals =================
-
-    // »óÁ¡ ·¹º§À» ±â¹İÀ¸·Î º£ÀÌ½º ½ºÅÈ °»½Å
-    void ApplyShopBase()
-    {
-        // ±âº» ´É·ÂÄ¡(»óÁ¡ Áõ°¡Ä¡) - ÅÛÇÃ¸´°ªÀÌ ¾Æ´Ï¶ó shop °ªÀ» »ç¿ë
-        runtime.health = shop.baseHealth + shop.healthIncrement[shop.healthLevel - 1];
-        runtime.stackLimit = shop.baseStack + shop.stackIncrement[shop.stackLevel - 1];
-        runtime.attackPower = Mathf.RoundToInt(shop.baseAttack * Mathf.Pow(1f + shop.attackIncrement, shop.attackLevel - 1));
-        runtime.moveSpeed = shop.baseSpeed * Mathf.Pow(1f + shop.speedIncrement, shop.speedLevel - 1);
-
-        // ÅÛÇÃ¸´¿¡¼­ °¡Á®¿À´Â ±âº»Ä¡(»óÁ¡¿¡¼­ °ü¸® ¾È ÇÏ´Â Ç×¸ñ)
-        runtime.attackSpeed = template.attackSpeed;
-        runtime.critChance = template.critChance;
-        runtime.defense = template.defense;
-        runtime.parryingRange = template.parryingRange;
-        runtime.parryingDamage = template.parryingDamage; // ¿©±â¼± ¡°±âº»°ª ¶Ç´Â ¹èÀ² ÀúÀå¿ë¡±À¸·Î »ç¿ë
-        runtime.knockbackPower = template.knockbackPower;
-        runtime.synergyDamage = template.synergyDamage;  // ½ºÅ³ µ¥¹ÌÁö ¹èÀ² ÀúÀå¿ë
-        runtime.coolTime = template.coolTime;       // Äğ°¨ ¹èÀ² ÀúÀå¿ë(ÀÌÈÄ ¾ÆÀÌÅÛ/½Ã³ÊÁö·Î ¼öÁ¤)
-    }
-
-    // ¾ÆÀÌÅÛ °¡»ê/¹èÀ² ´©Àû
-    void ApplyItemModifiers(List<ItemData> items)
-    {
         if (items == null) return;
-
-        // ¹èÀ²
-        float atkMul = 1f, moveMul = 1f, aspdMul = 1f, cdMul = 1f, skillMul = 1f;
-        float parryRangeMul = 1f, parryDmgMul = 1f;
-
-        // °¡»ê
-        int hpAdd = 0, stackAdd = 0;
-        float defAdd = 0f, critAdd = 0f, knockAdd = 0f;
 
         foreach (var it in items)
         {
-            if (it == null || it.stat == null) continue;
+            if (it?.stat == null) continue;
             var s = it.stat;
 
-            // Flat
-            hpAdd += s.increaseHealth;
-            stackAdd += s.increaseStack;
-            defAdd += s.defense;
-            knockAdd += s.knockbackPower;
+            // ë°°ìœ¨(X)
+            stats.mul.attackPower *= (1f + s.attackDamage);
+            stats.mul.moveSpeed *= (1f + s.moveSpeed);
+            stats.mul.attackSpeed *= (1f + s.attackSpeed);
+            stats.mul.skillDamage *= (1f + s.synergyDamage);
+            stats.mul.parryRange *= (1f + s.paryyingRange);
+            stats.mul.parryDamage *= (1f + s.paryyingDamage);
+            stats.mul.cooldown = Mathf.Max(cooldownMin, stats.mul.cooldown * (1f - Mathf.Clamp01(s.coolTime)));
+            stats.mul.goldPer *= (1f + Mathf.Clamp(s.goldPer, 0f, 10f));
 
-            // Mul (0 ~ 1 ¹üÀ§¶ó °¡Á¤. ÇÊ¿ä½Ã Clamp)
-            atkMul *= (1f + s.attackDamage);
-            moveMul *= (1f + s.moveSpeed);
-            aspdMul *= (1f + s.attackSpeed);
-            cdMul *= (1f - Mathf.Clamp01(s.coolTime));       // ¡Ú °¨¼ÒÀ² ´©Àû
-            skillMul *= (1f + s.synergyDamage);
-            parryRangeMul *= (1f + s.paryyingRange);                 // ÆĞ¸µ ¹üÀ§
-            parryDmgMul *= (1f + s.paryyingDamage);                //   ÆĞ¸µ µ¥¹ÌÁö
-
-            // Crit: ÆÛ¼¾Æ®Æ÷ÀÎÆ® ´©Àû (0 ~ 1)
-            critAdd += s.critChance;
+            // ê°€ì‚°(+)
+            stats.add.health += s.increaseHealth;
+            stats.add.stack += s.increaseStack;
+            stats.add.defense += s.defense;
+            stats.add.crit = Mathf.Clamp01(stats.add.crit + s.critChance);
+            stats.add.knockback += s.knockbackPower;
         }
-
-        // ¹İ¿µ
-        runtime.health += hpAdd;
-        runtime.stackLimit += stackAdd;
-        runtime.defense += defAdd;
-        runtime.knockbackPower += knockAdd;
-        runtime.critChance = Mathf.Clamp01(runtime.critChance + critAdd);
-        runtime.attackPower = Mathf.RoundToInt(runtime.attackPower * atkMul);
-
-        // Mul ¹İ¿µ
-        runtime.moveSpeed = Mathf.Max(0.01f, runtime.moveSpeed * moveMul);
-        runtime.attackSpeed = Mathf.Max(0.01f, runtime.attackSpeed * aspdMul);
-
-        // ¹èÀ² °è¿­ ÀÏ°ı ¹İ¿µ
-        runtime.synergyDamage *= skillMul;                       // ½ºÅ³ µ¥¹ÌÁö ¹èÀ²
-        runtime.parryingRange *= parryRangeMul;                  // ÆĞ¸µ ¹üÀ§ ¹èÀ²
-        runtime.parryingDamage *= parryDmgMul;                    // ÆĞ¸µ µ¥¹ÌÁö ¹èÀ²
-        runtime.coolTime = Mathf.Max(cooldownMin, cdMul);  // Äğ´Ù¿î ¹èÀ²(ÃÖ¼Ò ¹Ù´Ú)
-
-        // °ø°İ¼Óµµ(¾Ö´Ï/½Ã½ºÅÛ ÂÊ¿¡¼­ ÇØ¼®)
-        // ÇÊ¿ä ½Ã runtime¿¡ attackSpeedMul ÇÊµå¸¦ Ãß°¡ÇØ ³Ñ±â¼¼¿ä.
-        // ¿¹: runtime.attackSpeedMul = aspdMul;
     }
 
-    // ÀÎº¥Åä¸® ±âÁØ ½Ã³ÊÁö È¿°ú Àû¿ë
-    void ApplySynergyBonuses()
+    // ì‹œë„ˆì§€
+    void ApplySynergy()
     {
         if (playerInventory == null) return;
-
         var syn = playerInventory.CalculateSynergyBonuses();
 
-        // ¹°¸® °ø°İ·Â ¹èÀ²
-        runtime.attackPower = Mathf.RoundToInt(runtime.attackPower * syn.physAtkMul);
+        // ë°°ìœ¨(X)
+        stats.mul.attackPower *= syn.physAtkMul;
+        stats.mul.skillDamage *= syn.skillDmgMul;
+        stats.mul.parryDamage *= syn.parryDmgMul;
 
-        // Ã¼·Â ¹èÀ²
-        runtime.health = Mathf.RoundToInt(runtime.health * syn.hpMul);
-
-        // Ä¡È® °¡»ê
-        runtime.critChance = Mathf.Clamp01(runtime.critChance + syn.critAdd);
-
-        // ½ºÅ³/ÆĞ¸µ ¹èÀ² (½Ã½ºÅÛ¿¡¼­ ÀÌ °ªµéÀ» °öÇØ »ç¿ë)
-        runtime.synergyDamage *= syn.skillDmgMul;
-        runtime.parryingDamage *= syn.parryDmgMul;
+        // ê°€ì‚°(+) â€” ê·œì¹™ ìˆìœ¼ë©´ ì¶”ê°€
+        // stats.add.crit += syn.critAdd; // (ì‹œë„ˆì§€ê°€ ì¹˜í™•ì„ í¼ì„¼íŠ¸í¬ì¸íŠ¸ë¡œ ì¤€ë‹¤ë©´)
+        // HP ë°°ìœ¨ì„ ì“°ê³  ì‹¶ë‹¤ë©´, ìµœì¢… ì ìš© ì‹œì ì— (baseHP + add.health) * hpMul í˜•íƒœë¡œ ì²˜ë¦¬ ê¶Œì¥
     }
 
-    // ½ÇÁ¦ °ÔÀÓ ½Ã½ºÅÛ¿¡ °ª ¹İ¿µ
-    void ApplyToSystems()
-    {
-        if (playerHP != null)
-        {
-            int diff = runtime.health - playerHP.maxHealth;
-            if (diff > 0) playerHP.IncreaseMaxHealth(diff);
-            else if (diff < 0) playerHP.DecreaseMaxHealth(-diff);
-        }
-
-        if (stackManager != null)
-        {
-            stackManager.maxStackHP = runtime.stackLimit;
-        }
-
-
-        // ÀÌµ¿¼Óµµ/°ø°İ·Â µîÀº °¢ ½Ã½ºÅÛ¿¡¼­ runtime °ªÀ» ÂüÁ¶ÇÏµµ·Ï ¿¬°áÇØµÎ¼¼¿ä.
-        // ¿¹) player.movementSpeed = runtime.moveSpeed;
-        //     combat.attackPower   = runtime.attackPower;
-        //     skillSystem.cooldownMul = runtime.coolTime;
-        //     skillSystem.skillDmgMul = runtime.synergyDamage;
-        //     parrySystem.damageMul   = runtime.parryingDamage;
-    }
 }
-

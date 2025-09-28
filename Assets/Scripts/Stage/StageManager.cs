@@ -2,7 +2,6 @@ using Cinemachine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class StageManager : MonoBehaviour
@@ -65,7 +64,7 @@ public class StageManager : MonoBehaviour
         doorKind = doorIndex;
 
         //#. 플레이어 킬 수 초기화
-        PlayerManager.instace.killCount = 0;
+        PlayerManager.instance.killCount = 0;
 
         //#. 로비
         if (stageIndex < 0)

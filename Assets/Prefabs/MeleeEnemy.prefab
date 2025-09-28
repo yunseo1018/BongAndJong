@@ -204,9 +204,9 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &3729133169953762222
 BoxCollider2D:
@@ -269,15 +269,18 @@ MonoBehaviour:
   chaseRange: 8
   attackRange: 2
   speed: 2.5
-  patrolRange: 10
+  patrolRange: 15
   groundLayer:
     serializedVersion: 2
     m_Bits: 520
-  wallCheckDistance: 1
+  wallCheckDistance: 1.5
   groundCheckDistance: 1.5
   attackPrepTime: 0.5
   attackSlashTime: 0.5
   attackMoveDistance: 1
+  arriveDistance: 0.12
+  flipDeadzone: 0.05
+  blockedDebounce: 0.1
   knockbackPower: 0.5
   knockbackTime: 0.7
   goldPrefab: {fileID: 1801450806037082462, guid: 9ec381856bd912a42929e2324a6c5031, type: 3}
@@ -285,6 +288,7 @@ MonoBehaviour:
   tossForceMax: 5
   playerHP: {fileID: 0}
   healthBarCanvas: {fileID: 7753926991937759268}
+  isMagicBall: 0
 --- !u!114 &7635936164446546166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,7 +311,7 @@ MonoBehaviour:
   enemyDestroy: {fileID: 1096390392894698366, guid: ddd2c2641be3e9549b744682fecd4b8f, type: 3}
   isAttack: 0
   minAttackDamage: 5
-  maxAttackDamage: 11
+  maxAttackDamage: 10
 --- !u!1 &8337313258454211373
 GameObject:
   m_ObjectHideFlags: 0

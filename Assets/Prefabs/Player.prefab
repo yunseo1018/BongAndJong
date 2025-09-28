@@ -89,7 +89,7 @@ Transform:
   m_GameObject: {fileID: 2245352300112737415}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.102, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -151,6 +151,7 @@ MonoBehaviour:
   magical: {fileID: 0}
   amulet: {fileID: 0}
   Gangta: {fileID: 1436846950953122938}
+  isGangta: 0
   gangtaDuration: 3
   skillMagicPos: {fileID: 58006442716370823}
   skillAmuletPos:
@@ -219,7 +220,7 @@ Transform:
   m_GameObject: {fileID: 4094472235447091548}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.102, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -561,7 +562,7 @@ Transform:
   m_GameObject: {fileID: 5856604794588677089}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.074, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -775,11 +776,11 @@ MonoBehaviour:
   playerSkill: {fileID: 0}
   parryingLogic: {fileID: 0}
   spriteRenderer: {fileID: 0}
-  stats: {fileID: 11400000, guid: 3248379f26f45a945924a38bcd881ae4, type: 2}
   speed: 5
   jumpPower: 12.5
+  jumpCount: 0
   fallMultiplier: 2.5
-  dropFallMultiplier: 2.2
+  dropFallMultiplier: 2.5
   maxFallSpeed: -10
   groundCheckBlockTime: 0.2
   groundCheckDistance: 0.1
@@ -967,7 +968,7 @@ Transform:
   m_GameObject: {fileID: 6387874675557900150}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.856, y: 0.051, z: 0}
+  m_LocalPosition: {x: 0.856, y: 0.119, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

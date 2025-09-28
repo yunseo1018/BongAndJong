@@ -62,7 +62,7 @@ public class RandomItemShop : MonoBehaviour
     //#. 재입고
     void ItemChange()
     {
-        int myGold = PlayerManager.instace.totalGold;
+        int myGold = PlayerManager.instance.totalGold;
 
         //#. 교체
         if (myGold >= price)
@@ -71,7 +71,7 @@ public class RandomItemShop : MonoBehaviour
 
             //#. 가격차감, 가격인상, 사운드
             SoundManager.instance.SoundPlayer(SoundType.Gold);
-            PlayerManager.instace.totalGold -= price;
+            PlayerManager.instance.totalGold -= price;
 
             //#. NPC Update
             NPC.npc.ShowPrompt($"재입고(${price})", transform.position + npcPos, new Vector2(0, 0));

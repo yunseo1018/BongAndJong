@@ -44,7 +44,7 @@ public class FadeController : MonoBehaviour
         }
 
         // ¾À ÀüÈ¯
-        PlayerManager.instace.PlayerStop();
+        PlayerManager.instance.PlayerStop();
         stageManager.NextStage(doorIndex);
         yield return new WaitForSeconds(sceneChangeTime);
         StartCoroutine(FadeIn());
@@ -72,7 +72,7 @@ public class FadeController : MonoBehaviour
         c.a = endAlpha;
         fadeImage.color = c;
 
-        PlayerManager.instace.PlayerSpawn();
+        PlayerManager.instance.PlayerSpawn();
         stageManager.EnemySpawn();
     }
 

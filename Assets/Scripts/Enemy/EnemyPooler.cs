@@ -69,7 +69,13 @@ public class EnemyPooler : MonoBehaviour
     //#. Melee ½ºÆù ÀÌÆåÆ®
     public void SpawnMelee(Transform transform)
     {
-        GameObject meleeSpawn = spawnMeleePool.Dequeue();
+        GameObject meleeSpawn;
+
+        if (spawnMeleePool.Count > 0)
+            meleeSpawn = spawnMeleePool.Dequeue();
+        else
+            meleeSpawn = Instantiate(spawnMelee, gameObject.transform);
+
         meleeSpawn.SetActive(true);
         meleeSpawn.transform.position = transform.position;
 
@@ -81,7 +87,13 @@ public class EnemyPooler : MonoBehaviour
     //#. Range ½ºÆù ÀÌÆåÆ®
     public void SpawnRange(Transform transform)
     {
-        GameObject rangeSpawn = spawnRangePool.Dequeue();
+        GameObject rangeSpawn;
+
+        if (spawnRangePool.Count > 0)
+            rangeSpawn = spawnRangePool.Dequeue();
+        else
+            rangeSpawn = Instantiate(spawnRange, gameObject.transform);
+
         rangeSpawn.SetActive(true);
         rangeSpawn.transform.position = transform.position;
 
@@ -93,7 +105,13 @@ public class EnemyPooler : MonoBehaviour
     //#. Big ½ºÆù ÀÌÆåÆ®
     public void SpawnBig(Transform transform)
     {
-        GameObject bigSpawn = spawnBigPool.Dequeue();
+        GameObject bigSpawn;
+
+        if (spawnBigPool.Count > 0)
+            bigSpawn = spawnBigPool.Dequeue();
+        else
+            bigSpawn = Instantiate(spawnBig, gameObject.transform);
+
         bigSpawn.SetActive(true);
         bigSpawn.transform.position = transform.position;
 

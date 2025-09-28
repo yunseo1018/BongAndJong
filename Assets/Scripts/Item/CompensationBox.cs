@@ -16,6 +16,7 @@ public class CompensationBox : MonoBehaviour
     public Vector3 showPos;
     public bool isOpen = false;
     public bool isUse = false;
+    int curStageKill = 0;
 
     [Header("# Gold")]
     public ObjectPooler goldPooler;
@@ -47,7 +48,17 @@ public class CompensationBox : MonoBehaviour
     void Update()
     {
         //#. 해당 스테이지 킬 수 만족하면 보상 rock 해제
-        if (PlayerManager.instace.killCount >= stageManager.goldStage[stageManager.stageIndex].curStageKill)
+        if (stageManager.stageIndex >= 7)
+        {
+            curStageKill = stageManager.goldStage[stageManager.stageIndex].curStageKill
+                         + stageManager.goldStage[stageManager.stageIndex].bigSpawner.Count;
+        }
+        else
+        {
+            curStageKill = stageManager.goldStage[stageManager.stageIndex].curStageKill;
+        }
+
+        if (PlayerManager.instance.killCount >= curStageKill)
         {
             coll.enabled = true;
             gameObject.GetComponent<SpriteRenderer>().color = Color.white;
@@ -114,7 +125,7 @@ public class CompensationBox : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.objectPooler.GoldSpawn(transform.position, dir * force);
+            PlayerManager.instance.objectPooler.GoldSpawn(transform.position, dir * force);
         }
     }
 
@@ -144,7 +155,7 @@ public class CompensationBox : MonoBehaviour
 
             // 3. 해당 오브젝트에 ItemData 적용
             Item item = itemObj.GetComponent<Item>();
-            PlayerManager.instace.playerInventory.GetBoxItem(item); // 임시 저장
+            PlayerManager.instance.playerInventory.GetBoxItem(item); // 임시 저장
             item.itemData = dropList[i];
             item.itemIndex = i;
 

@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 7086923453281386786}
   - component: {fileID: 2139370038924309465}
   - component: {fileID: 125311672547918473}
-  m_Layer: 12
+  m_Layer: 21
   m_Name: MagicalBall
-  m_TagString: Untagged
+  m_TagString: MagicBall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

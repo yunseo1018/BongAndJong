@@ -6,10 +6,9 @@ using System.Collections.Generic;
 
 public class PlayerManager : MonoBehaviour
 {
-    public static PlayerManager instace;
+    public static PlayerManager instance;
 
     [Header("# Scripts")]
-    public PlayerStats playerStats;
     public Player player;
     public PlayerHP playerHP;
     public StackManager stackHP;
@@ -43,7 +42,7 @@ public class PlayerManager : MonoBehaviour
 
     void Awake()
     {
-        if(instace == null) instace = this;
+        if(instance == null) instance = this;
         else Destroy(gameObject);
     }
 
@@ -79,22 +78,25 @@ public class PlayerManager : MonoBehaviour
         totalGold += goldValue;
         goldText.text = totalGold.ToString() ;
     }
-    
+
 
     //#. 전체 UI 업데이트
     public void UpdateAllUI()
     {
-        // 체력바
-        hpBar.maxValue = playerHP.maxHealth;
-        hpBar.value = playerHP.currentHealth;
-        hpText.text = $"{playerHP.currentHealth} / {playerHP.maxHealth}";
+        if (playerHP != null)
+        {
+            hpBar.maxValue = playerHP.maxHealth;
+            hpBar.value = playerHP.currentHealth;
+            hpText.text = $"{playerHP.currentHealth} / {playerHP.maxHealth}";
+        }
 
-        // 스텍바
-        stackHpBar.maxValue = stackHP.maxStackHP;
-        stackHpBar.value = stackHP.currentStackHP;
-        stackHpText.text = $"{stackHP.currentStackHP} / {stackHP.maxStackHP}";
+        if (stackHP != null)
+        {
+            stackHpBar.maxValue = stackHP.maxStackHP;
+            stackHpBar.value = stackHP.currentStackHP;
+            stackHpText.text = $"{stackHP.currentStackHP} / {stackHP.maxStackHP}";
+        }
 
-        // 골드 텍스트
         goldText.text = totalGold.ToString();
     }
 
@@ -170,6 +172,15 @@ public class PlayerManager : MonoBehaviour
     {
         yield return new WaitForSeconds(3f);
         SceneManager.LoadScene(0);
+    }
+
+    //#.모든 스탯 업그레이드
+    public void AllStatsUpgrade()
+    {
+        RuntimeStatsAggregator.instance.RecalculateAll();
+        playerHP.RecalculateAndApplyMaxHealth(true);
+        stackHP.RecalculateAndApplyMaxStack();
+        UpdateAllUI();
     }
 
 }

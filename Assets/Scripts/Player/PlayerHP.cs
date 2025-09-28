@@ -23,104 +23,121 @@ public class PlayerHP : MonoBehaviour
 
     void Start()
     {
-        maxHealth = baseMaxHealth;
+        // 최초 집계 및 적용
+        RecalculateAndApplyMaxHealth();   // max = base + add.health
         currentHealth = maxHealth;
-        PlayerManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instance.UpdatePlayerHpUI();
+        RuntimeStatsAggregator.instance.RecalculateAll();
     }
 
-    //#. 데미지 처리
-    public void TakeDamge(int damge)
+    /// <summary>
+    /// 집계기의 가산분(stats.add.health)을 베이스에 더해 MaxHP를 ‘절대 세팅’으로 갱신
+    /// </summary>
+    public void RecalculateAndApplyMaxHealth(bool keepCurrentRatio = false)
     {
-        // 죽음, 패링 성공시 데미지 취소
-        if(isDead || parryingLogic.isParryingSuccess) return;
+        int addHP = RuntimeStatsAggregator.instance.stats.add.health;
+        int newMax = Mathf.Max(1, baseMaxHealth + addHP);
 
-        // 방어력 누적 계산
-        float defense = 0f;
-        foreach (var item in PlayerManager.instace.playerInventory.items)
+        if (keepCurrentRatio && maxHealth > 0)
         {
-            if (item.stat != null)
-                defense += item.stat.defense;
+            float ratio = (float)currentHealth / maxHealth;
+            maxHealth = newMax;
+            currentHealth = Mathf.Clamp(Mathf.RoundToInt(newMax * ratio), 0, maxHealth);
+        }
+        else
+        {
+            int delta = newMax - maxHealth;
+            maxHealth = newMax;
+            currentHealth = Mathf.Clamp(currentHealth + delta, 0, maxHealth);
         }
 
-        // 데미지 계산
-        float finalDamage = damge * (1f - defense);
-        int intDamage = Mathf.RoundToInt(finalDamage);
-
-        // 데미지 적용
-        currentHealth -= intDamage;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-
-        PlayerManager.instace.UpdatePlayerHpUI();
-        ShowDamageText_OnPlayer(intDamage, Color.red);
-
-        if (currentHealth <= 0 )
-        {
-            Die();
-        }
+        PlayerManager.instance.UpdatePlayerHpUI();
     }
 
-    //#. 회복 처리
+    /// <summary>
+    /// 외부에서 업그레이드/아이템 변경 직후 호출하면 즉시 반영됨
+    /// </summary>
+    public void ApplyRuntimeUpgrades(bool keepCurrentRatio = false)
+    {
+        RuntimeStatsAggregator.instance.RecalculateAll();
+        RecalculateAndApplyMaxHealth(keepCurrentRatio);
+    }
+
+    public void TakeDamge(int damage)
+    {
+        if (isDead || (parryingLogic != null && parryingLogic.isParryingSuccess)) return;
+
+        // 방어력(가산) : 아이템 직접 합 + 집계기 가산 둘 다 포함 가능
+        float additiveDefense = 0f;
+
+        // 기존 아이템 루프 유지 (원하면 제거하고 aggr만 써도 됨)
+        var inv = PlayerManager.instance.playerInventory;
+        if (inv?.items != null)
+        {
+            for (int i = 0; i < inv.items.Count; i++)
+            {
+                var it = inv.items[i];
+                if (it?.stat != null) additiveDefense += it.stat.defense;
+            }
+        }
+
+        additiveDefense += RuntimeStatsAggregator.instance.stats.add.defense;
+
+        float defense = Mathf.Clamp01(additiveDefense);   // 0~1
+        int final = Mathf.RoundToInt(damage * (1f - defense));
+
+        currentHealth = Mathf.Clamp(currentHealth - final, 0, maxHealth);
+        PlayerManager.instance.UpdatePlayerHpUI();
+        ShowDamageText_OnPlayer(final, Color.red);
+
+        if (currentHealth <= 0) Die();
+    }
+
     public void Heal(int amount)
     {
-        if (isDead) return;
+        if (isDead || amount <= 0) return;
 
-        currentHealth += amount;
+        int before = currentHealth;
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
 
-        //#. 체력만큼만 회복
-        if (currentHealth > 100 )
-        {
-            amount -= currentHealth % maxHealth;
-        }
+        int effective = currentHealth - before;
+        PlayerManager.instance.UpdatePlayerHpUI();
 
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        PlayerManager.instace.UpdatePlayerHpUI();
-
-        //#. 풀 체력이였을 때, Return
-        if(amount <= 0 ) { return; }
-
-        //#. 데미지 팝업 및 이펙트
-        healEffct.Play();
-        ShowDamageText_OnPlayer(amount, Color.green);
+        if (effective <= 0) return;
+        if (healEffct) healEffct.Play();
+        ShowDamageText_OnPlayer(effective, Color.green);
     }
 
-    //#. 최대 체력 증가
+    // 아래 둘은 특수 상황(직접 증감해야 할 때)만 사용 권장
     public void IncreaseMaxHealth(int amount)
     {
         if (isDead) return;
-
         maxHealth += amount;
-        currentHealth += amount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        PlayerManager.instace.UpdatePlayerHpUI();
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+        PlayerManager.instance.UpdatePlayerHpUI();
     }
 
-    //#. 최대 체력 감소
     public void DecreaseMaxHealth(int amount)
     {
         if (isDead) return;
-
-        maxHealth -= amount;
-        currentHealth -= amount;
-        maxHealth = Mathf.Max(1, maxHealth);
+        maxHealth = Mathf.Max(1, maxHealth - amount);
         currentHealth = Mathf.Min(currentHealth, maxHealth);
-        PlayerManager.instace.UpdatePlayerHpUI();
+        PlayerManager.instance.UpdatePlayerHpUI();
     }
-    
-    //#. 사망
+
     void Die()
     {
         isDead = true;
         Time.timeScale = 0f;
-        PlayerManager.instace.shakeCamera.OnShakeCamera(0.25f, 1f);
-        PlayerManager.instace.Replay();
+        PlayerManager.instance.shakeCamera.OnShakeCamera(0.25f, 8f);
+        PlayerManager.instance.Replay();
     }
 
-    //#.플레이어 데미지 팝업
-    void ShowDamageText_OnPlayer(int damge, Color color)
+    void ShowDamageText_OnPlayer(int damage, Color color)
     {
         GameObject popup = damgePool.GetPopup();
         Vector3 spawnPos = transform.position + new Vector3(0, 1.5f, 0);
         DamgePopup popupScript = popup.GetComponent<DamgePopup>();
-        popupScript.Setup(damge, spawnPos, damgePool, color);
+        popupScript.Setup(damage, spawnPos, damgePool, color);
     }
 }

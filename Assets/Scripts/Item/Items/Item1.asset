@@ -21,12 +21,15 @@ MonoBehaviour:
   price: 250
   synergyTypes: 03000000
   stat:
-    attackPower: 0.2
+    attackDamage: 0.3
+    attackSpeed: 0.5
     critChance: 0
-    attackSpeed: 0
     moveSpeed: 0
-    skillDamage: 0
+    synergyDamage: 0
     coolTime: 0
-    increaseHealth: 0
     defense: 0
-    increaseStack: 0
+    paryyingRange: 0
+    paryyingDamage: 0
+    knockbackPower: 0.7
+    increaseHealth: 20
+    increaseStack: 20

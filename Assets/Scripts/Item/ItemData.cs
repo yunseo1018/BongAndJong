@@ -19,6 +19,7 @@ public class ItemStat
     [Range(0f, 1f)] public float paryyingRange;  //패링 범위
     [Range(0f, 1f)] public float paryyingDamage; //패링 데미지
     [Range(0f, 1f)] public float knockbackPower; //넉백 파워
+    [Range(0f, 1f)] public float goldPer; //넉백 파워
     public int increaseHealth; //체력 증가 
     public int increaseStack;  //스택 증가
 }

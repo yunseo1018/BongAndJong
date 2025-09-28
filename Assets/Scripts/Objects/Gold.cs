@@ -22,7 +22,7 @@ public class Gold : MonoBehaviour
     void OnEnable()
     {
         StartCoroutine(DelayCollider());
-        Invoke(nameof(GetGold), 5f);
+        Invoke(nameof(GetGold), 10f);
     }
 
     void OnDisable()
@@ -43,7 +43,7 @@ public class Gold : MonoBehaviour
     {
         rigid = GetComponent<Rigidbody2D>();
         colls = GetComponentsInChildren<Collider2D>(true);
-        player = PlayerManager.instace.player.gameObject.transform;
+        player = PlayerManager.instance.player.gameObject.transform;
 
         foreach (Collider2D coll in colls)
             coll.enabled = false;
@@ -60,7 +60,7 @@ public class Gold : MonoBehaviour
 
         //#. 랜덤 골드 생성 
         GiveGold();
-        PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
+        PlayerManager.instance.objectPooler.GoldReturnToPool(gameObject);
     }
 
     //#. 플레이어랑 거리가 멀어졌을때. 할지 시간으로 할지 고민중
@@ -78,7 +78,7 @@ public class Gold : MonoBehaviour
         {
             //#. 랜덤 골드 생성 
             GiveGold();
-            PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
+            PlayerManager.instance.objectPooler.GoldReturnToPool(gameObject);
         }
     }
 
@@ -87,7 +87,14 @@ public class Gold : MonoBehaviour
     void GiveGold()
     {
         int goldValue = Random.Range(goldMinValue, goldMaxValue);
-        PlayerManager.instace.UpdateGlodUI(goldValue);
+
+        // 집계기에서 골드 배율 가져오기
+        float goldMul = RuntimeStatsAggregator.instance?.stats.mul.goldPer ?? 1f;
+
+        // 최종 계산
+        int finalGold = Mathf.RoundToInt(goldValue * goldMul);
+
+        PlayerManager.instance.UpdateGlodUI(finalGold);
     }
 
     //#. 골드 수거
@@ -95,7 +102,7 @@ public class Gold : MonoBehaviour
     {
         if (gameObject.activeSelf)
         {
-            PlayerManager.instace.objectPooler.GoldReturnToPool(gameObject);
+            PlayerManager.instance.objectPooler.GoldReturnToPool(gameObject);
             SoundManager.instance.SoundPlayer(SoundType.Gold);
             GiveGold();
         }

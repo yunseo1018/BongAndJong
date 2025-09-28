@@ -7,6 +7,7 @@ public class DoorTrigger : MonoBehaviour
     public StageManager stageManager;
     public CompensationBox compensationBox;
     public Gold gold;
+    public Postion postion;
 
     [Header("# 팝업 띄울 오프셋")]
     public Vector3 worldOffset = new Vector3(0, -2f, 0);
@@ -44,20 +45,23 @@ public class DoorTrigger : MonoBehaviour
         if (isPlayerIn && !isTransitioning && Input.GetKeyDown(KeyCode.F))
         {
             //#. 아이템을 안먹고 스테이지 이동하면 자동으로 돈으로 Exchange
-            if (PlayerManager.instace.playerInventory.boxItem.Count > 0)
+            if (PlayerManager.instance.playerInventory.boxItem.Count > 0)
             {
                 for(int i = 0; i < 3; i++)
                 {
-                    Destroy(PlayerManager.instace.playerInventory.boxItem[i].gameObject);
+                    Destroy(PlayerManager.instance.playerInventory.boxItem[i].gameObject);
                 }
 
                 //#. 초기화
-                PlayerManager.instace.playerInventory.boxItem.Clear();
+                PlayerManager.instance.playerInventory.boxItem.Clear();
 
                 //#. 화폐교환
-                PlayerManager.instace.totalGold += 500;
+                PlayerManager.instance.totalGold += 500;
             }
+
+            //#. 수거
             gold.GetGold();
+            postion.GetPostion();
 
             //#. 스테이지 관련
             isTransitioning = true;

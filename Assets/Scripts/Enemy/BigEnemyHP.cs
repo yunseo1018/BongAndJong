@@ -22,11 +22,17 @@ public class BigEnemyHP : MonoBehaviour
     [SerializeField] private int maxAttackDamage = 20;
     private float hideDelay = 20f;
     private float timer;
+    private int originalLayer;
+
+    void Awake()
+    {
+        originalLayer = gameObject.layer;
+    }
 
     void Start()
     {
-        addStack = PlayerManager.instace.stackHP;
-        popupPool = PlayerManager.instace.dmgPopupPooler;
+        addStack = PlayerManager.instance.stackHP;
+        popupPool = PlayerManager.instance.dmgPopupPooler;
         enemyPooler = GetComponentInParent<EnemyPooler>();
     }
 
@@ -41,6 +47,8 @@ public class BigEnemyHP : MonoBehaviour
         currentHealth = maxHealth;
         enemyHpBar.maxValue = maxHealth;
         enemyHpBar.value = maxHealth;
+
+        gameObject.layer = originalLayer;
 
         // 체력바 비활성화
         enemyHpBar.gameObject.SetActive(false);
@@ -149,7 +157,8 @@ public class BigEnemyHP : MonoBehaviour
     void Die()
     {
         addStack.Kill();
-        PlayerManager.instace.killCount++;
+        PlayerManager.instance.killCount++;
+        gameObject.layer = LayerMask.NameToLayer("EnemyDie");
         bigEnemyAI.Die();
 
         //#. Enemy가 죽었을때 Enemy 위치에서 골드 생성

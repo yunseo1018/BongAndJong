@@ -13,6 +13,7 @@ TagManager:
   - RangeEnemy
   - BigEnemy
   - BossEnemy
+  - MagicBall
   layers:
   - Default
   - TransparentFX
@@ -34,9 +35,9 @@ TagManager:
   - MiniMapIcon
   - 
   - Obstacle
-  - 
-  - 
-  - 
+  - EnemyDie
+  - MagicBall
+  - NoMagicBall
   - 
   - 
   - 

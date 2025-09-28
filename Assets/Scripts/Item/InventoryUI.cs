@@ -1,9 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -74,11 +72,11 @@ public class InventoryUI : MonoBehaviour
         currentIndex = 0;
         MoveSelector();
 
-        if (PlayerManager.instace.playerInventory != null && 
-            PlayerManager.instace.playerInventory.items != null &&
-            PlayerManager.instace.playerInventory.items.Count > 0)
+        if (PlayerManager.instance.playerInventory != null && 
+            PlayerManager.instance.playerInventory.items != null &&
+            PlayerManager.instance.playerInventory.items.Count > 0)
         {
-            UpdateDetail(PlayerManager.instace.playerInventory.items[0]);
+            UpdateDetail(PlayerManager.instance.playerInventory.items[0]);
         }
         else
         {
@@ -104,7 +102,7 @@ public class InventoryUI : MonoBehaviour
 
         if (!active) return;
 
-        if (PlayerManager.instace.playerInventory.isReplacing)
+        if (PlayerManager.instance.playerInventory.isReplacing)
         {
             ReplaceInput();
         }
@@ -125,13 +123,14 @@ public class InventoryUI : MonoBehaviour
             fKeyFillImage.fillAmount = fKeyHoldTime / holdThreshold; // 게이지 UI 업데이트
 
             // ItemSell
-            if (fKeyHoldTime >= holdThreshold && PlayerManager.instace.playerInventory.items.Count > currentIndex)
+            if (fKeyHoldTime >= holdThreshold && PlayerManager.instance.playerInventory.items.Count > currentIndex)
             {
                 SoundManager.instance.SoundPlayer(SoundType.Gold);
                 ItemSell();
                 fKeyHoldTime = 0f;
-                if(PlayerManager.instace.playerInventory.items.Count > currentIndex)
-                    UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
+                if(PlayerManager.instance.playerInventory.items.Count > currentIndex)
+                    UpdateDetail(PlayerManager.instance.playerInventory.items[currentIndex]);
+                PlayerManager.instance.AllStatsUpgrade();
             }
         }
         else
@@ -174,8 +173,8 @@ public class InventoryUI : MonoBehaviour
             MoveSelector();
             SoundManager.instance.SoundPlayer(SoundType.SlotMove);
 
-            if (PlayerManager.instace.playerInventory.items.Count > currentIndex)
-                UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
+            if (PlayerManager.instance.playerInventory.items.Count > currentIndex)
+                UpdateDetail(PlayerManager.instance.playerInventory.items[currentIndex]);
             else
                 ClearDetail();
         }
@@ -200,7 +199,7 @@ public class InventoryUI : MonoBehaviour
         itemEffectText.text = item.effect;
         itemSynergyTypesText.text = item.synergyTypes.Count > 1 ? $"{item.synergyTypes[0]}, {item.synergyTypes[1]}"
                                     : item.synergyTypes[0].ToString(); // 등급: 일반, 희귀, 전설, ...
-        curSynergyTypeText.text = "현재 시너지 타입 : " + PlayerManager.instace.playerInventory.CurSynergyType();
+        curSynergyTypeText.text = "현재 시너지 타입 : " + PlayerManager.instance.playerInventory.CurSynergyType();
         itemDestroyText.text = $"파괴하기 (${sellPrice})";
 
         if (isSellPanel) { itemSellPanel.SetActive(true); }
@@ -218,13 +217,13 @@ public class InventoryUI : MonoBehaviour
         itemEffectText.text = "";
         itemSynergyTypesText.text = "";
         itemDestroyText.text = "";
-        if (PlayerManager.instace.playerInventory.items.Count == 0)
+        if (PlayerManager.instance.playerInventory.items.Count == 0)
         {
             curSynergyTypeText.text = "현재 시너지 타입 : 없음";
         }
         else
         {
-            curSynergyTypeText.text = "현재 시너지 타입 : " + PlayerManager.instace.playerInventory.CurSynergyType();
+            curSynergyTypeText.text = "현재 시너지 타입 : " + PlayerManager.instance.playerInventory.CurSynergyType();
 
         }
         itemSellPanel.SetActive(false);
@@ -251,27 +250,27 @@ public class InventoryUI : MonoBehaviour
     // 아이템 판매하기
     void ItemSell()
     {
-        if (PlayerManager.instace.playerInventory.items.Count <= currentIndex) return;
+        if (PlayerManager.instance.playerInventory.items.Count <= currentIndex) return;
 
-        ItemData itemToDrop = PlayerManager.instace.playerInventory.items[currentIndex];
+        ItemData itemToDrop = PlayerManager.instance.playerInventory.items[currentIndex];
         
-        PlayerManager.instace.ItemSell(itemToDrop); // 아이템 판매하기
+        PlayerManager.instance.ItemSell(itemToDrop); // 아이템 판매하기
 
         // 인벤토리에서 제거
-        PlayerManager.instace.playerInventory.items.RemoveAt(currentIndex);
+        PlayerManager.instance.playerInventory.items.RemoveAt(currentIndex);
 
         // UI 갱신(체력, 스택 최대량 등등..)
-        PlayerManager.instace.statsAgency.RecalculateAll();
+        PlayerManager.instance.statsAgency.RecalculateAll();
 
         // 인벤토리 갱신 (자동 정렬)
-        UpdateInventoryDisplay(PlayerManager.instace.playerInventory.items);
-        PlayerManager.instace.playerInventory.RecalculateSynergies();
+        UpdateInventoryDisplay(PlayerManager.instance.playerInventory.items);
+        PlayerManager.instance.playerInventory.RecalculateSynergies();
     }
 
     // 인벤토리 패널
     void InventoryPanel()
     {
-        bool isReplacing = PlayerManager.instace.playerInventory.isReplacing;
+        bool isReplacing = PlayerManager.instance.playerInventory.isReplacing;
 
         // 인벤토리 사용가능 : 스탯 패널 비활성화되있을때, 아이템 교체중이 아닐때. 
         if (!isShop && !isReplacing && !isEsc && Input.GetKeyDown(KeyCode.Tab))
@@ -289,10 +288,10 @@ public class InventoryUI : MonoBehaviour
                 currentIndex = 0;
                 MoveSelector();
 
-                if (PlayerManager.instace.playerInventory.items != null &&
-                    PlayerManager.instace.playerInventory.items.Count > 0)
+                if (PlayerManager.instance.playerInventory.items != null &&
+                    PlayerManager.instance.playerInventory.items.Count > 0)
                 {
-                    UpdateDetail(PlayerManager.instace.playerInventory.items[currentIndex]);
+                    UpdateDetail(PlayerManager.instance.playerInventory.items[currentIndex]);
                 }
                 else
                 {
@@ -339,15 +338,15 @@ public class InventoryUI : MonoBehaviour
         {
             isReplaceMode = true;
             isInventory = false;
-            PlayerManager.instace.playerInventory.ItemSelectDestroy();
-            PlayerManager.instace.playerInventory.ConfirmReplace(currentIndex);
+            PlayerManager.instance.playerInventory.ItemSelectDestroy();
+            PlayerManager.instance.playerInventory.ConfirmReplace(currentIndex);
             HideInventoryPanel();
         }
 
         if(Input.GetKeyDown(KeyCode.Escape))
         {
             isReplaceMode = false;
-            PlayerManager.instace.playerInventory.CancelReplace();
+            PlayerManager.instance.playerInventory.CancelReplace();
             HideInventoryPanel();
             StartCoroutine(WaitEsc());
         }

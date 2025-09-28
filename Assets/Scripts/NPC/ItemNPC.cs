@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class ItemNPC : MonoBehaviour
 {
@@ -10,6 +7,7 @@ public class ItemNPC : MonoBehaviour
     [SerializeField] private RectTransform itemNpcPanel;
     [SerializeField] private Text itemName;
     [SerializeField] private Text description;
+    [SerializeField] private Text effect;
     [SerializeField] private Text synergyType;
 
     [Header("ShopItem")]
@@ -35,7 +33,8 @@ public class ItemNPC : MonoBehaviour
         // 1) 메시지 세팅
         sellPrice = ItemSellText(data);
         itemName.text = data.itemName;
-        description.text = data.description + " /\n " + data.effect;
+        description.text = data.description;
+        effect.text = data.effect;
         synergyType.text = (data.synergyTypes != null && data.synergyTypes.Count > 0) ?
                            (data.synergyTypes.Count > 1 ? $"{data.synergyTypes[0]}, {data.synergyTypes[1]}"
                            : data.synergyTypes[0].ToString()) : " ";

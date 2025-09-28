@@ -43,8 +43,16 @@ public class Postion : MonoBehaviour
             //#. ·£´ý ÇÔ¼ö
             int healAmount = Random.Range(healMinValue, healMaxValue);
 
-            PlayerManager.instace.playerHP.Heal(healAmount);
-            PlayerManager.instace.objectPooler.PostionReturnToPool(gameObject);
+            PlayerManager.instance.playerHP.Heal(healAmount);
+            PlayerManager.instance.objectPooler.PostionReturnToPool(gameObject);
+        }
+    }
+
+    public void GetPostion()
+    {
+        if (gameObject.activeSelf)
+        {
+            PlayerManager.instance.objectPooler.PostionReturnToPool(gameObject);
         }
     }
 }

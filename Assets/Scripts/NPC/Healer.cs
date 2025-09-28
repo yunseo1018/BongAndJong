@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEditor.Progress;
 
 public class Healer : MonoBehaviour
 {
@@ -17,7 +13,7 @@ public class Healer : MonoBehaviour
     {
         if (isPlayer && Input.GetKeyDown(KeyCode.F))
         {
-            if(PlayerManager.instace.totalGold >= heal.price)
+            if(PlayerManager.instance.totalGold >= heal.price)
             {
                 Heal();
             }

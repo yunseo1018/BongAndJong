@@ -16,8 +16,8 @@ MonoBehaviour:
   itemName: "\uC6D4\uB3C4"
   icon: {fileID: 21300000, guid: 4759d3cb5f9a39646bf8a6377712e06d, type: 3}
   description: "\uC774 \uCC28\uAC00 \uC2DD\uAE30\uC804\uC5D0 \uB3CC\uC544\uC624\uACA0\uC18C"
-  effect: "\uCE58\uBA85\uD0C0 10% \uC99D\uAC00, 2%\uD655\uB960\uB85C \uCCB4\uB825\uC774
-    30%\uC778 \uC801 \uCC98\uD615"
+  effect: "\uCE58\uBA85\uD0C0 10% \uC99D\uAC00, 2% \uD655\uB960\uB85C \uCCB4\uB825\uC774
+    30%\uC778 \uC801 \uCC98\uD615\uD569\uB2C8\uB2E4."
   price: 1200
   synergyTypes: 00000000
   stat:

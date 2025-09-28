@@ -9,11 +9,11 @@ public class Amulet : MonoBehaviour
 
     [Header("# 오브젝트 참조")]
     public float minDamage = 15;
-    public float maxDamage = 30;
+    public float maxDamage = 20;
     public float shotSpeed = 5f;
     public float stayTime = 8f;
 
-    float tatalDamage;
+    float totalDamage;
     float dir = 1;
     Rigidbody2D rb;
 
@@ -50,14 +50,23 @@ public class Amulet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        switch(collision.tag)
+        //  1) 랜덤 베이스 데미지
+        float baseDamage = Random.Range(minDamage, maxDamage);
+
+        //  2) 스킬 배율 반영
+        float skillMul = RuntimeStatsAggregator.instance?.stats.mul.skillDamage ?? 1f;
+        totalDamage = baseDamage * skillMul;
+
+        // 최종 int 변환
+        int finalDamage = Mathf.RoundToInt(totalDamage);
+
+        switch (collision.tag)
         {
             case "MeleeEnemy":
                 MeleeEnemyAI meleeLogic = collision.GetComponent<MeleeEnemyAI>();
                 meleeLogic.ApplyKnockback(transform.position);
                 MeleeEnemyHP meleeHP = collision.GetComponent<MeleeEnemyHP>();
-                tatalDamage = Random.Range(minDamage, maxDamage);
-                meleeHP.TakeDamge((int)tatalDamage);
+                meleeHP.TakeDamge(finalDamage);
 
                 playerPooler.ReturnAmulet(gameObject);
                 break;
@@ -65,21 +74,24 @@ public class Amulet : MonoBehaviour
                 RangeEnemyAI rangeLogic = collision.GetComponent<RangeEnemyAI>();
                 rangeLogic.ApplyKnockback(transform.position);
                 RangeEnemyHP RangeHP = collision.GetComponent<RangeEnemyHP>();
-
-                tatalDamage = Random.Range(minDamage, maxDamage);
-                RangeHP.TakeDamge((int)tatalDamage);
+                RangeHP.TakeDamge(finalDamage);
 
                 playerPooler.ReturnAmulet(gameObject);
                 break;
             case "BigEnemy":
                 BigEnemyHP bigHP = collision.GetComponent<BigEnemyHP>();
-
-                tatalDamage = Random.Range(minDamage, maxDamage);
-                bigHP.TakeDamge((int)tatalDamage);
+                bigHP.TakeDamge(finalDamage);
 
                 playerPooler.ReturnAmulet(gameObject);
                 break;
             case "BossEnemy":
+                BossEnemyHP bossHp = collision.GetComponent<BossEnemyHP>();
+                bossHp.TakeDamge(finalDamage);
+
+                playerPooler.ReturnAmulet(gameObject);
+                break;
+            case "Ground":
+            case "Floor":
                 playerPooler.ReturnAmulet(gameObject);
                 break;
         }

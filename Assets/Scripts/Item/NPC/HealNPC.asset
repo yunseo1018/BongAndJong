@@ -13,19 +13,23 @@ MonoBehaviour:
   m_Name: HealNPC
   m_EditorClassIdentifier: 
   itmeId: 1000
-  itemName: "\uCCB4\uB825 \uD68C\uBCF5"
+  itemName: "\uCCB4\uB825 \uBB3C\uC57D"
   icon: {fileID: 21300000, guid: 3528386aba1939f4e871f1d94c609bd2, type: 3}
-  description: "\uCCB4\uB825 20\uC744 \uD68C\uBCF5\uD569\uB2C8\uB2E4"
-  effect: NPC
+  description: "\uC774\uB7EC\uB2E4\uAC00 \uD0C8\uC9C4\uD558\uACA0\uC5B4, \uC5B4\uC11C
+    \uBB3C \uD55C\uC794 \uB9C8\uC154!"
+  effect: "\uCCB4\uB825 20\uC744 \uD68C\uBCF5\uD569\uB2C8\uB2E4"
   price: 500
   synergyTypes: 
   stat:
-    attackPower: 0
-    critChance: 0
+    attackDamage: 0
     attackSpeed: 0
+    critChance: 0
     moveSpeed: 0
-    skillDamage: 0
+    synergyDamage: 0
     coolTime: 0
-    increaseHealth: 0
     defense: 0
+    paryyingRange: 0
+    paryyingDamage: 0
+    knockbackPower: 0
+    increaseHealth: 0
     increaseStack: 0

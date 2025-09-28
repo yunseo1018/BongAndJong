@@ -16,13 +16,13 @@ public class EnemyBullet : MonoBehaviour
             playerHP.TakeDamge(damage);
             Player player = collision.GetComponent<Player>();
             player.ApplyKnockback(transform.position);
-            PlayerManager.instace.bulletPooler.ReturnToPool(gameObject);
+            PlayerManager.instance.bulletPooler.ReturnToPool(gameObject);
         }
         
         //#. ¶¥¿¡ ¸Â¾Æµµ ÃÑ¾Ë »èÁ¦
         if(collision.CompareTag("Ground") || collision.CompareTag("Floor"))
         {
-            PlayerManager.instace.bulletPooler.ReturnToPool(gameObject);
+            PlayerManager.instance.bulletPooler.ReturnToPool(gameObject);
         }
     }
 }

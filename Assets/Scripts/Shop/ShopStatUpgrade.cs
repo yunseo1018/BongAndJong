@@ -52,7 +52,7 @@ public class ShopStatUpgrade : MonoBehaviour
 
     void OnEnable()
     {
-        totalGold = PlayerManager.instace.totalGold;
+        totalGold = PlayerManager.instance.totalGold;
 
         currentIndex = 0;
         MoveSelector();
@@ -149,17 +149,16 @@ public class ShopStatUpgrade : MonoBehaviour
     // 공통 함수 초기화
     public void ApplyAllStats()
     {
-        //var inv = playerInventory.items;
-
-        //// 상점 업그레이드 기반 스탯 계산
-        //playerStats.health = baseHealth + healthIncrement * (healthLevel - 1);
-        //playerStats.stackLimit = baseStack + stackIncrement * (stackLevel - 1);
-        //playerStats.attackPower = Mathf.RoundToInt(baseAttack * Mathf.Pow(1f + attackIncrement, attackLevel - 1));
-        //playerStats.moveSpeed = baseSpeed * Mathf.Pow(1f + speedIncrement, speedLevel - 1);
-
-        //// 아이템 기반 합산
-        //playerStats.ApplyItemStats(inv);
         aggregator?.RecalculateAll();
+
+        var pm = PlayerManager.instance;
+        if (pm != null)
+        {
+            pm.playerHP?.RecalculateAndApplyMaxHealth(true); // 현재 체력 비율 유지하고 Max 갱신
+            pm.stackHP?.RecalculateAndApplyMaxStack();       // 스택도 갱신
+            pm.UpdateAllUI();
+        }
+
         UpdateUI();
     }
 
@@ -169,19 +168,20 @@ public class ShopStatUpgrade : MonoBehaviour
         if (healthLevel > maxLevel) return;
 
         int cost = progression.healthCostPerLevel[healthLevel - 1];
+        var pm = PlayerManager.instance;
+        if (pm == null) return;
 
-        if (totalGold < cost)
+        if (pm.totalGold < cost)
         {
             Debug.Log("돈이 모자름..");
             return;
         }
 
         SoundManager.instance.SoundPlayer(SoundType.Gold);
-        PlayerManager.instace.totalGold -= cost;
+        pm.totalGold -= cost;
         healthLevel++;
 
-        ApplyAllStats();
-        UpdateUI();
+        ApplyAllStats(); // 여기서 집계+HP/스택 반영+UI까지
     }
 
     // 공격력 증가
@@ -190,19 +190,24 @@ public class ShopStatUpgrade : MonoBehaviour
         if (attackLevel > maxLevel) return;
 
         int cost = progression.attackCostPerLevel[attackLevel - 1];
+        var pm = PlayerManager.instance;
+        if (pm == null) return;
 
-        if (totalGold < cost)
+        // 체크도 PM 기준
+        if (pm.totalGold < cost)
         {
             Debug.Log("돈이 모자름..");
             return;
         }
 
         SoundManager.instance.SoundPlayer(SoundType.Gold);
-        PlayerManager.instace.totalGold -= cost;
+        pm.totalGold -= cost;
+
+        // 로컬 캐시 동기화
+        totalGold = pm.totalGold;
         attackLevel++;
 
         ApplyAllStats();
-        UpdateUI();
     }
 
     // 스택량 증가
@@ -211,20 +216,26 @@ public class ShopStatUpgrade : MonoBehaviour
         if (stackLevel > maxLevel) return;
 
         int cost = progression.stackCostPerLevel[stackLevel - 1];
+        var pm = PlayerManager.instance;
+        if (pm == null) return;
 
-        if (totalGold < cost)
+        // 체크도 PM 기준
+        if (pm.totalGold < cost)
         {
             Debug.Log("돈이 모자름..");
             return;
         }
 
         SoundManager.instance.SoundPlayer(SoundType.Gold);
-        PlayerManager.instace.totalGold -= cost;
+        pm.totalGold -= cost;
+
+        // 로컬 캐시 동기화
+        totalGold = pm.totalGold;
         stackLevel++;
 
         ApplyAllStats();
-        UpdateUI();
     }
+
 
     // 스피드 증가
     public void UpgradeSpeed()
@@ -232,18 +243,57 @@ public class ShopStatUpgrade : MonoBehaviour
         if (speedLevel > maxLevel) return;
 
         int cost = progression.speedCostPerLevel[speedLevel - 1];
+        var pm = PlayerManager.instance;
+        if (pm == null) return;
 
-        if (totalGold < cost)
+        // 체크도 PM 기준
+        if (pm.totalGold < cost)
         {
             Debug.Log("돈이 모자름..");
             return;
         }
 
         SoundManager.instance.SoundPlayer(SoundType.Gold);
-        PlayerManager.instace.totalGold -= cost;
+        pm.totalGold -= cost;
+
+        // 로컬 캐시 동기화
+        totalGold = pm.totalGold;
         speedLevel++;
 
         ApplyAllStats();
-        UpdateUI();
+    }
+
+    public int GetHealthAddFromLevels(int level)
+    {
+        if (healthIncrement == null) return 0;
+        int sum = 0;
+        int steps = Mathf.Clamp(level - 1, 0, healthIncrement.Length);
+        for (int i = 0; i < steps; i++)
+        {
+            sum += healthIncrement[i];
+        }
+        return sum;
+    }
+
+    public int GetStackAddFromLevels(int level)
+    {
+        if (stackIncrement == null) return 0;
+        int sum = 0;
+        int steps = Mathf.Clamp(level - 1, 0, stackIncrement.Length);
+        for (int i = 0; i < steps; i++)
+        {
+            sum += stackIncrement[i];
+        }
+        return sum;
+    }
+
+    public float GetAttackMulFromLevels(int level)
+    {
+        return Mathf.Pow(1f + attackIncrement, Mathf.Max(0, level - 1));
+    }
+
+    public float GetSpeedMulFromLevels(int level)
+    {
+        return Mathf.Pow(1f + speedIncrement, Mathf.Max(0, level - 1));
     }
 }

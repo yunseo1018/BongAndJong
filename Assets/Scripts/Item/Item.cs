@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,7 +53,7 @@ public class Item : MonoBehaviour
             if (!positionFixed)
             {
                 // 한번 충돌한 아이템 저장 갱신
-                PlayerManager.instace.playerInventory.GetShopItem(this);
+                PlayerManager.instance.playerInventory.GetShopItem(this);
 
                 Vector3 offset = Vector3.zero;
 
@@ -89,7 +88,7 @@ public class Item : MonoBehaviour
     void PickUpItemKey()
     {
         bool invenActive = InventoryUI.instance.active;
-        bool isItemChange = PlayerManager.instace.playerInventory.isReplacing;
+        bool isItemChange = PlayerManager.instance.playerInventory.isReplacing;
         bool isShop = InventoryUI.instance.isShop;
         bool isEsc = InventoryUI.instance.isEsc;
 
@@ -116,8 +115,8 @@ public class Item : MonoBehaviour
 
                 if (fKeyHoldTimer >= HoldTime)
                 {
-                    PlayerManager.instace.ItemSell(itemData); //아이템 판매 가격 Get
-                    PlayerManager.instace.playerInventory.ItemSelectDestroy(); // 3초 이상 누르면 파괴
+                    PlayerManager.instance.ItemSell(itemData); //아이템 판매 가격 Get
+                    PlayerManager.instance.playerInventory.ItemSelectDestroy(); // 3초 이상 누르면 파괴
                     SoundManager.instance.SoundPlayer(SoundType.Gold);
                     fKeyHoldTimer = 0f;
                     fKeyImage.fillAmount = 1f;
@@ -151,18 +150,18 @@ public class Item : MonoBehaviour
         switch (itemID)
         {
             case 0: //#. ShopItem
-                if (PlayerManager.instace.totalGold >= itemData.price)
+                if (PlayerManager.instance.totalGold >= itemData.price)
                 {
-                    PlayerManager.instace.playerInventory.AddItem(itemData, itemID);
+                    PlayerManager.instance.playerInventory.AddItem(itemData, itemID);
                     
-                    if (PlayerManager.instace.playerInventory.isReplacing)
+                    if (PlayerManager.instance.playerInventory.isReplacing)
                     {
                         // 교체할지, 중단할지 판단
-                        PlayerManager.instace.playerInventory.GetShopItem(this);
+                        PlayerManager.instance.playerInventory.GetShopItem(this);
                     }
                     else
                     {
-                        PlayerManager.instace.totalGold -= itemData.price;
+                        PlayerManager.instance.totalGold -= itemData.price;
                         SoundManager.instance.SoundPlayer(SoundType.Gold);
                         Destroy(gameObject); // 아이템 제거
                     }
@@ -173,12 +172,12 @@ public class Item : MonoBehaviour
                 }
                 break;
             case 1: //#. BoxItem
-                PlayerManager.instace.playerInventory.AddItem(itemData, itemID);
+                PlayerManager.instance.playerInventory.AddItem(itemData, itemID);
                 
-                if (PlayerManager.instace.playerInventory.isReplacing)
+                if (PlayerManager.instance.playerInventory.isReplacing)
                 {
                     // 교체할지, 중단할지 판단
-                    PlayerManager.instace.playerInventory.GetShopItem(this);
+                    PlayerManager.instance.playerInventory.GetShopItem(this);
                 }
                 else
                 {
@@ -191,14 +190,14 @@ public class Item : MonoBehaviour
 
     void DestroyItem()
     {
-        List<Item> items = PlayerManager.instace.playerInventory.boxItem;
+        List<Item> items = PlayerManager.instance.playerInventory.boxItem;
         foreach (Item item in items)
         {
             Destroy(item.gameObject);
         }
 
         //#. 초기화
-        PlayerManager.instace.playerInventory.boxItem.Clear();
+        PlayerManager.instance.playerInventory.boxItem.Clear();
     }
 
     void CollEnable()

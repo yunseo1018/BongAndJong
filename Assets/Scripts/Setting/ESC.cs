@@ -25,7 +25,7 @@ public class ESC : MonoBehaviour
 
     public void EscActive()
     {
-        bool isReplacing = PlayerManager.instace.playerInventory.isReplacing;
+        bool isReplacing = PlayerManager.instance.playerInventory.isReplacing;
         bool isShop = InventoryUI.instance.isShop;
         bool isInven = InventoryUI.instance.isInventory;
 

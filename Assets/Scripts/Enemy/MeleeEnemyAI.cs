@@ -34,7 +34,25 @@ public class MeleeEnemyAI : MonoBehaviour
     [SerializeField] private float attackSlashTime = 0.5f;  // 휘두르는 모션 길이
     [SerializeField] private float attackMoveDistance = 0.1f; // 전진 거리
     private bool isAttacking = false;  // 이미 공격 중인지
-    
+
+    [Header("Patrol Tuning")]
+    [SerializeField] float arriveDistance = 0.12f; // 목표 도착 허용 거리
+    [SerializeField] float flipDeadzone = 0.05f; // 플립(시선 전환) 데드존
+    [SerializeField] float blockedDebounce = 0.10f; // 막힘 판정 누적시간(초)
+    float _blockedAccum = 0f;                        // 내부 누적용
+
+    [Header("지면 스냅(덜컹 방지)")]
+    [SerializeField] float groundSnapDist = 0.35f;   // 발 아래 레이 길이
+    [SerializeField] float groundStickSpeed = 20f;   // 지면에 붙는 속도
+    [SerializeField] float footSkin = 0.02f;         // 발바닥 여유
+
+    [Header("스턱 가드(제자리 뛰기 방지)")]
+    [SerializeField] float stuckCheckInterval = 0.5f; // 검사 주기
+    [SerializeField] float minProgressX = 0.03f;      // 이만큼도 못 움직였으면 스턱
+    float _stuckTimer;
+    float _lastStuckX;
+    private float _footOffsetY;
+
     [Header("넉백 설정")]
     [SerializeField] private float knockbackPower = 0.2f;
     [SerializeField] private float knockbackTime = 0.3f;
@@ -53,10 +71,13 @@ public class MeleeEnemyAI : MonoBehaviour
 
     private Animator animator;
     private Rigidbody2D rb;
+    Collider2D coll;
 
     private bool movingRight = true;     //방향 플래그
-    private bool hasSpottedPlayer = false; //최초 플레이어 감지 여부 
     bool _idleWaiting = false;
+
+    //#. 매직볼 넉백
+    [HideInInspector] public bool isMagicBall;
 
     private EnemyState currentState = EnemyState.Patrol;
 
@@ -64,21 +85,81 @@ public class MeleeEnemyAI : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        coll = GetComponent<Collider2D>();
+
+        // 물리 이동이 보기에 더 부드럽게
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.freezeRotation = true;
+
+        // 지면 스냅용 발바닥 오프셋
+        _footOffsetY = coll ? coll.bounds.extents.y + footSkin : 0.5f;
     }
 
     void Start()
     {
         //초기화
-        player = PlayerManager.instace.playerHP.GetComponent<Transform>();
-        playerHP = PlayerManager.instace.playerHP;
+        player = PlayerManager.instance.playerHP.GetComponent<Transform>();
+        playerHP = PlayerManager.instance.playerHP;
 
         healthBarOriginalScale = healthBarCanvas.localScale; //#. 체력바 플립 방지 코드
     }
 
+    // 소환 초기화(풀에서 꺼낼 때 호출)
+    public void ResetOnSpawn()
+    {
+        // 1) 코루틴/플래그 리셋
+        StopAllCoroutines();
+        isAttacking = false;
+        knockbackTimer = 0f;
+        _idleWaiting = false;
+        currentState = EnemyState.Idle;
+
+        // 2) 물리 리셋
+        rb.velocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.Sleep();   // 내부 상태 초기화
+        rb.WakeUp();
+
+        // 3) 애니메이터 리셋
+        animator.Rebind();
+        animator.Update(0f);
+        animator.SetBool("isWalking", false);
+
+        // 4) 기본 바라보는 방향으로 강제 세팅(이전 스폰의 flip 잔상 제거)
+        SetFacing(true);
+
+        // 5) 순찰 목표 미리 선정 후, 잠깐 Idle → Patrol
+        SetNewPatrolTargetRandom();
+        StartCoroutine(SpawnIdleThenPatrol());
+    }
+
+    IEnumerator SpawnIdleThenPatrol()
+    {
+        // 소환 직후 버벅임/튀는 현상 방지용 잠깐 멈춤
+        animator.SetBool("isWalking", false);
+        rb.velocity = new Vector2(0f, rb.velocity.y);
+
+        yield return new WaitForSeconds(0.5f);
+
+        currentState = EnemyState.Patrol;
+    }
+
+    void SetFacing(bool faceRight)
+    {
+        movingRight = faceRight;
+        var s = transform.localScale;
+        s.x = Mathf.Abs(s.x) * (faceRight ? 1 : -1);
+        transform.localScale = s;
+
+        // 체력바 스케일 보정 유지
+        Vector3 uiScale = healthBarOriginalScale;
+        uiScale.x = healthBarOriginalScale.x / s.x;
+        healthBarCanvas.localScale = uiScale;
+    }
+
     void OnEnable()
     {
-        SetNewPatrolTargetRandom();
-        currentState = EnemyState.Patrol;
+        ResetOnSpawn();
     }
 
     void Update()
@@ -141,7 +222,6 @@ public class MeleeEnemyAI : MonoBehaviour
         if (distanceX <= attackRange && sameFloor)   
         {
             currentState = EnemyState.Attack;
-            hasSpottedPlayer = true;    //플레이어 감지 시작
             return;
         }
 
@@ -149,15 +229,8 @@ public class MeleeEnemyAI : MonoBehaviour
         if (distance <= chaseRange && sameFloor)
         {
             currentState = EnemyState.Chase;
-            hasSpottedPlayer = true;    //플레이어 감지 시작
             return;
         }
-
-        // 6) 플레이어를 한 번이라도 봐야지만 +추격중이다가 놓쳐야지 순찰 시작 → Patrol
-        //if (hasSpottedPlayer && currentState != EnemyState.Patrol && currentState != EnemyState.Idle)
-        //{
-        //    StartCoroutine(IdleWait());
-        //}
     }
 
     void Idle()
@@ -172,33 +245,99 @@ public class MeleeEnemyAI : MonoBehaviour
     //#. 랜덤 순찰
     void Patrol()
     {
-        if (isAttacking) return; //#. 공격중엔 순찰 금지
+        if (isAttacking) return;
 
-        //#. 목표로 이동
         animator.SetBool("isWalking", true);
-        transform.position = Vector2.MoveTowards(transform.position, patrolTarget, speed * Time.deltaTime);
 
-        //#. 순찰 목표에 도달하면 Idle 대기후 다시 순찰
-        if (Vector2.Distance(transform.position, patrolTarget) < 0.02f)
+        Vector2 cur = rb.position;
+        float dx = patrolTarget.x - cur.x;
+        float adx = Mathf.Abs(dx);
+
+        // 1) X 도착 판정: 남은 X가 충분히 작으면 스냅 + Idle 대기
+        if (adx <= arriveDistance)
         {
+            Vector2 final = ComputeGroundSnappedPosition(patrolTarget.x, cur.y);
+            rb.MovePosition(final);
+
             animator.SetBool("isWalking", false);
             currentState = EnemyState.Idle;
-            StartCoroutine(IdleWait());
+
+            if (!_idleWaiting) StartCoroutine(IdleWait());
+            _blockedAccum = 0f;
+            StuckReset();
             return;
         }
 
-        //#. 벽 or 낭떠러지 만나면
+        // 2) 플립 데드존: 충분히 차이 날 때만 방향 전환
+        if (adx > flipDeadzone)
+        {
+            bool wantRight = dx > 0f;
+            if (wantRight != movingRight) Flip();
+        }
+
+        // 3) 막힘(벽/낭떠러지) 디바운스
         if (IsBlocked())
         {
+            _blockedAccum += Time.fixedDeltaTime;
+            if (_blockedAccum >= blockedDebounce)
+            {
+                animator.SetBool("isWalking", false);
+                currentState = EnemyState.Idle;
+                if (!_idleWaiting) StartCoroutine(WaitAndTurn());
+                _blockedAccum = 0f;
+                StuckReset();
+                return;
+            }
+        }
+        else _blockedAccum = 0f;
+
+        // 4) 이동: X만 이동, Y는 지면 스냅으로 보정
+        float nextX = Mathf.MoveTowards(cur.x, patrolTarget.x, speed * Time.fixedDeltaTime);
+        Vector2 next = ComputeGroundSnappedPosition(nextX, cur.y);
+        rb.MovePosition(next);
+
+        // 5) 스턱 가드(제자리 뛰기 방지)
+        StuckGuard();
+    }
+
+    // 지면 스냅(덜컹 방지): 발 아래로 쏴서 지면 높이에 부드럽게 맞춤
+    Vector2 ComputeGroundSnappedPosition(float nextX, float curY)
+    {
+        Vector2 origin = new Vector2(nextX, curY + 0.1f);
+        var hit = Physics2D.Raycast(origin, Vector2.down, groundSnapDist, groundLayer);
+        if (hit.collider != null && rb.velocity.y <= 0.01f)
+        {
+            float targetY = hit.point.y + _footOffsetY;
+            float newY = Mathf.MoveTowards(curY, targetY, groundStickSpeed * Time.fixedDeltaTime);
+            return new Vector2(nextX, newY);
+        }
+        return new Vector2(nextX, curY);
+    }
+
+    void StuckGuard()
+    {
+        _stuckTimer += Time.fixedDeltaTime;
+        if (_stuckTimer < stuckCheckInterval) return;
+
+        float curX = rb.position.x;
+        float progressed = Mathf.Abs(curX - _lastStuckX);
+
+        if (animator.GetBool("isWalking") && progressed < minProgressX && !IsStunned())
+        {
+            // 순찰 리셋: 잠깐 숨 고르고 방향 전환
+            animator.SetBool("isWalking", false);
             currentState = EnemyState.Idle;
-            StartCoroutine(WaitAndTurn()); // 대기 후 반대 방향으로 전환
-            return;
+            if (!_idleWaiting) StartCoroutine(WaitAndTurn());
+            _blockedAccum = 0f;
         }
 
+        StuckReset();
+    }
 
-        //#. 순찰 방향에 따라 시선 전환
-        if (patrolTarget.x > transform.position.x && !movingRight) Flip();
-        else if(patrolTarget.x < transform.position.x && movingRight) Flip();
+    void StuckReset()
+    {
+        _stuckTimer = 0f;
+        _lastStuckX = rb.position.x;
     }
 
     //#. 플레이어 추격
@@ -248,7 +387,7 @@ public class MeleeEnemyAI : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.objectPooler.GoldSpawn(transform.position, dir * force);
+            PlayerManager.instance.objectPooler.GoldSpawn(transform.position, dir * force);
         }
 
         //#. 포션 
@@ -261,7 +400,7 @@ public class MeleeEnemyAI : MonoBehaviour
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
 
             // 풀에서 꺼내고 위치·힘 설정
-            PlayerManager.instace.objectPooler.PostionSpawn(transform.position, dir * force);
+            PlayerManager.instance.objectPooler.PostionSpawn(transform.position, dir * force);
         }
     }
 
@@ -289,7 +428,7 @@ public class MeleeEnemyAI : MonoBehaviour
     {
         Vector2 wallDir = movingRight ? Vector2.right : Vector2.left;
         Vector2 groundOffset = movingRight ? Vector2.right : Vector2.left; // 낭떠러지 검사 길이
-        Vector2 groundOrigin = (Vector2)transform.position + groundOffset;
+        Vector2 groundOrigin = (Vector2)transform.position + (groundOffset * 1.2f);
 
         RaycastHit2D wallHit  = Physics2D.Raycast(transform.position, wallDir, wallCheckDistance, groundLayer);
         RaycastHit2D groundHit = Physics2D.Raycast(groundOrigin, Vector2.down, groundCheckDistance, groundLayer);
@@ -453,15 +592,18 @@ public class MeleeEnemyAI : MonoBehaviour
         knockbackTimer = knockbackTime;
         currentState = EnemyState.Idle;
 
-        //#. 넉백 당할 때 플레이어 쪽으로 바라보게
-        /*bool shouldFaceRight = forceSource.x > transform.position.x;
+        float extraKnockback = RuntimeStatsAggregator.instance.stats.add.knockback;
+        float finalKnockback = knockbackPower + extraKnockback;
+
+        /* #. 넉백 당할 때 플레이어 쪽으로 바라보게
+        bool shouldFaceRight = forceSource.x > transform.position.x;
         if (shouldFaceRight && !movingRight || !shouldFaceRight && movingRight)
             Flip();*/
 
         // 2) 즉시 넉백 물리 이동
         rb.velocity = Vector2.zero;
         int dir = transform.position.x - forceSource.x > 0 ? 1 : -1;
-        rb.MovePosition(rb.position + Vector2.right * dir * knockbackPower);
+        rb.MovePosition(rb.position + Vector2.right * dir * finalKnockback);
 
         // 3) 히트 애니메이션
         animator.SetTrigger("isHit");

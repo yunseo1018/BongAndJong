@@ -150,11 +150,6 @@ public class MeleeEnemyAI : MonoBehaviour
         var s = transform.localScale;
         s.x = Mathf.Abs(s.x) * (faceRight ? 1 : -1);
         transform.localScale = s;
-
-        // 체력바 스케일 보정 유지
-        Vector3 uiScale = healthBarOriginalScale;
-        uiScale.x = healthBarOriginalScale.x / s.x;
-        healthBarCanvas.localScale = uiScale;
     }
 
     void OnEnable()

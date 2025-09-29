@@ -39,6 +39,7 @@ public class PlayerManager : MonoBehaviour
     public int totalGold = 0;
 
     [HideInInspector] public bool isSpawn = false;
+    [HideInInspector] public bool isFinalScene = false;
 
     void Awake()
     {

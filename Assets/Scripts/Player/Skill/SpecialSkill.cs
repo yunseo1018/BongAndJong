@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum SynergyKind { None, Gangta, MagicalBall, Amulet }
 
@@ -23,6 +24,10 @@ public class SpecialSkill : MonoBehaviour
     public Transform skillMagicPos;
     public Transform[] skillAmuletPos;
 
+    [Header("# UI")]
+    public Image[] skill_Icon;
+    public Sprite[] skill_Sprites;
+
     public SynergyKind synergyKind = SynergyKind.None;
 
     void Update()
@@ -36,15 +41,23 @@ public class SpecialSkill : MonoBehaviour
         {
             case "公备":
                 synergyKind = SynergyKind.Gangta;
+                skill_Icon[0].sprite = skill_Sprites[0];
+                skill_Icon[1].sprite = skill_Sprites[0];
                 break;
             case "过焊":
                 synergyKind = SynergyKind.MagicalBall;
+                skill_Icon[0].sprite = skill_Sprites[1];
+                skill_Icon[1].sprite = skill_Sprites[1];
                 break;
             case "何利":
                 synergyKind = SynergyKind.Amulet;
+                skill_Icon[0].sprite = skill_Sprites[2];
+                skill_Icon[1].sprite = skill_Sprites[2];
                 break;
             default:
                 synergyKind = SynergyKind.None;
+                skill_Icon[0].sprite = skill_Sprites[3];
+                skill_Icon[1].sprite = skill_Sprites[3];
                 break;
         }
     }

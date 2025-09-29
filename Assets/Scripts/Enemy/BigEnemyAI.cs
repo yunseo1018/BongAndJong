@@ -157,11 +157,6 @@ public class BigEnemyAI : MonoBehaviour
         var s = transform.localScale;
         s.x = Mathf.Abs(s.x) * (faceRight ? 1 : -1);
         transform.localScale = s;
-
-        // 체력바 스케일 보정 유지
-        Vector3 uiScale = healthBarOriginalScale;
-        uiScale.x = healthBarOriginalScale.x / s.x;
-        healthBarCanvas.localScale = uiScale;
     }
 
     void OnEnable()
@@ -393,7 +388,7 @@ public class BigEnemyAI : MonoBehaviour
         rb.velocity = new Vector2(0, rb.velocity.y);
         animator.SetBool("isRun", false);
 
-        int loop = Random.Range(1, 4); // 1~3연타
+        int loop = Random.Range(1, 3); // 1~3연타
         for (int i = 0; i < loop; i++)
         {
             if (playerHP.isDead) break;
@@ -512,7 +507,7 @@ public class BigEnemyAI : MonoBehaviour
 
         // 강타 (히트박스/카메라쉐이크 등은 이벤트에서)
         animator.SetTrigger("isSlam");
-        PlayerManager.instance.shakeCamera.OnShakeCamera(0.25f, 5f);
+        PlayerManager.instance.shakeCamera.OnShakeCamera(0.25f, 1f);
         yield return new WaitForSeconds(slamActiveTime);
     }
 

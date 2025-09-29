@@ -78,9 +78,12 @@ public class Player : MonoBehaviour
 
         if (isknockback) return; //#. 넉백 중이면 리턴
 
+        bool isFinal = PlayerManager.instance.isFinalScene;
         bool isInven = InventoryUI.instance.isInventory;
         bool isEsc = InventoryUI.instance.isEsc;
-        
+
+        if (isFinal) return; // 파이널 컷신중일때 동작 금지
+
         // #. 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
         // #. 바닥에서 공격할땐 속도 멈추기
         if (!playerSkill.useSkill || isInven || isEsc)

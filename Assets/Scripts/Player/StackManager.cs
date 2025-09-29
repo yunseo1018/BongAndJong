@@ -31,13 +31,13 @@ public class StackManager : MonoBehaviour
 
     public void Attack()
     {
-        currentStackHP = Mathf.Clamp(currentStackHP + 20, 0, maxStackHP);
+        currentStackHP = Mathf.Clamp(currentStackHP + 5, 0, maxStackHP);
         PlayerManager.instance.UpdateStackHpUI();
     }
 
     public void Parrying()
     {
-        currentStackHP = Mathf.Clamp(currentStackHP + 20, 0, maxStackHP);
+        currentStackHP = Mathf.Clamp(currentStackHP + 5, 0, maxStackHP);
         PlayerManager.instance.UpdateStackHpUI();
     }
 

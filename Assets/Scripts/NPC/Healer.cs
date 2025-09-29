@@ -5,6 +5,7 @@ public class Healer : MonoBehaviour
     public ItemData heal;
     public Vector3 panelPos;
     public Animator soldOut;
+    public int healAmount = 30;
 
     bool isPlayer;
     PlayerHP playerHP;
@@ -43,7 +44,7 @@ public class Healer : MonoBehaviour
     void Heal()
     {
         soldOut.SetTrigger("SoldOut");
-        playerHP.Heal(20);
+        playerHP.Heal(healAmount);
         //Destroy(gameObject);
     }
 }

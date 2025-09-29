@@ -316,21 +316,21 @@ MonoBehaviour:
   reaimYawTime: 0.05
   dashMinRange: 1.4
   dashMaxRange: 5
-  dashWindup: 1
+  dashWindup: 1.5
   dashSpeed: 12
   dashTime: 0.25
-  dashCooldown: 5
+  dashCooldown: 4
   nextDashTime: 0
   slamRangeX: 3
-  slamWindup: 1
+  slamWindup: 1.5
   slamActiveTime: 0.2
-  slamCooldown: 5
+  slamCooldown: 7
   nextSlamTime: 0
   punchRangeX: 3
-  punchWindup: 1
+  punchWindup: 1.5
   punchActiveTime: 0.25
   punchStepDist: 0.25
-  punchCooldown: 5
+  punchCooldown: 10
   nextPunchTime: 0
   chaseRange: 10
   attackRange: 4
@@ -376,7 +376,7 @@ MonoBehaviour:
   currentHealth: 0
   isAttack: 0
   minAttackDamage: 10
-  maxAttackDamage: 20
+  maxAttackDamage: 15
 --- !u!1 &5306983066232833781
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,8 +403,8 @@ Transform:
   m_GameObject: {fileID: 5306983066232833781}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.1286, z: 0}
-  m_LocalScale: {x: 1.9869161, y: 3.0540733, z: 1}
+  m_LocalPosition: {x: 0, y: -0.0874, z: 0}
+  m_LocalScale: {x: 1.9869161, y: 2.9716134, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1272094088867139081}

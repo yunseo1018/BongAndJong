@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BossEnemyHP : MonoBehaviour
@@ -107,8 +108,16 @@ public class BossEnemyHP : MonoBehaviour
     void Die()
     {
         addStack.Kill();
-        PlayerManager.instance.killCount++;
         isDead = true;
         animator.SetTrigger("isDie");
+        gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+        PlayerManager.instance.killCount++;
     }
+
+    void EndGame()
+    {
+        Destroy(gameObject);
+    }
+
+    
 }

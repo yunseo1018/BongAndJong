@@ -24,6 +24,10 @@ public class EnemyPooler : MonoBehaviour
     private Queue<GameObject> spawnRangePool = new Queue<GameObject>();
     private Queue<GameObject> spawnBigPool = new Queue<GameObject>();
 
+    [Header("Boss Room Aggro Override")]
+    public StageManager stageManager;
+    public float bossChaseRange = 100f;
+
     void Start()
     {
         for (int i = 0; i < enemyCount; i++)
@@ -154,6 +158,8 @@ public class EnemyPooler : MonoBehaviour
         melee.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         melee.SetActive(true);
         melee.transform.position = transform.position;
+
+        ApplyChaseOverride(melee);
     }
 
     //#. Range 사용
@@ -169,6 +175,8 @@ public class EnemyPooler : MonoBehaviour
         range.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         range.SetActive(true);
         range.transform.position = transform.position;
+
+        ApplyChaseOverride(range);
     }
 
     public void UseBig(Transform transform)
@@ -183,6 +191,8 @@ public class EnemyPooler : MonoBehaviour
         big.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         big.SetActive(true);
         big.transform.position = transform.position;
+
+        ApplyChaseOverride(big);
     }
 
     //#. Melee 반납
@@ -205,4 +215,15 @@ public class EnemyPooler : MonoBehaviour
         big.SetActive(false);
         bigPool.Enqueue(big);
     }
+
+    void ApplyChaseOverride(GameObject go)
+    {
+        if (stageManager.stageIndex < 15) return;
+
+        // 각 AI에 존재하는 chaseRange를 간단히 세팅
+        var m = go.GetComponent<MeleeEnemyAI>(); if (m) m.chaseRange = bossChaseRange;
+        var r = go.GetComponent<RangeEnemyAI>(); if (r) r.chaseRange = bossChaseRange;
+        var b = go.GetComponent<BigEnemyAI>(); if (b) b.chaseRange = bossChaseRange;
+    }
+
 }

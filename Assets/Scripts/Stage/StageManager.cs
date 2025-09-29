@@ -197,7 +197,7 @@ public class StageManager : MonoBehaviour
                 confiner.m_BoundingShape2D = itemStage[stageIndex].coll;
                 break;
             case 2: //#. 상점 스테이지
-                Debug.Log("상점");
+
                 //#. 다음 스테이지 활성화
                 shopStage[shopVisit].stage.SetActive(true);
 
@@ -215,7 +215,7 @@ public class StageManager : MonoBehaviour
                 StartCoroutine(ResetCameraDamping());
                 break;
             case 3: //#. 파이널 스테이지
-                Debug.Log("파이널");
+
                 //#. 다음 스테이지 활성화
                 finalStage.stage.SetActive(true);
 
@@ -275,7 +275,7 @@ public class StageManager : MonoBehaviour
                 }
                 break;
             default:
-                Debug.Log("스폰 없음");
+                Debug.Log("상점 or 파이널");
                 break;
         }
     }

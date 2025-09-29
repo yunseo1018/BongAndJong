@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 3465057040591118247}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.154, y: -0.0886, z: 0}
-  m_LocalScale: {x: 1, y: 2.3666859, z: 1}
+  m_LocalPosition: {x: -0.154, y: -0.0091, z: 0}
+  m_LocalScale: {x: 1, y: 2.2076445, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 303352534164851899}
@@ -461,7 +461,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   chaseRange: 8
-  speed: 4
+  speed: 3.5
   patrolRange: 15
   groundLayer:
     serializedVersion: 2
@@ -484,6 +484,11 @@ MonoBehaviour:
   arriveDistance: 0.12
   flipDeadzone: 0.05
   blockedDebounce: 0.1
+  groundSnapDist: 0.35
+  groundStickSpeed: 20
+  footSkin: 0.02
+  stuckCheckInterval: 0.5
+  minProgressX: 0.03
   startWidth: 0.5
   endWidth: 0.2
   knockbackPower: 0.2

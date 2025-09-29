@@ -7,7 +7,6 @@ public class RhythmBar : MonoBehaviour
 {
     [Header("Refs")]
     public RectTransform trackRect;
-    public RectTransform handleTemplate;    // 비활성 프리팹 권장
     public RectTransform centerAnchor;      // 중앙 기준(드럼 이미지 RectTransform 등)
     public Player player;
     public Image drum;                      // 성공시 노란색 플래시
@@ -30,176 +29,278 @@ public class RhythmBar : MonoBehaviour
     [Header("Input")]
     public float inputCooldown = 0.15f;  // 같은 프레임/연타 중복 방지
 
+    [Header("Handles (Preplaced)")]
+    [Tooltip("씬에 미리 배치한 왼쪽 -> 중앙으로 이동하는 핸들들")]
+    public RectTransform[] leftHandles;
+    [Tooltip("씬에 미리 배치한 오른쪽 -> 중앙으로 이동하는 핸들들")]
+    public RectTransform[] rightHandles;
+
+    [Header("Optional: 자동 수집")]
+    [Tooltip("켜면 아래 그룹의 자식들을 순서대로 핸들 배열로 채움")]
+    public bool autoCollectChildren = false;
+    public RectTransform leftGroup;   // 자식들을 leftHandles로 자동 수집
+    public RectTransform rightGroup;  // 자식들을 rightHandles로 자동 수집
+
     // ==== 내부 상태 ====
-    readonly List<RectTransform> leftHandles = new();
-    readonly List<RectTransform> rightHandles = new();
-
-    // 풀(비활성 핸들 보관)
-    readonly Queue<RectTransform> pool = new();
-
-    float templateY;
-    float nextInputAllowedTime = -999f;
-    int lastBeatFired = -1;        // 마지막으로 성공 처리한 비트 인덱스
-    long lastLoopIndexFired = -1;   // 마지막으로 성공 처리한 루프 인덱스
-    bool _rebuildQueued;
+    int _activeBeats;                 // 실제 사용 비트 수 (beatsPerBar와 배열 길이의 min)
     int _cachedBeatsPerBar = -1;
+    bool _rebuildQueued;
 
-    Coroutine flashCo;
+    float _templateY;                 // 핸들 템플릿 기준 Y (첫 핸들로부터)
+    float _nextInputAllowedTime = -999f;
+    int _lastBeatFired = -1;
+    long _lastLoopIndexFired = -1;
+    Coroutine _flashCo;
+
+    // 캐시된 좌표/경계
+    Rect _lastTrackRectRect;
+    float _leftEdge, _rightEdge;
+    float _centerXLocal;
+    Vector3 _lastCenterWorld;
+    bool _hasCenterAnchor;
+
+    // 곡선 LUT(미세 최적화)
+    const int CurveSamples = 128;
+    readonly float[] _curveLut = new float[CurveSamples + 1];
 
     float PeriodSeconds =>
         Mathf.Max(0.0001f, (60f / Mathf.Max(1f, bpm)) * Mathf.Max(1, beatsPerBar) * Mathf.Max(1, barsPerLoop));
 
     void Awake()
     {
-        if (!trackRect || !handleTemplate) return;
-        if (handleTemplate.gameObject.activeSelf) handleTemplate.gameObject.SetActive(false);
-        templateY = handleTemplate.anchoredPosition.y;
-        BuildHandles();
+        if (autoCollectChildren) CollectChildren();
+        ValidateHandles(true);   // 경고/세팅
+        BuildCurveLut();
+        CacheLayoutImmediate(true);
+        BuildHandles();          // 활성/비활성 토글만
     }
 
+#if UNITY_EDITOR
     void OnValidate()
     {
-        _rebuildQueued = true; // 여기선 플래그만 세팅
-#if UNITY_EDITOR
+        _rebuildQueued = true;
         UnityEditor.EditorApplication.delayCall += () =>
         {
             if (this == null) return;
             if (!_rebuildQueued) return;
             if (!Application.isPlaying)
             {
-                BuildHandles();   // 에디터 정지 상태에서만 즉시 빌드
+                if (autoCollectChildren) CollectChildren();
+                ValidateHandles(false);
+                BuildCurveLut();
+                CacheLayoutImmediate(true);
+                BuildHandles();
                 _rebuildQueued = false;
             }
         };
-#endif
     }
+#endif
 
     void LateUpdate()
     {
         if (_rebuildQueued && Application.isPlaying)
         {
-            BuildHandles();         // 플레이 중에는 다음 프레임에 안전하게
+            if (autoCollectChildren) CollectChildren();
+            ValidateHandles(false);
+            BuildCurveLut();
+            CacheLayoutImmediate(true);
+            BuildHandles();
             _rebuildQueued = false;
         }
 
         if (_cachedBeatsPerBar != beatsPerBar)
         {
-            BuildHandles();         // 런타임에 비트 수 바뀌면 리빌드
+            BuildHandles(); // beatsPerBar 변경 시 활성 개수만 갱신
         }
-    }
-
-    // ==== 풀링 기반 핸들 빌드 ====
-    void BuildHandles()
-    {
-        if (!trackRect || !handleTemplate) return;
-
-        // 현재 활성 핸들들을 모두 풀에 반환(SetActive=false)
-        ReturnAllToPool(leftHandles);
-        ReturnAllToPool(rightHandles);
-        leftHandles.Clear();
-        rightHandles.Clear();
-
-        // 필요 개수만큼 풀 보충(좌/우 합계 = beatsPerBar * 2)
-        EnsurePoolSize(beatsPerBar * 2);
-
-        // 좌/우에 원하는 수만큼 렌트해서 활성화
-        for (int i = 0; i < beatsPerBar; i++) leftHandles.Add(RentHandle());
-        for (int i = 0; i < beatsPerBar; i++) rightHandles.Add(RentHandle());
-
-        _cachedBeatsPerBar = beatsPerBar;
-    }
-
-    void ReturnAllToPool(List<RectTransform> list)
-    {
-        for (int i = 0; i < list.Count; i++)
-        {
-            ReturnHandle(list[i]);
-        }
-    }
-
-    void EnsurePoolSize(int desiredTotal)
-    {
-        while (pool.Count < desiredTotal)
-        {
-            var h = Instantiate(handleTemplate, trackRect);
-            CopyRect(handleTemplate, h);
-            h.gameObject.SetActive(false);
-            pool.Enqueue(h);
-        }
-    }
-
-    RectTransform RentHandle()
-    {
-        var h = (pool.Count > 0) ? pool.Dequeue() : Instantiate(handleTemplate, trackRect);
-        CopyRect(handleTemplate, h);   // 템플릿 설정 동기화
-        h.gameObject.SetActive(true);
-        return h;
-    }
-
-    void ReturnHandle(RectTransform h)
-    {
-        if (!h) return;
-        h.gameObject.SetActive(false);
-        pool.Enqueue(h);
-    }
-
-    void CopyRect(RectTransform src, RectTransform dst)
-    {
-        dst.anchorMin = src.anchorMin; dst.anchorMax = src.anchorMax;
-        dst.pivot = src.pivot; dst.sizeDelta = src.sizeDelta;
-        dst.localScale = src.localScale; dst.rotation = src.rotation;
     }
 
     void Update()
     {
-        if (!trackRect || leftHandles.Count == 0 || rightHandles.Count == 0) return;
+        if (!trackRect || _activeBeats <= 0) return;
+
+        CacheLayoutImmediate(false);
 
         float period = PeriodSeconds;
         float t = Time.unscaledTime; // 타임스케일 무시(UI/입력 일관)
-        float norm = Mathf.Repeat(t / period, 1f); // 0..1
-        long loopIndex = (long)Mathf.Floor(t / period);
+        float norm = t / period;
+        norm = norm - Mathf.Floor(norm); // 0..1
+        long loopIndex = (long)(t / period);
 
         // 위치 계산
-        var r = trackRect.rect;
-        float leftEdge = r.xMin + leftPaddingPx;
-        float rightEdge = r.xMax - rightPaddingPx;
-        float centerX = centerAnchor
-            ? trackRect.InverseTransformPoint(centerAnchor.position).x
-            : (leftEdge + rightEdge) * 0.5f;
-        float y = overrideY ? fixedY : templateY;
+        float y = overrideY ? fixedY : _templateY;
+        int N = _activeBeats;
+        float invN = 1f / N;
 
-        int N = beatsPerBar;
         for (int i = 0; i < N; i++)
         {
-            float phase = Mathf.Repeat(norm + (float)i / N, 1f); // 0 -> 1 도착
-            float eased = Mathf.Clamp01(motionCurve.Evaluate(phase));
+            float phase = norm + i * invN;
+            phase = phase - Mathf.Floor(phase);      // 0..1
+            float eased = EvalCurveFast(phase);      // LUT
 
-            float xL = Mathf.Lerp(leftEdge, centerX, eased);
-            float xR = Mathf.Lerp(rightEdge, centerX, eased);
+            float xL = Mathf.Lerp(_leftEdge, _centerXLocal, eased);
+            float xR = Mathf.Lerp(_rightEdge, _centerXLocal, eased);
 
-            leftHandles[i].anchoredPosition = new Vector2(xL, y);
-            rightHandles[i].anchoredPosition = new Vector2(xR, y);
+            if (leftHandles[i])
+                leftHandles[i].anchoredPosition = new Vector2(xL, y);
+            if (rightHandles[i])
+                rightHandles[i].anchoredPosition = new Vector2(xR, y);
         }
 
         // 입력
-        if (Input.GetKeyDown(KeyCode.Space)
-            && t >= nextInputAllowedTime)
+        if (Input.GetKeyDown(KeyCode.Space) && t >= _nextInputAllowedTime)
         {
-            nextInputAllowedTime = t + inputCooldown; // 중복 입력 쿨다운
+            _nextInputAllowedTime = t + inputCooldown;
             TryJudge(norm, period, loopIndex);
         }
     }
 
-    // 가장 가까운 도착 시점과 그 "비트 인덱스"를 반환
+    // ==== 핸들 준비(활성/비활성만) ====
+    void BuildHandles()
+    {
+        if (!trackRect) return;
+
+        // 실제 사용할 개수 = beatsPerBar 와 두 배열 길이의 최소값
+        _activeBeats = Mathf.Min(
+            Mathf.Max(1, beatsPerBar),
+            Mathf.Min(leftHandles?.Length ?? 0, rightHandles?.Length ?? 0)
+        );
+
+        // 초과분 비활성 / 사용분 활성
+        ToggleArray(leftHandles, _activeBeats);
+        ToggleArray(rightHandles, _activeBeats);
+
+        // Y 기준값은 첫 활성 핸들의 y를 사용
+        _templateY = 0f;
+        for (int i = 0; i < _activeBeats; i++)
+        {
+            if (leftHandles[i])
+            {
+                _templateY = leftHandles[i].anchoredPosition.y;
+                break;
+            }
+        }
+
+        _cachedBeatsPerBar = beatsPerBar;
+    }
+
+    static void ToggleArray(RectTransform[] arr, int activeCount)
+    {
+        if (arr == null) return;
+        for (int i = 0; i < arr.Length; i++)
+        {
+            if (!arr[i]) continue;
+            bool active = i < activeCount;
+            if (arr[i].gameObject.activeSelf != active)
+                arr[i].gameObject.SetActive(active);
+        }
+    }
+
+    // ==== 자동 수집 ====
+    void CollectChildren()
+    {
+        if (leftGroup)
+        {
+            int n = leftGroup.childCount;
+            leftHandles = new RectTransform[n];
+            for (int i = 0; i < n; i++)
+                leftHandles[i] = leftGroup.GetChild(i) as RectTransform;
+        }
+        if (rightGroup)
+        {
+            int n = rightGroup.childCount;
+            rightHandles = new RectTransform[n];
+            for (int i = 0; i < n; i++)
+                rightHandles[i] = rightGroup.GetChild(i) as RectTransform;
+        }
+    }
+
+    // ==== 유효성 검사 ====
+    void ValidateHandles(bool logWarnings)
+    {
+        int l = leftHandles?.Length ?? 0;
+        int r = rightHandles?.Length ?? 0;
+
+        if (l == 0 || r == 0)
+        {
+            if (logWarnings)
+                Debug.LogWarning("[RhythmBar] 핸들이 비어 있습니다. 인스펙터에 미리 배치한 RectTransform들을 드래그 앤 드롭하세요.");
+            return;
+        }
+        if (l != r && logWarnings)
+            Debug.LogWarning($"[RhythmBar] 좌/우 핸들 개수가 다릅니다. (left:{l}, right:{r}) 더 작은 쪽 기준으로 동작합니다.");
+
+        // 모든 핸들 Raycast Target 끄기(있다면)
+        for (int i = 0; i < l; i++)
+            if (leftHandles[i] && leftHandles[i].TryGetComponent<Image>(out var imgL)) imgL.raycastTarget = false;
+        for (int i = 0; i < r; i++)
+            if (rightHandles[i] && rightHandles[i].TryGetComponent<Image>(out var imgR)) imgR.raycastTarget = false;
+    }
+
+    // ==== 레이아웃 캐시 ====
+    void CacheLayoutImmediate(bool force)
+    {
+        if (!trackRect) return;
+
+        var r = trackRect.rect;
+        bool rectChanged = force || r.width != _lastTrackRectRect.width || r.height != _lastTrackRectRect.height;
+
+        if (rectChanged)
+        {
+            _lastTrackRectRect = r;
+            _leftEdge = r.xMin + leftPaddingPx;
+            _rightEdge = r.xMax - rightPaddingPx;
+        }
+
+        _hasCenterAnchor = centerAnchor;
+        if (_hasCenterAnchor)
+        {
+            Vector3 cw = centerAnchor.position;
+            if (force || (cw - _lastCenterWorld).sqrMagnitude > 0.000001f || rectChanged)
+            {
+                _lastCenterWorld = cw;
+                _centerXLocal = trackRect.InverseTransformPoint(cw).x;
+            }
+        }
+        else
+        {
+            _centerXLocal = (_leftEdge + _rightEdge) * 0.5f;
+        }
+    }
+
+    // ==== 곡선 LUT ====
+    void BuildCurveLut()
+    {
+        for (int i = 0; i <= CurveSamples; i++)
+        {
+            float u = (float)i / CurveSamples;
+            _curveLut[i] = motionCurve.Evaluate(u);
+        }
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    float EvalCurveFast(float u)
+    {
+        float f = u * CurveSamples;
+        int i = (int)f;
+        float t = f - i;
+        if (i < 0) return _curveLut[0];
+        if (i >= CurveSamples) return _curveLut[CurveSamples];
+        return _curveLut[i] + (_curveLut[i + 1] - _curveLut[i]) * t;
+    }
+
+    // ==== 판정 ====
     (float minDistSec, int nearestBeatIdx) GetNearestBeat(float norm, float period)
     {
-        int N = beatsPerBar;
+        int N = _activeBeats;
+        float invN = 1f / N;
+
         float minD = float.PositiveInfinity;
         int minIdx = -1;
 
         for (int i = 0; i < N; i++)
         {
-            float phase = Mathf.Repeat(norm + (float)i / N, 1f);
+            float phase = norm + i * invN;
+            phase -= Mathf.Floor(phase);
             float toNext = (1f - phase) * period;
             float sincePrev = phase * period;
             float d = (toNext < sincePrev) ? toNext : sincePrev;
@@ -211,31 +312,24 @@ public class RhythmBar : MonoBehaviour
 
     void TryJudge(float norm, float period, long loopIndex)
     {
-        // 0) 1단 점프 상태에서만
-        if (player == null || player.jumpCount != 1) return;
+        if (!player || player.jumpCount != 1) return;
 
-        // 1) 가장 가까운 비트
         var (d, beatIdx) = GetNearestBeat(norm, period);
         if (beatIdx < 0 || d > perfectWindow) return;
+        if (loopIndex == _lastLoopIndexFired && beatIdx == _lastBeatFired) return;
 
-        // 2) 같은 루프/같은 비트 중복 방지
-        if (loopIndex == lastLoopIndexFired && beatIdx == lastBeatFired) return;
-
-        // 3) 실제 더블점프 성공시에만 연출/잠금
-        bool ok = player.TryRhythmDoubleJump();
-        if (!ok) return;
+        if (!player.TryRhythmDoubleJump()) return;
 
         FlashDrum();
-
-        lastLoopIndexFired = loopIndex;
-        lastBeatFired = beatIdx;
+        _lastLoopIndexFired = loopIndex;
+        _lastBeatFired = beatIdx;
     }
 
     void FlashDrum()
     {
         if (!drum) return;
-        if (flashCo != null) StopCoroutine(flashCo);
-        flashCo = StartCoroutine(DrumFlashCo());
+        if (_flashCo != null) StopCoroutine(_flashCo);
+        _flashCo = StartCoroutine(DrumFlashCo());
     }
 
     IEnumerator DrumFlashCo()
@@ -244,10 +338,16 @@ public class RhythmBar : MonoBehaviour
         drum.color = Color.yellow;
         yield return new WaitForSecondsRealtime(0.25f);
         drum.color = original;
-        flashCo = null;
+        _flashCo = null;
     }
 
-    // 에디터 메뉴에서 수동 리빌드(선택)
-    [ContextMenu("Rebuild Handles (Pool)")]
-    void RebuildHandlesContext() => BuildHandles();
+    [ContextMenu("Rebuild Handles (No-Alloc)")]
+    void RebuildHandlesContext()
+    {
+        if (autoCollectChildren) CollectChildren();
+        ValidateHandles(false);
+        BuildCurveLut();
+        CacheLayoutImmediate(true);
+        BuildHandles();
+    }
 }

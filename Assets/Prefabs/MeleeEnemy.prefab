@@ -275,12 +275,17 @@ MonoBehaviour:
     m_Bits: 520
   wallCheckDistance: 1.5
   groundCheckDistance: 1.5
-  attackPrepTime: 0.5
+  attackPrepTime: 0.75
   attackSlashTime: 0.5
   attackMoveDistance: 1
   arriveDistance: 0.12
   flipDeadzone: 0.05
   blockedDebounce: 0.1
+  groundSnapDist: 0.35
+  groundStickSpeed: 20
+  footSkin: 0.02
+  stuckCheckInterval: 0.5
+  minProgressX: 0.03
   knockbackPower: 0.5
   knockbackTime: 0.7
   goldPrefab: {fileID: 1801450806037082462, guid: 9ec381856bd912a42929e2324a6c5031, type: 3}
@@ -338,8 +343,8 @@ Transform:
   m_GameObject: {fileID: 8337313258454211373}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.159, y: -0.0362, z: 0}
-  m_LocalScale: {x: 1, y: 2.3305652, z: 1}
+  m_LocalPosition: {x: -0.159, y: 0.0099, z: 0}
+  m_LocalScale: {x: 1, y: 2.2382748, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8526847707910129257}

@@ -17,7 +17,7 @@ public class StatAdditives
         health = 0;
         stack = 0;
         defense = 0f;
-        crit = 0.05f;
+        crit = 0.1f;
         knockback = 0f;
     }
 }

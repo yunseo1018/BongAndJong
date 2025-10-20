@@ -151,7 +151,7 @@ public class ArrowPatternController : MonoBehaviour
         float life = projectileRange / Mathf.Max(0.01f, projectileSpeed);
         if (bulletPooler != null)
         {
-            bulletPooler.SpawnBullet(origin, dirSign, projectileSpeed, life);
+            bulletPooler.SpawnBossBullet(origin, dirSign, projectileSpeed, life);
             SoundManager.instance.SoundPlayer(SoundType.RangeEnemyFire);
         }
         else Debug.LogWarning("[Arrow] bulletPooler 미지정 - 발사 스킵");

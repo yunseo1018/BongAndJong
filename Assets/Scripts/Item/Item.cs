@@ -19,6 +19,8 @@ public class Item : MonoBehaviour
     public float HoldTime = 3;
     public int itemIndex;
 
+    private bool itemDestroy = false;
+
     void Start()
     {
         itemNpc = InventoryUI.instance.itemNpc;
@@ -33,12 +35,17 @@ public class Item : MonoBehaviour
 
     void OnEnable()
     {
+        itemDestroy = false;
         Invoke("CollEnable", 1f);
     }
 
     void Update()
     {
         PickUpItemKey();
+
+        if (InventoryUI.instance.isScene && !itemDestroy && itemID == 1)
+            ItemSell();
+
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -198,6 +205,18 @@ public class Item : MonoBehaviour
 
         //#. 초기화
         PlayerManager.instance.playerInventory.boxItem.Clear();
+    }
+
+    //#. 박스 아이템 드랍중에 씬체인지 알아서 교체
+    public void ItemSell()
+    {
+        if (gameObject.activeSelf)
+        {
+            PlayerManager.instance.ItemSell(itemData); //아이템 판매 가격 Get
+            SoundManager.instance.SoundPlayer(SoundType.Gold);
+            itemDestroy = true;
+            Destroy(gameObject);
+        }
     }
 
     void CollEnable()

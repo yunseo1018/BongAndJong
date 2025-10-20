@@ -18,7 +18,7 @@ MonoBehaviour:
   description: "\uC774 \uCC28\uAC00 \uC2DD\uAE30\uC804\uC5D0 \uB3CC\uC544\uC624\uACA0\uC18C"
   effect: "\uCE58\uBA85\uD0C0 10% \uC99D\uAC00, 2% \uD655\uB960\uB85C \uCCB4\uB825\uC774
     30%\uC778 \uC801 \uCC98\uD615\uD569\uB2C8\uB2E4."
-  price: 1200
+  price: 1500
   synergyTypes: 00000000
   stat:
     attackDamage: 0
@@ -31,5 +31,6 @@ MonoBehaviour:
     paryyingRange: 0
     paryyingDamage: 0
     knockbackPower: 0
+    goldPer: 0
     increaseHealth: 0
     increaseStack: 0

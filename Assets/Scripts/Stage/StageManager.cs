@@ -174,6 +174,7 @@ public class StageManager : MonoBehaviour
                     player.transform.position = shopAgo_1[1].playerPos;
 
                     confiner.m_BoundingShape2D = shopAgo_1[1].coll;
+                    
                     return;
                 }
 
@@ -184,6 +185,7 @@ public class StageManager : MonoBehaviour
                     player.transform.position = shopAgo_2[1].playerPos;
 
                     confiner.m_BoundingShape2D = shopAgo_2[1].coll;
+                    
                     return;
                 }
 
@@ -247,7 +249,36 @@ public class StageManager : MonoBehaviour
         switch (doorKind)
         {
             case 0:
-                //#. 적 스폰
+                //#. 골드 스테이지 적 스폰
+                //#. Shop Ago
+                if (stageIndex == 6)
+                {
+                    Debug.Log("1스테이지 상점 AGO");
+                    for (int i = 0; i < shopAgo_1[0].meleeSpawner.Count; i++)
+                        enemyPooler.SpawnMelee(shopAgo_1[0].meleeSpawner[i]);
+                    for (int i = 0; i < shopAgo_1[0].rangeSpawner.Count; i++)
+                        enemyPooler.SpawnRange(shopAgo_1[0].rangeSpawner[i]);
+                    return;
+                }
+                //#. Shop Ago
+                if (stageIndex == 13)
+                {
+                    Debug.Log("2스테이지 상점 AGO");
+                    for (int i = 0; i < shopAgo_2[0].meleeSpawner.Count; i++)
+                        enemyPooler.SpawnMelee(shopAgo_2[0].meleeSpawner[i]);
+                    for (int i = 0; i < shopAgo_2[0].rangeSpawner.Count; i++)
+                        enemyPooler.SpawnRange(shopAgo_2[0].rangeSpawner[i]);
+
+                    if (stageIndex >= 7)
+                    {
+                        //#. 중간보스 스폰
+                        for (int i = 0; i < shopAgo_2[0].bigSpawner.Count; i++)
+                            enemyPooler.SpawnBig(shopAgo_2[0].bigSpawner[i]);
+                    }
+                    return;
+                }
+
+                //#. Basic
                 for (int i = 0; i < goldStage[stageIndex].meleeSpawner.Count; i++)
                     enemyPooler.SpawnMelee(goldStage[stageIndex].meleeSpawner[i]);
                 for (int i = 0; i < goldStage[stageIndex].rangeSpawner.Count; i++)
@@ -261,7 +292,36 @@ public class StageManager : MonoBehaviour
                 }
                 break;
             case 1:
-                //#. 적 스폰
+                //#. 아이템 스테이지 적 스폰
+                //#. Shop Ago
+                if (stageIndex == 6)
+                {
+                    Debug.Log("1스테이지 상점 AGO");
+                    for (int i = 0; i < shopAgo_1[1].meleeSpawner.Count; i++)
+                        enemyPooler.SpawnMelee(shopAgo_1[1].meleeSpawner[i]);
+                    for (int i = 0; i < shopAgo_1[1].rangeSpawner.Count; i++)
+                        enemyPooler.SpawnRange(shopAgo_1[1].rangeSpawner[i]);
+                    return;
+                }
+                //#. Shop Ago
+                if (stageIndex == 13)
+                {
+                    Debug.Log("2스테이지 상점 AGO");
+                    for (int i = 0; i < shopAgo_2[1].meleeSpawner.Count; i++)
+                        enemyPooler.SpawnMelee(shopAgo_2[1].meleeSpawner[i]);
+                    for (int i = 0; i < shopAgo_2[1].rangeSpawner.Count; i++)
+                        enemyPooler.SpawnRange(shopAgo_2[1].rangeSpawner[i]);
+
+                    if (stageIndex >= 7)
+                    {
+                        //#. 중간보스 스폰
+                        for (int i = 0; i < shopAgo_2[1].bigSpawner.Count; i++)
+                            enemyPooler.SpawnBig(shopAgo_2[1].bigSpawner[i]);
+                    }
+                    return;
+                }
+
+                //#. Basic
                 for (int i = 0; i < itemStage[stageIndex].meleeSpawner.Count; i++)
                     enemyPooler.SpawnMelee(itemStage[stageIndex].meleeSpawner[i]);
                 for (int i = 0; i < itemStage[stageIndex].rangeSpawner.Count; i++)

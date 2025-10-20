@@ -472,7 +472,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 515928562345996150, guid: a77b1ca0d58efc341aba46a5f73d6b22, type: 3}
   maxDetectRange: 6
   minDetectRange: 3
-  chargeTime: 1.2
+  chargeTime: 1
   chargeTimer: 0
   projectileRange: 15
   projectileSpeed: 15
@@ -515,7 +515,7 @@ MonoBehaviour:
   popupPool: {fileID: 0}
   enemyPooler: {fileID: 0}
   enemyHpBar: {fileID: 2137240119180361130}
-  maxHealth: 100
+  maxHealth: 50
   currentHealth: 0
   enemyDestroy: {fileID: 1096390392894698366, guid: ddd2c2641be3e9549b744682fecd4b8f, type: 3}
 --- !u!1001 &913404515080668598

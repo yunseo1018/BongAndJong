@@ -6,8 +6,6 @@ public class DoorTrigger : MonoBehaviour
     public FadeController fade;
     public StageManager stageManager;
     public CompensationBox compensationBox;
-    public Gold gold;
-    public Postion postion;
 
     [Header("# 팝업 띄울 오프셋")]
     public Vector3 worldOffset = new Vector3(0, -2f, 0);
@@ -58,10 +56,6 @@ public class DoorTrigger : MonoBehaviour
                 //#. 화폐교환
                 PlayerManager.instance.totalGold += 500;
             }
-
-            //#. 수거
-            gold.GetGold();
-            postion.GetPostion();
 
             //#. 스테이지 관련
             isTransitioning = true;

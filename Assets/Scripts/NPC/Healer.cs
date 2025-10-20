@@ -45,6 +45,5 @@ public class Healer : MonoBehaviour
     {
         soldOut.SetTrigger("SoldOut");
         playerHP.Heal(healAmount);
-        //Destroy(gameObject);
     }
 }

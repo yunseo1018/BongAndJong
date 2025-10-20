@@ -8,6 +8,7 @@ public enum SoundType
     PlayerHit,
     PlayerJump,
     Attack,
+    Jong,
     RangeEnemyFire,
     SlotMove,
     Gold,
@@ -28,6 +29,7 @@ public class SoundManager : MonoBehaviour
     [Header("# 플레이어 클립")]
     [SerializeField] private AudioClip playerHit;
     [SerializeField] private AudioClip attack;
+    [SerializeField] private AudioClip jong;
     [SerializeField] private AudioClip playerJump;
 
     [Header("# 에너미 클립")]
@@ -73,12 +75,14 @@ public class SoundManager : MonoBehaviour
     public void SoundPlayer(SoundType type)
     {
         AudioClip clip = null;
+        bool enemySound = false;
 
         // 오디오 클립 Select
         switch(type)
         {
             case SoundType.EnemyHit:
                 clip = enemyHit;
+                enemySound = true;
                 break;
             case SoundType.PlayerHit:
                 clip = playerHit;
@@ -88,6 +92,9 @@ public class SoundManager : MonoBehaviour
                 break;
             case SoundType.Attack:
                 clip = attack;
+                break;
+            case SoundType.Jong:
+                clip = jong;
                 break;
             case SoundType.RangeEnemyFire:
                 clip = rangeEnemyFire;
@@ -123,6 +130,11 @@ public class SoundManager : MonoBehaviour
         {
             if (!source.isPlaying)
             {
+                if (enemySound)
+                {
+                    source.volume = 0.2f;
+                }
+
                 source.PlayOneShot(clip);
                 return;
             }

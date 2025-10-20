@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditorInternal.Profiling.Memory.Experimental.FileFormat;
 using UnityEngine;
 
 
@@ -15,9 +14,6 @@ public class WaveSet
 
     [Header("스폰 템포")]
     public float spacing = 0.1f;      // 한 마리씩 간격
-
-    [Header("옵션")]
-    public float chaseRangeOverride = 100f; // 스폰 직후 추격범위 강제
 
     public int TotalPerSide => Mathf.Max(0, melee) + Mathf.Max(0, range) + Mathf.Max(0, big);
 }

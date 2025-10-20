@@ -275,7 +275,7 @@ MonoBehaviour:
     m_Bits: 520
   wallCheckDistance: 1.5
   groundCheckDistance: 1.5
-  attackPrepTime: 0.75
+  attackPrepTime: 0.5
   attackSlashTime: 0.5
   attackMoveDistance: 1
   arriveDistance: 0.12
@@ -293,7 +293,7 @@ MonoBehaviour:
   tossForceMax: 5
   playerHP: {fileID: 0}
   healthBarCanvas: {fileID: 7753926991937759268}
-  isMagicBall: 0
+  attackColl: {fileID: 7031582472886797918}
 --- !u!114 &7635936164446546166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -311,7 +311,7 @@ MonoBehaviour:
   popupPool: {fileID: 0}
   enemyPooler: {fileID: 0}
   enemyHpBar: {fileID: 9190739688305954980}
-  maxHealth: 100
+  maxHealth: 50
   currentHealth: 0
   enemyDestroy: {fileID: 1096390392894698366, guid: ddd2c2641be3e9549b744682fecd4b8f, type: 3}
   isAttack: 0

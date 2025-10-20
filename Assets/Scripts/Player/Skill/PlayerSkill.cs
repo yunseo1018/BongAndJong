@@ -24,6 +24,7 @@ public class PlayerSkill : MonoBehaviour
     public Image spesial;
     public bool useParrying;
     public bool useSpesial;
+    public int useSkillAmount = 30;
 
     [Header("콤보 설정 (3콤보)")]
     public float[] totalRatios = { 1.00f, 1.00f, 1.00f };
@@ -42,6 +43,8 @@ public class PlayerSkill : MonoBehaviour
 
     [Space(10f)]
     [HideInInspector] public bool useSkill = true;
+    [HideInInspector] public bool parryingUse = true;
+    [HideInInspector] public bool synergyUse = true;
     private bool notDoubleSkill;
     int skillNum = 0;
 
@@ -175,20 +178,22 @@ public class PlayerSkill : MonoBehaviour
             Skill(1);
             useParrying = true;
             parryingTimer = 0;
-            useSkill = false;
+            parryingUse = false;
             StartCoroutine(UsingSkill(1));
         }
 
         //#. 스페셜 공격
         if (isSpesialSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.Q))
         {
-            if (stackManager.currentStackHP >= 25 && synergySkill.synergyKind != SynergyKind.None)
+            if (stackManager.currentStackHP >= useSkillAmount && synergySkill.synergyKind != SynergyKind.None)
             {
+                SoundManager.instance.SoundPlayer(SoundType.Jong);
                 animator.SetTrigger("isJong");
                 stackManager.Boom();
                 SpecialTimer = 0;
-                useSkill = false;
+                synergyUse = false;
                 synergySkill.UseSynergySkill();
+                Invoke(nameof(EndSpesial), skillDurations[2]);
                 StartCoroutine(UsingSkill(2));
             }
             else
@@ -249,7 +254,7 @@ public class PlayerSkill : MonoBehaviour
 
     void StartCombo()
     {
-        CancelInvoke(nameof(EndSpesial));
+        CancelInvoke(nameof(EndNomalAttack));
         isAttacking = true;
         useSkill = false;
         comboIndex = 0;
@@ -284,14 +289,14 @@ public class PlayerSkill : MonoBehaviour
         {
             // 마지막 타: 지연 후 해제
             // (여기선 CancelInvoke 안 함 — StartCombo에서 새 콤보 시작 시 정리됨)
-            Invoke(nameof(EndSpesial), finalEndDelay);
+            Invoke(nameof(EndNomalAttack), finalEndDelay);
         }
         else
         {
             // 중간에서 끊김: 즉시 해제
             useSkill = true;
             // 혹시 있을지 모를 예약 클린업 (방어적으로 OK)
-            CancelInvoke(nameof(EndSpesial));
+            CancelInvoke(nameof(EndNomalAttack));
         }
     }
 
@@ -299,22 +304,24 @@ public class PlayerSkill : MonoBehaviour
     {
         if (index < skillColliders.Length)
         {
-            useSkill = false;
+            parryingUse = false;
             StartCoroutine(EnableSkillCollider(index));
         }
     }
 
+    //#. 현재 시너지
     void CurGetSynergy()
     {
         switch (PlayerManager.instance.playerInventory.CurSynergyType())
         {
-            case "무구": spesialCoolTime = 2; break;
+            case "광폭": spesialCoolTime = 6; break;
             case "법보": spesialCoolTime = 6; break;
             case "부적": spesialCoolTime = 5; break;
             default: spesialCoolTime = 0; break;
         }
     }
 
+    //#. 스킬 쿨타임 UI
     void SkillReuse()
     {
         parryingTimer += Time.deltaTime;
@@ -332,6 +339,7 @@ public class PlayerSkill : MonoBehaviour
         spesial.fillAmount = Mathf.Clamp01(SpecialTimer / finalSpecialCd);
     }
 
+    //#. 시너지 아이콘
     void UpdateIconSkill()
     {
         if (notDoubleSkill)
@@ -342,22 +350,24 @@ public class PlayerSkill : MonoBehaviour
         else
         {
             parrying.color = Color.white;
-            if (stackManager.currentStackHP >= 20 && synergySkill.synergyKind != SynergyKind.None)
+            if (stackManager.currentStackHP >= useSkillAmount && synergySkill.synergyKind != SynergyKind.None)
                 spesial.color = Color.white;
             else
                 spesial.color = Color.clear;
         }
     }
 
+    //#. 스킬 시전시 움직이지 못하게
     IEnumerator EnableSkillCollider(int index)
     {
         skillColliders[index].enabled = true;
         yield return new WaitForSeconds(skillDurations[index]);
         skillColliders[index].enabled = false;
         useParrying = false;
-        if (!isAttacking) useSkill = true;
+        parryingUse = true;
     }
 
+    //#. 동시에 스킬 쓰지못하게
     IEnumerator UsingSkill(int index)
     {
         skillNum = index;
@@ -366,9 +376,14 @@ public class PlayerSkill : MonoBehaviour
         notDoubleSkill = false;
     }
 
-    public void EndSpesial()
+    public void EndNomalAttack()
     {
         useSkill = true;
+    }
+
+    public void EndSpesial()
+    {
+        synergyUse = true;
     }
 
     void SnapFacingToCurrentInput()

@@ -14,6 +14,11 @@ public class DamgePopup : MonoBehaviour
     private Color textColor;
     private DamagePopupPooler pool;
 
+    [Header("# 폰트 사이즈")]
+    [SerializeField] int minFontSize = 35;
+    [SerializeField] int maxFontSize = 120;
+    [SerializeField] float damageMaxForFull = 30f; // 이 데미지에서 max 폰트 도달
+
     void Awake()
     {   
         damgeText = GetComponent<Text>();
@@ -26,24 +31,14 @@ public class DamgePopup : MonoBehaviour
         damgeText.text = damge.ToString();
         damgeText.color = textCol;
         transform.position = spawnPosition;
-        //#.페이드인 페이드아웃 할지말지 고민중
-        //textColor.a = 1f;
-        //damgeText.color = textColor;
-        velocity = new Vector3(Random.Range(-2f, 2f), Random.Range(3f, 7f), 0);
+        
+        velocity = new Vector3(Random.Range(-1f, 2f), Random.Range(3f, 7f), 0);
 
-        //#. Damage에 따라 FontSize 변경
-        if (damge <= 6)
-        {
-            damgeText.fontSize = 45; 
-        }
-        else if (damge <= 8)
-        {
-            damgeText.fontSize = 55; 
-        }
-        else if (damge <= 10)
-        {
-            damgeText.fontSize = 80;
-        }
+        float t = Mathf.InverseLerp(0f, damageMaxForFull, damge);
+        t = t * t; // 가속(끝으로 갈수록 빠르게 커짐)
+        float font = Mathf.Lerp(minFontSize, maxFontSize, t);
+        damgeText.fontSize = Mathf.RoundToInt(font);
+        //Debug.Log("팝업");
     }
 
     void Update()
@@ -51,14 +46,6 @@ public class DamgePopup : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
         transform.position += velocity * Time.deltaTime;
 
-        //#.페이드인 페이드아웃 할지말지 고민중
-        //textColor.a -= fadeSpeed * Time.deltaTime;
-        //damgeText.color = textColor;
-
-        /*if(textColor.a <= 0f)
-        {
-            pool.ReturnPopup(this.gameObject);
-        }*/
         timer += Time.deltaTime;
         if(timer  >= lifeTime)
         {

@@ -172,7 +172,7 @@ public class PlayerManager : MonoBehaviour
     IEnumerator PlayerDie()
     {
         yield return new WaitForSeconds(3f);
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(2);
     }
 
     //#.모든 스탯 업그레이드

@@ -61,15 +61,13 @@ public class MagicalBall : MonoBehaviour
         {
             case "MeleeEnemy":
                 MeleeEnemyAI meleeLogic = collision.GetComponent<MeleeEnemyAI>();
-                meleeLogic.ApplyKnockback(transform.position);
+                meleeLogic.MagicBallKnockback();
                 MeleeEnemyHP meleeHP = collision.GetComponent<MeleeEnemyHP>();
-                Debug.Log("근접");
                 meleeHP.TakeDamge(finalDamage);
                 break;
             case "RangeEnemy":
-                Debug.Log("원거리");
                 RangeEnemyAI rangeLogic = collision.GetComponent<RangeEnemyAI>();
-                rangeLogic.ApplyKnockback(transform.position);
+                rangeLogic.MagicBallKnockback();
                 RangeEnemyHP RangeHP = collision.GetComponent<RangeEnemyHP>();
                 RangeHP.TakeDamge(finalDamage);
                 break;
@@ -86,13 +84,11 @@ public class MagicalBall : MonoBehaviour
                 playerPooler.ReturnMagicBall(gameObject);
                 break;
         }
-
     }
 
     void ReturnSelf()
     {
-        if(gameObject.activeSelf)
-            playerPooler.ReturnMagicBall(gameObject);
+        playerPooler.ReturnMagicBall(gameObject);
     }
 
 }

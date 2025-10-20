@@ -16,7 +16,7 @@ public class CompensationBox : MonoBehaviour
     public Vector3 showPos;
     public bool isOpen = false;
     public bool isUse = false;
-    int curStageKill = 0;
+    public int curStageKill = 0;
 
     [Header("# Gold")]
     public ObjectPooler goldPooler;
@@ -48,14 +48,29 @@ public class CompensationBox : MonoBehaviour
     void Update()
     {
         //#. 해당 스테이지 킬 수 만족하면 보상 rock 해제
-        if (stageManager.stageIndex >= 7)
+        if (stageManager.stageIndex == 6 || stageManager.stageIndex == 13)
         {
-            curStageKill = stageManager.goldStage[stageManager.stageIndex].curStageKill
-                         + stageManager.goldStage[stageManager.stageIndex].bigSpawner.Count;
+            if (stageManager.stageIndex == 6)
+            {
+                curStageKill = stageManager.shopAgo_1[0].curStageKill;
+            }
+            else
+            {
+                curStageKill = stageManager.shopAgo_2[0].curStageKill
+                             + stageManager.shopAgo_2[0].bigSpawner.Count;
+            }
         }
         else
         {
-            curStageKill = stageManager.goldStage[stageManager.stageIndex].curStageKill;
+            if (stageManager.stageIndex >= 7)
+            {
+                curStageKill = stageManager.goldStage[stageManager.stageIndex].curStageKill
+                             + stageManager.goldStage[stageManager.stageIndex].bigSpawner.Count;
+            }
+            else
+            {
+                curStageKill = stageManager.goldStage[stageManager.stageIndex].curStageKill;
+            }
         }
 
         if (PlayerManager.instance.killCount >= curStageKill)
@@ -117,7 +132,7 @@ public class CompensationBox : MonoBehaviour
     //#. GoldBox
     void GoldDrop()
     {
-        int goldCount = Random.Range(5, 11);
+        int goldCount = Random.Range(20, 40);
         for (int i = 0; i < goldCount; i++)
         {
             float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;

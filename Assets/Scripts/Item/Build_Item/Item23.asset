@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 394070542, guid: e83c62579dfb3c8449f3eadcab02a6b9, type: 3}
   description: "\uACE0\uB824 \uAC11\uC637"
   effect: "\uBC1B\uB294 \uD53C\uD574 10% \uAC10\uC18C\uD569\uB2C8\uB2E4."
-  price: 1200
+  price: 1500
   synergyTypes: 00000000
   stat:
     attackDamage: 0
@@ -30,5 +30,6 @@ MonoBehaviour:
     paryyingRange: 0
     paryyingDamage: 0
     knockbackPower: 0
+    goldPer: 0
     increaseHealth: 0
     increaseStack: 0

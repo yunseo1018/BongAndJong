@@ -14,8 +14,6 @@ public class SpecialSkill : MonoBehaviour
     public Transform player;
 
     [Header("# 시너지 효과")]
-    public MagicalBall magical;
-    public Amulet amulet;
     public ParticleSystem Gangta;
 
     [Header("# 시너지 참조")]
@@ -39,7 +37,7 @@ public class SpecialSkill : MonoBehaviour
     {
         switch (PlayerManager.instance.playerInventory.CurSynergyType())
         {
-            case "무구":
+            case "광폭":
                 synergyKind = SynergyKind.Gangta;
                 skill_Icon[0].sprite = skill_Sprites[0];
                 skill_Icon[1].sprite = skill_Sprites[0];
@@ -104,8 +102,8 @@ public class SpecialSkill : MonoBehaviour
         Gangta.Play();
         isGangta = true;
         yield return new WaitForSeconds(gangtaDuration);
-        isGangta = false;
         Gangta.Stop();
+        isGangta = false;
         StopCoroutine(UseGangta());
     }
 

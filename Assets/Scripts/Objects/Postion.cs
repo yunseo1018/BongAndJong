@@ -17,6 +17,12 @@ public class Postion : MonoBehaviour
         rigid = GetComponent<Rigidbody2D>();
     }
 
+    void Update()
+    {
+        if (InventoryUI.instance.isScene)
+            GetPostion();
+    }
+
     void OnEnable()
     {
         foreach (Collider2D coll in colls)
@@ -38,13 +44,14 @@ public class Postion : MonoBehaviour
         if (collision.CompareTag("Ground") || collision.CompareTag("Floor"))
             rigid.velocity =  new Vector2(0, rigid.velocity.y);
 
-        if (collision.CompareTag("Player"))
+        PlayerHP playerHP = PlayerManager.instance.playerHP;
+        if (collision.CompareTag("Player") && playerHP.currentHealth != playerHP.maxHealth)
         {
             //#. ·£´ý ÇÔ¼ö
             int healAmount = Random.Range(healMinValue, healMaxValue);
 
             PlayerManager.instance.playerHP.Heal(healAmount);
-            PlayerManager.instance.objectPooler.PostionReturnToPool(gameObject);
+            GetPostion();
         }
     }
 

@@ -47,6 +47,12 @@ public class MeleeEnemyHP : MonoBehaviour
         enemyHpBar.gameObject.SetActive(false); 
     }
 
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        gameObject.layer = orginLayer;
+    }
+
     void LateUpdate()
     {
         //#. 회전값 없음
@@ -73,10 +79,12 @@ public class MeleeEnemyHP : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("MagicBall"))
-            StartCoroutine(MagicBallKnockback());
+        {
+            //StartCoroutine(MagicBallKnockback());
+        }
 
         //#. 플레이어에게 피격당함
-        if (collision.gameObject.name == "Attack")
+        if (collision.CompareTag("Attack"))
         {
             addStack.Attack();
             meleeEnemyAI.ApplyKnockback(collision.transform.position);
@@ -89,7 +97,6 @@ public class MeleeEnemyHP : MonoBehaviour
         
         if (player.playerSkill.useParrying && collision.CompareTag("Player")) //#. 패링 판단
         {
-            StopAllCoroutines();
             StartCoroutine(ParryingJudgment(player, playerHP));
         }
         else // #. 적 -> 플레이어 공격
@@ -102,12 +109,12 @@ public class MeleeEnemyHP : MonoBehaviour
     }
 
     //#. 매직볼 넉백시
-    IEnumerator MagicBallKnockback()
-    {
-        gameObject.layer = LayerMask.NameToLayer("NoMagicBall");
-        yield return new WaitForSeconds(2f);
-        gameObject.layer = orginLayer;
-    }
+    //IEnumerator MagicBallKnockback()
+    //{
+    //    gameObject.layer = LayerMask.NameToLayer("NoMagicBall");
+    //    yield return new WaitForSeconds(2f);
+    //    gameObject.layer = orginLayer;
+    //}
 
     //#. 패링 성공 여부 판단
     IEnumerator ParryingJudgment(Player player, PlayerHP playerHP)

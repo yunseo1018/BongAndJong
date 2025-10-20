@@ -14,6 +14,7 @@ TagManager:
   - BigEnemy
   - BossEnemy
   - MagicBall
+  - Attack
   layers:
   - Default
   - TransparentFX

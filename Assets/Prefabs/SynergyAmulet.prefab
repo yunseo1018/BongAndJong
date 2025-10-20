@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 8270178524314341137}
   - component: {fileID: 2773028259451245123}
   - component: {fileID: 6499161186326122106}
-  - component: {fileID: 548355658691633668}
   - component: {fileID: 8075648521012516130}
+  - component: {fileID: 548355658691633668}
   m_Layer: 12
   m_Name: SynergyAmulet
   m_TagString: Untagged
@@ -160,23 +160,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.0022312, y: 0.35807145}
   m_EdgeRadius: 0
---- !u!114 &548355658691633668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8580144557255890256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 759b3dbe954cce841ae2fe9211cb4ad6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerPooler: {fileID: 0}
-  minDamage: 10
-  maxDamage: 15
-  shotSpeed: 12
-  stayTime: 5
 --- !u!95 &8075648521012516130
 Animator:
   serializedVersion: 5
@@ -198,3 +181,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &548355658691633668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8580144557255890256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 759b3dbe954cce841ae2fe9211cb4ad6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerPooler: {fileID: 0}
+  minDamage: 10
+  maxDamage: 16
+  shotSpeed: 12
+  stayTime: 5

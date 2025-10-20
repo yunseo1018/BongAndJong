@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public enum EnemyLongState
@@ -170,6 +171,49 @@ public class RangeEnemyAI : MonoBehaviour
     void OnEnable()
     {
         ResetOnSpawn();
+    }
+
+    void OnDisable()
+    {
+        // 0) 코루틴/인보크 정리
+        StopAllCoroutines();
+        CancelInvoke();
+
+        // 1) 플래그/타이머 초기화
+        isAttacking = false;
+        _idleWaiting = false;
+        knockbackTimer = 0f;
+
+        // 2) 상태 리셋
+        currentState = EnemyLongState.Idle;
+
+        // 3) 물리 리셋 (다음 활성화 때 튀지 않도록)
+        if (rb)
+        {
+            rb.velocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+            // 필요하면 다음 2줄도 사용 (보통은 굳이 안 꺼도 OK)
+            // rb.Sleep();
+            // rb.WakeUp();
+        }
+
+        // 4) 애니메이터 리셋
+        if (animator)
+        {
+            // 다음 활성화 때 깔끔하게 시작되도록 트리거/불린 정리
+            animator.ResetTrigger("AttackReady");
+            animator.ResetTrigger("Atack");
+            animator.ResetTrigger("isHit");
+            animator.SetBool("isWalking", false);
+
+            // 바로 비활성화 직전에 강제로 원점 재평가하고 싶다면(선택):
+            // animator.Rebind();
+            // animator.Update(0f);
+        }
+
+        // 5) 히트 콜라이더/기타 이펙트 끄기 (이벤트 누락 대비 - 있으면)
+        // 예: if (weaponHitbox) weaponHitbox.enabled = false;
+
     }
 
     void Update()
@@ -433,14 +477,14 @@ public class RangeEnemyAI : MonoBehaviour
         if (faceRight && !movingRight) Flip();
         else if (!faceRight && movingRight) Flip();
 
-        // 사격 방향 고정 & origin 갱신(초기화)
+        //사격 방향 고정 & origin 갱신(초기화)
         fireDirection = faceRight ? 1 : -1;
         Vector3 origin = laserPosition.position;
         laser.enabled = true;
 
         animator.SetTrigger("AtackReady");
         // 4) 2초간 장전 (레이저 이징)
-        while (chargeTimer < chargeTime)
+        while (chargeTimer <= chargeTime)
         {
 
             //#. 넉백을 당했을땐 공격 취소
@@ -457,7 +501,7 @@ public class RangeEnemyAI : MonoBehaviour
             float rawT = Mathf.Clamp01(chargeTimer / chargeTime);
 
             // 레이저 폭 이징(ease-in)
-            float shrinkFinish = chargeTime - 1f;
+            float shrinkFinish = chargeTime - 0.2f;
             float t = Mathf.Clamp01(chargeTimer / shrinkFinish);
             float w = Mathf.Lerp(startWidth, endWidth, t * t);
             laser.startWidth = laser.endWidth = w;
@@ -523,7 +567,7 @@ public class RangeEnemyAI : MonoBehaviour
     void DieObjects()
     {
         //#. 골드
-        int goldCount = Random.Range(5, 11);
+        int goldCount = Random.Range(3, 6);
         for (int i = 0; i < goldCount; i++)
         {
             float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;
@@ -535,7 +579,7 @@ public class RangeEnemyAI : MonoBehaviour
         }
 
         //#. 포션 
-        bool postionPercent = Random.value <= 0.2;//#. 확률 20%
+        bool postionPercent = Random.value <= 0.1;//#. 확률 20%
         if (postionPercent)
         {
             Debug.Log("포션 획득");
@@ -674,7 +718,7 @@ public class RangeEnemyAI : MonoBehaviour
 
     //#. 넉백 처리
     public void ApplyKnockback(Vector2 forceSource)
-    {       
+    {
         // 1) 스턴 타이머 초기화
         knockbackTimer = knockbackTime;
         currentState = EnemyLongState.Idle;
@@ -691,6 +735,20 @@ public class RangeEnemyAI : MonoBehaviour
         rb.velocity = Vector2.zero;
         int dir = transform.position.x - forceSource.x > 0 ? 1 : -1;
         rb.MovePosition(rb.position + Vector2.right * dir * finalKnockback);
+
+        // 3) 히트 애니메이션
+        animator.SetTrigger("isHit");
+    }
+
+    //#. 매직볼 넉백시
+    public void MagicBallKnockback()
+    {
+        // 1) 스턴 타이머 초기화
+        knockbackTimer = knockbackTime;
+        currentState = EnemyLongState.Idle;
+
+        // 2) 속도 멈춤
+        rb.velocity = Vector2.zero;
 
         // 3) 히트 애니메이션
         animator.SetTrigger("isHit");

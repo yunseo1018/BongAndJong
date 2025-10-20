@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
     [HideInInspector] public PlayerSkill playerSkill;
     [HideInInspector] public ParryingSkill parryingLogic;
     [HideInInspector] public SpriteRenderer spriteRenderer;
-    Rigidbody2D rigid;
+    [HideInInspector] public Rigidbody2D rigid;
     PlayerHP playerHP;
     Animator animator;
         
@@ -86,7 +86,7 @@ public class Player : MonoBehaviour
 
         // #. 스킬 사용중이거나, 인벤토리 창 열었을때, x속도 초기화 및 애니메이션 => Idle
         // #. 바닥에서 공격할땐 속도 멈추기
-        if (!playerSkill.useSkill || isInven || isEsc)
+        if (!playerSkill.useSkill || !playerSkill.parryingUse  || !playerSkill.synergyUse || isInven || isEsc)
         {
             // #. 공중에서 공격할땐 기본 속도
             if (!canJump || !isGround) { Move(); return; }

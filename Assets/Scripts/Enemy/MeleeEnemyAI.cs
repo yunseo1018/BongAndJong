@@ -72,12 +72,10 @@ public class MeleeEnemyAI : MonoBehaviour
     private Animator animator;
     private Rigidbody2D rb;
     Collider2D coll;
+    public Collider2D attackColl;
 
     private bool movingRight = true;     //방향 플래그
     bool _idleWaiting = false;
-
-    //#. 매직볼 넉백
-    [HideInInspector] public bool isMagicBall;
 
     private EnemyState currentState = EnemyState.Patrol;
 
@@ -155,6 +153,48 @@ public class MeleeEnemyAI : MonoBehaviour
     void OnEnable()
     {
         ResetOnSpawn();
+    }
+
+    void OnDisable()
+    {
+        // 0) 코루틴/인보크 정리
+        StopAllCoroutines();
+        CancelInvoke();
+
+        // 1) 플래그/타이머 초기화
+        isAttacking = false;
+        _idleWaiting = false;
+        knockbackTimer = 0f;
+
+        // 2) 상태 리셋
+        currentState = EnemyState.Idle;
+
+        // 3) 물리 리셋 (다음 활성화 때 튀지 않도록)
+        if (rb)
+        {
+            rb.velocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+            // 필요하면 다음 2줄도 사용 (보통은 굳이 안 꺼도 OK)
+            // rb.Sleep();
+            // rb.WakeUp();
+        }
+
+        // 4) 애니메이터 리셋
+        if (animator)
+        {
+            // 다음 활성화 때 깔끔하게 시작되도록 트리거/불린 정리
+            animator.ResetTrigger("AttackReady");
+            animator.ResetTrigger("AttackSlash");
+            animator.ResetTrigger("isHit");
+            animator.SetBool("isWalking", false);
+
+            // 바로 비활성화 직전에 강제로 원점 재평가하고 싶다면(선택):
+            // animator.Rebind();
+            // animator.Update(0f);
+        }
+
+        // 5) 히트 콜라이더/기타 이펙트 끄기 (이벤트 누락 대비 - 있으면)
+        attackColl.enabled = false;
     }
 
     void Update()
@@ -374,7 +414,7 @@ public class MeleeEnemyAI : MonoBehaviour
     void DieObjects()
     {
         //#. 골드
-        int goldCount = Random.Range(5, 11);
+        int goldCount = Random.Range(3, 6);
         for (int i = 0; i < goldCount; i++)
         {
             float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;
@@ -386,7 +426,7 @@ public class MeleeEnemyAI : MonoBehaviour
         }
 
         //#. 포션 
-        bool postionPercent = Random.value <= 0.2;//#. 확률 20%
+        bool postionPercent = Random.value <= 0.1;//#. 확률 20%
         if (postionPercent)
         {
             Debug.Log("포션 획득");
@@ -604,6 +644,19 @@ public class MeleeEnemyAI : MonoBehaviour
         animator.SetTrigger("isHit");
     }
 
+    //#. 매직볼 넉백시
+    public void MagicBallKnockback()
+    {
+        // 1) 스턴 타이머 초기화
+        knockbackTimer = knockbackTime;
+        currentState = EnemyState.Idle;
+
+        // 2) 속도 멈춤
+        rb.velocity = Vector2.zero;
+
+        // 3) 히트 애니메이션
+        animator.SetTrigger("isHit");
+    }
 
     // 넉백 타이머 업데이트마다 마지막 피격 받았을 때의 타임을 갱신
     bool KnockbackStunTimer()

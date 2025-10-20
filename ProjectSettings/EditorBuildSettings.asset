@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/BeginScene.unity
     guid: 8c3c2ebb4acdea947bef368f6c142c2a
   - enabled: 1
+    path: Assets/Scenes/DescScene.unity
+    guid: c09f1a44775afa44f8db209f1a9dd115
+  - enabled: 1
     path: Assets/Scenes/MainScene.unity
     guid: 67f23a48ee1aac2418a44bd848ae5283
   m_configObjects: {}

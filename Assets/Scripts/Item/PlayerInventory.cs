@@ -118,7 +118,7 @@ public class PlayerInventory : MonoBehaviour
         switch (curSynergyIndex)
         {
             case 0:
-                curSynergyType = "公备";
+                curSynergyType = "堡气";
                 break;
             case 1:
                 curSynergyType = "过焊";

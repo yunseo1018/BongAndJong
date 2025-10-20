@@ -273,7 +273,7 @@ public class InventoryUI : MonoBehaviour
         bool isReplacing = PlayerManager.instance.playerInventory.isReplacing;
 
         // 인벤토리 사용가능 : 스탯 패널 비활성화되있을때, 아이템 교체중이 아닐때. 
-        if (!isShop && !isReplacing && !isEsc && Input.GetKeyDown(KeyCode.Tab))
+        if (!isShop && !isReplacing && !isEsc && !isScene && Input.GetKeyDown(KeyCode.Tab))
         {
             active = !active;
             isInventory = active;

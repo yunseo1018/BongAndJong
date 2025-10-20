@@ -54,6 +54,11 @@ public class BigEnemyHP : MonoBehaviour
         enemyHpBar.gameObject.SetActive(false);
     }
 
+    void OnDisable()
+    {
+        StopAllCoroutines();    
+    }
+
     void Update()
     {
         //#. 1.activeSelf : 자기 자신이 활성화 되어 있느는 확인 
@@ -132,7 +137,6 @@ public class BigEnemyHP : MonoBehaviour
         if (currentHealth <= 0)
         {
             Die();
-            StopAllCoroutines();
         }
 
         currentHealth = Mathf.Max(0, currentHealth);

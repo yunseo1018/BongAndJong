@@ -19,7 +19,6 @@ public class RangeEnemyHP : MonoBehaviour
 
     private float hideDelay = 20f;
     private float timer;
-    private bool canBeHit = true;
     private int orginLayer;
 
     private void Awake()
@@ -43,6 +42,12 @@ public class RangeEnemyHP : MonoBehaviour
 
         // 체력바 비활성화
         enemyHpBar.gameObject.SetActive(false);
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        gameObject.layer = orginLayer;
     }
 
     void LateUpdate()
@@ -71,33 +76,25 @@ public class RangeEnemyHP : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("MagicBall"))
-            StartCoroutine(MagicBallKnockback());
+        {
+            //StartCoroutine(MagicBallKnockback());
+        }
 
         //#. Attack 피격당함
-        if (collision.gameObject.name == "Attack" && canBeHit)
+        if (collision.CompareTag("Attack"))
         {
             addStack.Attack();
             rangeEnemyAI.ApplyKnockback(collision.transform.position);
-            //StartCoroutine(HitInvulnerability());
         }
     }
 
     //#. 매직볼 넉백시
-    IEnumerator MagicBallKnockback()
-    {
-        gameObject.layer = LayerMask.NameToLayer("NoMagicBall");
-        yield return new WaitForSeconds(2f);
-        gameObject.layer = orginLayer;
-    }
-
-    //#. 보류
-    IEnumerator HitInvulnerability()
-    {
-        // 잠깐 무적: 0.2초 동안 추가 피격 무시
-        canBeHit = false;
-        yield return new WaitForSeconds(0.5f);
-        canBeHit = true;
-    }
+    //IEnumerator MagicBallKnockback()
+    //{
+    //    gameObject.layer = LayerMask.NameToLayer("NoMagicBall");
+    //    yield return new WaitForSeconds(2f);
+    //    gameObject.layer = orginLayer;
+    //}
 
     public void TakeDamge(int damge)
     {

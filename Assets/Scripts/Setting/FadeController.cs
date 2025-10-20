@@ -16,7 +16,7 @@ public class FadeController : MonoBehaviour
 
     void Start()
     {
-        //StartCoroutine(FadeIn());
+        StartCoroutine(StartFade());
         //PlayerManager.instace.PlayerStop();
     }
 
@@ -28,6 +28,7 @@ public class FadeController : MonoBehaviour
     // 페이드 아웃 (밝은 → 어두운)
     IEnumerator FadeOut( int doorIndex)
     {
+        InventoryUI.instance.isScene = true;
         float elapsed = 0f;
         Color c = fadeImage.color;
         float startAlpha = 0f;
@@ -74,6 +75,29 @@ public class FadeController : MonoBehaviour
 
         PlayerManager.instance.PlayerSpawn();
         stageManager.EnemySpawn();
+    }
+
+    // 페이드 인(어두운 → 밝은)
+    IEnumerator StartFade()
+    {
+        float elapsed = 0f;
+        Color c = fadeImage.color;
+        float startAlpha = 1.5f;
+        float endAlpha = 0f;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
+            c.a = Mathf.Lerp(startAlpha, endAlpha, t);
+            fadeImage.color = c;
+
+            yield return null;
+        }
+
+        c.a = endAlpha;
+        fadeImage.color = c;
     }
 
 }

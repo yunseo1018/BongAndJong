@@ -97,6 +97,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gravity: -9.8
   lifeTime: 0.7
+  minFontSize: 50
+  maxFontSize: 150
+  damageMaxForFull: 30
 --- !u!114 &423361870529828095
 MonoBehaviour:
   m_ObjectHideFlags: 0

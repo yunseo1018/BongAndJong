@@ -96,6 +96,7 @@ public class BigEnemyAI : MonoBehaviour
     [SerializeField] private RectTransform healthBarCanvas;
     private Vector3 healthBarOriginalScale;
     private bool movingRight = true;     //¹æÇâ ÇÃ·¡±×
+    public Collider2D[] attackColl;
 
     BigEnemyState currentState = BigEnemyState.Patrol;
 
@@ -162,6 +163,13 @@ public class BigEnemyAI : MonoBehaviour
     void OnEnable()
     {
         ResetOnSpawn();
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        foreach(Collider2D coll in attackColl)
+            coll.enabled = false;
     }
 
     void Start()
@@ -409,7 +417,8 @@ public class BigEnemyAI : MonoBehaviour
             yield return StartCoroutine(ExecuteSkill(skill));
 
             // ÅÛÆ÷ Á¶Àý
-            yield return new WaitForSeconds(Random.Range(0.12f, 0.28f));
+            yield return new WaitForSeconds(Random.Range(2f, 4f));
+            //yield return new WaitForSeconds(Random.Range(0.12f, 0.28f));
         }
 
         isAttacking = false;
@@ -663,7 +672,6 @@ public class BigEnemyAI : MonoBehaviour
         bool postionPercent = Random.value <= 0.2;//#. È®·ü 20%
         if (postionPercent)
         {
-            Debug.Log("Æ÷¼Ç È¹µæ");
             float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;
             float force = Random.Range(tossForceMin, tossForceMax);
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
@@ -677,6 +685,7 @@ public class BigEnemyAI : MonoBehaviour
     public void Die()
     {
         currentState = BigEnemyState.Die;
+        rb.velocity = Vector2.zero;
         StopAllCoroutines();
     }
     

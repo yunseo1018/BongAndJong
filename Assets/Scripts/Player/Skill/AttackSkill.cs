@@ -10,21 +10,59 @@ public class AttackSkill : MonoBehaviour
     [Header("# Critical")]
     [SerializeField] private float critMultiplier = 1.5f; // 치명타 배율
 
+    // ★ 조건: 체력 30% 이하 + 인벤토리 아이템ID=26 보유 → +20% 데미지
+    float GetLowHpBonusMul()
+    {
+        var pm = PlayerManager.instance;
+        if (pm == null || pm.playerHP == null || pm.playerInventory == null)
+            return 1f;
+
+        // 체력 비율 체크
+        int cur = pm.playerHP.currentHealth;
+        int max = Mathf.Max(1, pm.playerHP.maxHealth);
+        bool lowHP = (cur <= 0.3f * max);
+
+        if (!lowHP) return 1f;
+
+        // 인벤토리에서 아이템 ID=26 보유 여부 체크
+        var items = pm.playerInventory.items;
+        if (items == null) return 1f;
+
+        for (int i = 0; i < items.Count; i++)
+        {
+            var it = items[i];
+            if (it != null && it.itmeId == "26") // ★ 여기서 it.id가 26인지 확인
+                return 1.2f;               // 20% 추가 데미지
+        }
+
+        return 1f;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         var aggr = RuntimeStatsAggregator.instance;
         float atkMul = aggr?.stats.mul.attackPower ?? 1f;
         float critChance = aggr?.stats.add.crit ?? 0.05f;
 
+        // 쌍룡검
+        float lowHpMul = GetLowHpBonusMul();
+
         // 최종 데미지
-        int finalDamage = Mathf.RoundToInt(baseDamage * atkMul);
+        int finalDamage = Mathf.RoundToInt(baseDamage * atkMul * lowHpMul);
+
+        // Gangta 시너지 확인
+        var special = PlayerManager.instance.player.GetComponentInChildren<SpecialSkill>();
+        if (special != null && special.isGangta)
+        {
+            finalDamage = Mathf.RoundToInt(finalDamage * 1.5f); // 50% 추가 데미지
+        }
 
         // 치명타 판정
         bool isCrit = Random.value < critChance;
         if (isCrit)
         {
             finalDamage = Mathf.RoundToInt(finalDamage * critMultiplier);
-            // TODO: 치명타 이펙트, 사운드 넣을 수 있음
+            // TODO: 치명타 이펙트, 사운드 넣기
         }
 
         //#. 에너미 데미지 적용

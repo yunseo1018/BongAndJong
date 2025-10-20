@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 4100997586015701728}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.99, y: 0.62, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -315,19 +315,19 @@ MonoBehaviour:
   requireSameFloor: 1
   reaimYawTime: 0.05
   dashMinRange: 1.4
-  dashMaxRange: 5
-  dashWindup: 1.5
+  dashMaxRange: 6
+  dashWindup: 1
   dashSpeed: 12
   dashTime: 0.25
   dashCooldown: 4
   nextDashTime: 0
   slamRangeX: 3
-  slamWindup: 1.5
+  slamWindup: 1
   slamActiveTime: 0.2
   slamCooldown: 7
   nextSlamTime: 0
-  punchRangeX: 3
-  punchWindup: 1.5
+  punchRangeX: 1.5
+  punchWindup: 1
   punchActiveTime: 0.25
   punchStepDist: 0.25
   punchCooldown: 10
@@ -355,6 +355,7 @@ MonoBehaviour:
   tossForceMax: 5
   playerHP: {fileID: 0}
   healthBarCanvas: {fileID: 5256724694428652168}
+  attackColl: []
 --- !u!114 &3659480174782427614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,7 +373,7 @@ MonoBehaviour:
   popupPool: {fileID: 0}
   enemyPooler: {fileID: 0}
   enemyHpBar: {fileID: 6693696820788161032}
-  maxHealth: 200
+  maxHealth: 150
   currentHealth: 0
   isAttack: 0
   minAttackDamage: 10

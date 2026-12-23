@@ -16,6 +16,9 @@ public class BigEnemyHP : MonoBehaviour
     [SerializeField] private int maxHealth = 300;
     [SerializeField] private int currentHealth;
 
+    [Header("# Effects")]
+    public GameObject executeFx; // 처형 이펙트 
+
     [Header("# Attack")]
     public bool isAttack;
     [SerializeField] private int minAttackDamage = 15;
@@ -107,11 +110,7 @@ public class BigEnemyHP : MonoBehaviour
     {
         //#. 바로 판단을 해버리면 패링 성공해도 적이 먼저 어택 판정됨, 그래서 시간 타임 주기 
         yield return new WaitForSeconds(0.2f);
-        if (player.parryingLogic.isParryingSuccess)
-        {
-            Debug.Log("패링성공");
-        }
-        else
+        if (!player.parryingLogic.isParryingSuccess)
         {
             int attackDamage = Random.Range(minAttackDamage, maxAttackDamage);
             playerHP.TakeDamge(attackDamage);
@@ -127,17 +126,26 @@ public class BigEnemyHP : MonoBehaviour
         isAttack = false;
     }
 
+    //#. 월도 아이템 있는지 확인
+    bool HasItem(string id)
+    {
+        var inv = PlayerManager.instance?.playerInventory;
+        if (inv?.items == null) return false;
+        for (int i = 0; i < inv.items.Count; i++)
+        {
+            var it = inv.items[i];
+            if (it != null && it.itmeId == id) return true;
+        }
+        return false;
+    }
+
     public void TakeDamge(int damge)
     {
+        currentHealth -= damge;
         SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
 
-        currentHealth -= damge;
-
-        //#. 죽음
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
+        // 체력 퍼센트 계산
+        float hpPercent = (float)currentHealth / maxHealth;
 
         currentHealth = Mathf.Max(0, currentHealth);
         enemyHpBar.value = currentHealth;
@@ -147,6 +155,23 @@ public class BigEnemyHP : MonoBehaviour
         timer = 0;
 
         ShowDamageText_OnEnemy(damge);
+
+        // --- 처형 판정 ---
+        if (HasItem("32")) // 아이템 32 보유 여부
+        {
+            bool canExecute = Random.value < 0.02f && hpPercent <= 0.3f;
+            if (canExecute && executeFx != null)
+            {
+                executeFx.SetActive(true);  // 처형 이펙트 활성화만
+                Invoke("Die", 0.75f);
+            }
+        }
+
+        //#. 죽음
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
     }
 
     //#. 적 데미지 팝업

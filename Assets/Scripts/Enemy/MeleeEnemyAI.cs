@@ -63,6 +63,9 @@ public class MeleeEnemyAI : MonoBehaviour
     [SerializeField] private float tossForceMin = 3f;   // 최소 튀어오르는 힘
     [SerializeField] private float tossForceMax = 5f;   // 최대 튀어오르는 힘
 
+    [Header("# Effects")]
+    public GameObject shockFx;   // 감전(스턴) 이펙트
+
     [Header("나머지")]
     public PlayerHP playerHP;
     [SerializeField] private RectTransform healthBarCanvas;
@@ -429,7 +432,6 @@ public class MeleeEnemyAI : MonoBehaviour
         bool postionPercent = Random.value <= 0.1;//#. 확률 20%
         if (postionPercent)
         {
-            Debug.Log("포션 획득");
             float angle = Random.Range(75f, 105f) * Mathf.Deg2Rad;
             float force = Random.Range(tossForceMin, tossForceMax);
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
@@ -619,11 +621,12 @@ public class MeleeEnemyAI : MonoBehaviour
         // 3) 히트 애니메이션
         animator.SetTrigger("isHit");
     }
-    
+
     //#. 넉백 처리
-    public void ApplyKnockback(Vector2 forceSource)
+    public void ApplyKnockback(Vector2 forceSource, float stunTime, bool playShockFx = false)
     {
         // 1) 스턴 타이머 초기화
+        knockbackTime = stunTime;
         knockbackTimer = knockbackTime;
         currentState = EnemyState.Idle;
 
@@ -642,6 +645,11 @@ public class MeleeEnemyAI : MonoBehaviour
 
         // 3) 히트 애니메이션
         animator.SetTrigger("isHit");
+
+        if (playShockFx && shockFx)
+        {
+            shockFx.SetActive(true);
+        }
     }
 
     //#. 매직볼 넉백시

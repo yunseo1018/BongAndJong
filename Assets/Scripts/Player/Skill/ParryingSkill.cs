@@ -9,7 +9,7 @@ public class ParryingSkill : MonoBehaviour
     [Header("# 스탯")]
     [SerializeField] private float minDamage = 8f;
     [SerializeField] private float maxDamage = 14f;
-    private float tatalDamage;
+    
     public PlayerStats playerStats;
 
     [Header("# 패링")]
@@ -45,6 +45,19 @@ public class ParryingSkill : MonoBehaviour
         }
     }
 
+    //#. 뇌목 아이템 있는지 확인
+    bool HasItem(string id)
+    {
+        var inv = PlayerManager.instance?.playerInventory;
+        if (inv?.items == null) return false;
+        for (int i = 0; i < inv.items.Count; i++)
+        {
+            var it = inv.items[i];
+            if (it != null && it.itmeId == id) return true;
+        }
+        return false;
+    }
+
     void ParryingSuccess()
     {
         isParryingSuccess = true;
@@ -69,24 +82,42 @@ public class ParryingSkill : MonoBehaviour
             // 최종 데미지: 랜덤 베이스 × 배율(치명타 없음)
             int finalDamage = Mathf.RoundToInt(Random.Range(minDamage, maxDamage) * dmgMul);
 
+            bool hasParryShock = HasItem("42");             // 아이템 42 여부
             switch (hit.tag)
             {
                 case "MeleeEnemy":
+                {
+                    bool shock = hasParryShock && Random.value < 0.2f;
+                    float stunSeconds = shock ? 2f : 0.7f;
+
                     MeleeEnemyAI meleeLogic = hit.GetComponent<MeleeEnemyAI>();
-                    meleeLogic.ApplyKnockback(myPos);
+                    meleeLogic.ApplyKnockback(myPos, stunSeconds, shock);
                     MeleeEnemyHP meleeHP = hit.GetComponent<MeleeEnemyHP>();
                     meleeHP.TakeDamge(finalDamage);
                     break;
+                }
                 case "RangeEnemy":
+                {
+                    bool shock = hasParryShock && Random.value < 0.2f;
+                    float stunSeconds = shock ? 2f : 0.7f;
+
                     RangeEnemyAI rangeLogic = hit.GetComponent<RangeEnemyAI>();
-                    rangeLogic.ApplyKnockback(myPos);
+                    rangeLogic.ApplyKnockback(myPos, stunSeconds, shock);
                     RangeEnemyHP RangeHP = hit.GetComponent<RangeEnemyHP>();
                     RangeHP.TakeDamge(finalDamage);
                     break;
+                    }
                 case "BigEnemy":
+                {
+                    bool shock = hasParryShock && Random.value < 0.2f;
+                    float stunSeconds = shock ? 2f : 0f;
+
+                    BigEnemyAI bigLogic = hit.GetComponent<BigEnemyAI>();
+                    bigLogic.ApplyKnockback(stunSeconds, shock);
                     BigEnemyHP bigHP = hit.GetComponent<BigEnemyHP>();
                     bigHP.TakeDamge(finalDamage);
                     break;
+                }
                 case "BossEnemy":
                     BossEnemyHP bossHp = hit.GetComponent<BossEnemyHP>();
                     bossHp.TakeDamge(finalDamage);

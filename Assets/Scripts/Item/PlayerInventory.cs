@@ -213,10 +213,6 @@ public class PlayerInventory : MonoBehaviour
                 }
             }
         }
-        else
-        {
-                Debug.Log("SoloItem ¾øÀ½");
-        }
     }
 
     public void CancelReplace()

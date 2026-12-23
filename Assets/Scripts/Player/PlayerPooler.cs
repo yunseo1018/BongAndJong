@@ -32,7 +32,7 @@ public class PlayerPooler : MonoBehaviour
         }
     }
 
-    public void UseMagicBall(Transform transform, Transform playerDir)
+    public void UseMagicBall(Transform transform, Transform playerDir, float x)
     {
         GameObject magic;
 
@@ -42,6 +42,7 @@ public class PlayerPooler : MonoBehaviour
             magic = Instantiate(magicalBall, gameObject.transform);
 
         magic.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        magic.gameObject.transform.localScale = new Vector3(x, 1 , 1);
         magic.SetActive(true);
         magic.GetComponent<MagicalBall>().Fire(playerDir);
         magic.transform.position = transform.position;

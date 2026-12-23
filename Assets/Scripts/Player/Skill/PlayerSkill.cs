@@ -62,6 +62,14 @@ public class PlayerSkill : MonoBehaviour
     float jumpEarlyTimer = 0f;
     bool earlyPressed = false;
 
+    [Header("리듬 퍼펙트 연동")]
+    public RhythmBar rhythm;               // 인스펙터에서 참조 연결
+    [Range(1f, 5f)] public float perfectBonusMul = 2f; // 요구 배율 기본 2배
+
+    [System.NonSerialized] public bool currentSwingPerfect; // 현재 스윙이 퍼펙트로 시작했는지
+    [System.NonSerialized] public int currentSwingId;      // 스윙 식별자(디버그/확장용)
+
+
     [Header("입력 안정화")]
     [SerializeField] float comboEndGap = 0.12f;  // 3타 후 잠깐 쉬는 시간
     [SerializeField] float tapCooldown = 0.06f;  // 광클 디바운스
@@ -146,19 +154,54 @@ public class PlayerSkill : MonoBehaviour
 
     void HandleInputs()
     {
-        // CHANGE: 디바운스 된 에지 입력만 허용
+        // 디바운스된 에지 입력
         bool pressedE = Input.GetKeyDown(KeyCode.E) && tapTimer <= 0f;
+        bool pressedParry = isParryingSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.W);
+        bool pressedSpecial = isSpesialSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.Q);
+
         if (pressedE) tapTimer = tapCooldown;
 
-        //#. 기본공격
+        // 1) 동시 입력 충돌 해결: 패링 우선
+        if (pressedE && pressedParry)
+        {
+            // 공격 입력은 이번 프레임에 무시
+            pressedE = false;
+            pressedParry = true;
+        }
+
+        // 2) 패링 처리(우선순위 최고)
+        if (pressedParry)
+        {
+            if (endLockTimer > 0f) return; // 강제 락 중이면 아무 것도 하지 않음
+            StartParry();
+            return; // 같은 프레임에 다른 액션 금지
+        }
+
+        // 3) 스페셜 처리(필요 시 패링 다음 우선순위로 유지)
+        if (pressedSpecial)
+        {
+            if (endLockTimer > 0f) return;
+            if (stackManager.currentStackHP >= useSkillAmount && synergySkill.synergyKind != SynergyKind.None)
+            {
+                SoundManager.instance.SoundPlayer(SoundType.Jong);
+                animator.SetTrigger("isJong");
+                stackManager.Boom();
+                SpecialTimer = 0f;
+                synergyUse = false;
+                synergySkill.UseSynergySkill();
+                Invoke(nameof(EndSpesial), skillDurations[2]);
+                StartCoroutine(UsingSkill(2));
+            }
+            return; // 같은 프레임에 다른 액션 금지
+        }
+
+        // 4) 기본 공격 처리(패링/스페셜보다 후순위)
         if (pressedE)
         {
-            if (endLockTimer > 0f) return; // 이중 트리거 방지
-
+            if (endLockTimer > 0f) return;                   // 락 중이면 무시
             if (!isAttacking && useSkill)
             {
                 StartCombo();
-                animator.SetTrigger("isAttack1");
             }
             else
             {
@@ -168,39 +211,59 @@ public class PlayerSkill : MonoBehaviour
                     bufferTimer = inputBufferTime;
                 }
             }
+            return;
         }
+    }
 
-        //#. 패링
-        if (isParryingSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.W))
+    // 퍼펙트 판정 진입 지점에서 호출할 헬퍼
+    void EvaluatePerfectForNewSwing()
+    {
+        currentSwingId++; // 새 스윙 시작
+        if (rhythm != null && rhythm.IsPerfectNow())
         {
-            rigid.velocity = Vector2.zero;
-            animator.SetTrigger("isParrying");
-            Skill(1);
-            useParrying = true;
-            parryingTimer = 0;
-            parryingUse = false;
-            StartCoroutine(UsingSkill(1));
+            currentSwingPerfect = true;
+            useSkill = false;
         }
+        else
+        {
+            currentSwingPerfect = false;
+        }
+    }
 
-        //#. 스페셜 공격
-        if (isSpesialSkill && !notDoubleSkill && Input.GetKeyDown(KeyCode.Q))
-        {
-            if (stackManager.currentStackHP >= useSkillAmount && synergySkill.synergyKind != SynergyKind.None)
-            {
-                SoundManager.instance.SoundPlayer(SoundType.Jong);
-                animator.SetTrigger("isJong");
-                stackManager.Boom();
-                SpecialTimer = 0;
-                synergyUse = false;
-                synergySkill.UseSynergySkill();
-                Invoke(nameof(EndSpesial), skillDurations[2]);
-                StartCoroutine(UsingSkill(2));
-            }
-            else
-            {
-                Debug.Log("스택 부족..");
-            }
-        }
+    void ForceCancelAttackImmediate()
+    {
+        // 콤보/입력 상태 정리
+        isAttacking = false;
+        comboIndex = -1;
+        comboTimer = 0f;
+        bufferedAttack = false;
+
+        // 애니메이터 트리거 정리
+        animator.ResetTrigger("isAttack1");
+        animator.ResetTrigger("isAttack2");
+        animator.ResetTrigger("isAttack3");
+        animator.SetBool("ComboWindow", false);
+
+        // 공격 가능 상태로 복구
+        CancelInvoke(nameof(EndNomalAttack));
+        EndNomalAttack();
+
+        // 너무 촉박한 재트리거 방지용 소락
+        endLockTimer = 0.2f;
+    }
+
+    void StartParry()
+    {
+        // 공격 중이었다면 안전하게 즉시 취소
+        if (isAttacking) ForceCancelAttackImmediate();
+
+        rigid.velocity = Vector2.zero;
+        animator.SetTrigger("isParrying");
+        Skill(1);
+        useParrying = true;
+        parryingTimer = 0f;
+        parryingUse = false;
+        StartCoroutine(UsingSkill(1)); // notDoubleSkill = true for 0.5s
     }
 
     void UpdateCombo()
@@ -259,12 +322,20 @@ public class PlayerSkill : MonoBehaviour
         useSkill = false;
         comboIndex = 0;
         comboTimer = 0f;
+
+        // 퍼펙트 판정
+        EvaluatePerfectForNewSwing();
+
+        animator.SetTrigger("isAttack1");
     }
 
     void NextComboStep()
     {
         comboIndex++;
         comboTimer = 0f;
+
+        // 새 스윙 시작이므로 퍼펙트 판정 갱신
+        EvaluatePerfectForNewSwing();
 
         if (comboIndex == 1) animator.SetTrigger("isAttack2");
         else if (comboIndex == 2) animator.SetTrigger("isAttack3");
@@ -285,18 +356,32 @@ public class PlayerSkill : MonoBehaviour
         // comboIndex는 종료 상태 표시로 -1로 내려서 재호출 차단
         comboIndex = -1;
 
+        currentSwingPerfect = false;
+
         if (isFinal)
         {
-            // 마지막 타: 지연 후 해제
-            // (여기선 CancelInvoke 안 함 — StartCombo에서 새 콤보 시작 시 정리됨)
+            StartCoroutine(ComboRestartBuffer(0.15f));
             Invoke(nameof(EndNomalAttack), finalEndDelay);
         }
         else
         {
-            // 중간에서 끊김: 즉시 해제
-            useSkill = true;
-            // 혹시 있을지 모를 예약 클린업 (방어적으로 OK)
-            CancelInvoke(nameof(EndNomalAttack));
+            EndNomalAttack();
+        }
+    }
+
+    IEnumerator ComboRestartBuffer(float time)
+    {
+        float t = 0f;
+        while (t < time)
+        {
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                StartCombo();
+                animator.SetTrigger("isAttack1");
+                yield break;
+            }
+            t += Time.deltaTime;
+            yield return null;
         }
     }
 
@@ -461,6 +546,12 @@ public class PlayerSkill : MonoBehaviour
 
     public void AttackSound()
     {
-        SoundManager.instance.SoundPlayer(SoundType.Attack);
+        if (rhythm != null && rhythm.IsPerfectNow())
+        {
+            SoundManager.instance.SoundPlayer(SoundType.Drum);
+            //rhythm.FlashDrum();
+        }
+        else
+            SoundManager.instance.SoundPlayer(SoundType.Attack);
     }
 }

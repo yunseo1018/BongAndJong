@@ -91,6 +91,13 @@ public class BigEnemyAI : MonoBehaviour
     [SerializeField] private float tossForceMin = 3f;   // 최소 튀어오르는 힘
     [SerializeField] private float tossForceMax = 5f;   // 최대 튀어오르는 힘
 
+    [Header("넉백 설정")]
+    [SerializeField] private float knockbackTime = 0.3f;
+    private float knockbackTimer = 0f;
+
+    [Header("# Effects")]
+    public GameObject shockFx;
+
     [Header("# 기타")]
     public PlayerHP playerHP;
     [SerializeField] private RectTransform healthBarCanvas;
@@ -184,7 +191,7 @@ public class BigEnemyAI : MonoBehaviour
     void Update()
     {
         //플레이어가 죽거나, 넉백 중일땐 동작 금지
-        if (playerHP.isDead)
+        if (KnockbackStunTimer() || playerHP.isDead)
         {
             currentState = BigEnemyState.Idle;
             return;
@@ -652,6 +659,41 @@ public class BigEnemyAI : MonoBehaviour
         float offset = Random.Range(minDistance, patrolRange) * sign;
         patrolTarget = new Vector2(transform.position.x + offset, transform.position.y);
     }
+
+    //#. 스턴 처리
+    public void ApplyKnockback(float stunTime, bool playShockFx = false)
+    {
+        // 1) 스턴 타이머 초기화
+        if (stunTime <= 0f) return;
+
+        // 1) "연장만" 허용 (더 짧으면 무시)
+        if (stunTime > knockbackTimer)
+            knockbackTimer = stunTime;
+        currentState = BigEnemyState.Idle;
+
+        // 2) 히트 애니메이션
+        animator.SetTrigger("isHit");
+
+        if (playShockFx && shockFx)
+        {
+            shockFx.SetActive(true);
+        }
+    }
+
+
+    // 넉백 타이머 업데이트마다 마지막 피격 받았을 때의 타임을 갱신
+    bool KnockbackStunTimer()
+    {
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.deltaTime;
+            currentState = BigEnemyState.Idle;
+            return true;
+        }
+
+        return false;
+    }
+
 
     //#. 죽음 보상 오브젝트 생성 
     public void DieObjects()

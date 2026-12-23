@@ -76,10 +76,6 @@ public class RandomItemShop : MonoBehaviour
             //#. NPC Update
             NPC.npc.ShowPrompt($"재입고(${price})", transform.position + npcPos, new Vector2(0, 0));
         }
-        else
-        {
-            Debug.Log("돈 모자름..");
-        }
     }
 
     //#. 아이템 섞기

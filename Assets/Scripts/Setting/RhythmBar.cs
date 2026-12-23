@@ -222,8 +222,6 @@ public class RhythmBar : MonoBehaviour
 
         if (l == 0 || r == 0)
         {
-            if (logWarnings)
-                Debug.LogWarning("[RhythmBar] 핸들이 비어 있습니다. 인스펙터에 미리 배치한 RectTransform들을 드래그 앤 드롭하세요.");
             return;
         }
         if (l != r && logWarnings)
@@ -310,6 +308,20 @@ public class RhythmBar : MonoBehaviour
         return (minD, minIdx);
     }
 
+    //#. 공격
+    public bool IsPerfectNow(float extraWindow = 0f)
+    {
+        if (!trackRect || _activeBeats <= 0) return false;
+
+        float period = PeriodSeconds;
+        float t = Time.unscaledTime;
+        float norm = t / period;
+        norm = norm - Mathf.Floor(norm); // 0..1
+
+        var (d, _) = GetNearestBeat(norm, period);
+        return d <= (perfectWindow + Mathf.Max(0f, extraWindow));
+    }
+
     void TryJudge(float norm, float period, long loopIndex)
     {
         if (!player || player.jumpCount != 1) return;
@@ -325,7 +337,7 @@ public class RhythmBar : MonoBehaviour
         _lastBeatFired = beatIdx;
     }
 
-    void FlashDrum()
+    public void FlashDrum()
     {
         if (!drum) return;
         if (_flashCo != null) StopCoroutine(_flashCo);
@@ -336,7 +348,7 @@ public class RhythmBar : MonoBehaviour
     {
         var original = drum.color;
         drum.color = Color.yellow;
-        yield return new WaitForSecondsRealtime(0.25f);
+        yield return new WaitForSecondsRealtime(0.1f);
         drum.color = original;
         _flashCo = null;
     }

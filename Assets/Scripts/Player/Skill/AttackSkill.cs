@@ -47,14 +47,21 @@ public class AttackSkill : MonoBehaviour
         // 쌍룡검
         float lowHpMul = GetLowHpBonusMul();
 
-        // 최종 데미지
+        // 기본 데미지 계산
         int finalDamage = Mathf.RoundToInt(baseDamage * atkMul * lowHpMul);
+
+        // 퍼펙트 보너스: 부모의 PlayerSkill에서 이번 스윙에 퍼펙트가 활성인지 확인
+        var pSkill = GetComponentInParent<PlayerSkill>();
+        if (pSkill != null && pSkill.currentSwingPerfect)
+        {
+            finalDamage = Mathf.RoundToInt(finalDamage * pSkill.perfectBonusMul); // 기본 2배
+        }
 
         // Gangta 시너지 확인
         var special = PlayerManager.instance.player.GetComponentInChildren<SpecialSkill>();
         if (special != null && special.isGangta)
         {
-            finalDamage = Mathf.RoundToInt(finalDamage * 1.5f); // 50% 추가 데미지
+            finalDamage = Mathf.RoundToInt(finalDamage * 1.5f);
         }
 
         // 치명타 판정
@@ -62,7 +69,7 @@ public class AttackSkill : MonoBehaviour
         if (isCrit)
         {
             finalDamage = Mathf.RoundToInt(finalDamage * critMultiplier);
-            // TODO: 치명타 이펙트, 사운드 넣기
+            // 치명타 이펙트, 사운드 등 처리 가능
         }
 
         //#. 에너미 데미지 적용

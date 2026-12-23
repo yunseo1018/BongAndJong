@@ -88,7 +88,7 @@ public class SpecialSkill : MonoBehaviour
     //#. 법보
     void SynergyMagic()
     {
-        playerPooler.UseMagicBall(skillMagicPos, player);
+        playerPooler.UseMagicBall(skillMagicPos, player, player.localScale.x);
     }
 
     //#.부적

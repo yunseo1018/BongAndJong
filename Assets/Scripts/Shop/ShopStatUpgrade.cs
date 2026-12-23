@@ -173,7 +173,6 @@ public class ShopStatUpgrade : MonoBehaviour
 
         if (pm.totalGold < cost)
         {
-            Debug.Log("돈이 모자름..");
             return;
         }
 
@@ -196,7 +195,6 @@ public class ShopStatUpgrade : MonoBehaviour
         // 체크도 PM 기준
         if (pm.totalGold < cost)
         {
-            Debug.Log("돈이 모자름..");
             return;
         }
 
@@ -222,7 +220,6 @@ public class ShopStatUpgrade : MonoBehaviour
         // 체크도 PM 기준
         if (pm.totalGold < cost)
         {
-            Debug.Log("돈이 모자름..");
             return;
         }
 
@@ -249,7 +246,6 @@ public class ShopStatUpgrade : MonoBehaviour
         // 체크도 PM 기준
         if (pm.totalGold < cost)
         {
-            Debug.Log("돈이 모자름..");
             return;
         }
 

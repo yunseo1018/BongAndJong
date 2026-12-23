@@ -97,7 +97,7 @@ public class CompensationBox : MonoBehaviour
 
             isOpen = true;
             
-            NPC.npc.ShowPrompt("살펴보기", transform.position + showPos, Vector2.zero);
+            NPC.npc.ShowPrompt("상호 작용", transform.position + showPos, Vector2.zero);
         }
     }
 

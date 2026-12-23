@@ -91,7 +91,7 @@ public class Player : MonoBehaviour
             // #. 공중에서 공격할땐 기본 속도
             if (!canJump || !isGround) { Move(); return; }
 
-            rigid.velocity = new Vector2(0, rigid.velocity.y);
+            rigid.velocity = Vector2.zero;
             animator.SetBool("isRun", false);
             return;
         }

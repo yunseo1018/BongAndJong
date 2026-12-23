@@ -253,7 +253,6 @@ public class StageManager : MonoBehaviour
                 //#. Shop Ago
                 if (stageIndex == 6)
                 {
-                    Debug.Log("1스테이지 상점 AGO");
                     for (int i = 0; i < shopAgo_1[0].meleeSpawner.Count; i++)
                         enemyPooler.SpawnMelee(shopAgo_1[0].meleeSpawner[i]);
                     for (int i = 0; i < shopAgo_1[0].rangeSpawner.Count; i++)
@@ -263,7 +262,6 @@ public class StageManager : MonoBehaviour
                 //#. Shop Ago
                 if (stageIndex == 13)
                 {
-                    Debug.Log("2스테이지 상점 AGO");
                     for (int i = 0; i < shopAgo_2[0].meleeSpawner.Count; i++)
                         enemyPooler.SpawnMelee(shopAgo_2[0].meleeSpawner[i]);
                     for (int i = 0; i < shopAgo_2[0].rangeSpawner.Count; i++)
@@ -296,7 +294,6 @@ public class StageManager : MonoBehaviour
                 //#. Shop Ago
                 if (stageIndex == 6)
                 {
-                    Debug.Log("1스테이지 상점 AGO");
                     for (int i = 0; i < shopAgo_1[1].meleeSpawner.Count; i++)
                         enemyPooler.SpawnMelee(shopAgo_1[1].meleeSpawner[i]);
                     for (int i = 0; i < shopAgo_1[1].rangeSpawner.Count; i++)
@@ -306,7 +303,6 @@ public class StageManager : MonoBehaviour
                 //#. Shop Ago
                 if (stageIndex == 13)
                 {
-                    Debug.Log("2스테이지 상점 AGO");
                     for (int i = 0; i < shopAgo_2[1].meleeSpawner.Count; i++)
                         enemyPooler.SpawnMelee(shopAgo_2[1].meleeSpawner[i]);
                     for (int i = 0; i < shopAgo_2[1].rangeSpawner.Count; i++)
@@ -335,7 +331,7 @@ public class StageManager : MonoBehaviour
                 }
                 break;
             default:
-                Debug.Log("상점 or 파이널");
+                //상점 or 파이널
                 break;
         }
     }

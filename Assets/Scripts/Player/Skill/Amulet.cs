@@ -64,7 +64,7 @@ public class Amulet : MonoBehaviour
         {
             case "MeleeEnemy":
                 MeleeEnemyAI meleeLogic = collision.GetComponent<MeleeEnemyAI>();
-                meleeLogic.ApplyKnockback(transform.position);
+                meleeLogic.ApplyKnockback(transform.position, 0.7f);
                 MeleeEnemyHP meleeHP = collision.GetComponent<MeleeEnemyHP>();
                 meleeHP.TakeDamge(finalDamage);
 
@@ -72,7 +72,7 @@ public class Amulet : MonoBehaviour
                 break;
             case "RangeEnemy":
                 RangeEnemyAI rangeLogic = collision.GetComponent<RangeEnemyAI>();
-                rangeLogic.ApplyKnockback(transform.position);
+                rangeLogic.ApplyKnockback(transform.position, 0.7f);
                 RangeEnemyHP RangeHP = collision.GetComponent<RangeEnemyHP>();
                 RangeHP.TakeDamge(finalDamage);
 

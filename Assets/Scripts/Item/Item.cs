@@ -173,10 +173,6 @@ public class Item : MonoBehaviour
                         Destroy(gameObject); // 아이템 제거
                     }
                 }
-                else
-                {
-                    Debug.Log("돈이 모자름..");
-                }
                 break;
             case 1: //#. BoxItem
                 PlayerManager.instance.playerInventory.AddItem(itemData, itemID);

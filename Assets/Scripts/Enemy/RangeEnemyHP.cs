@@ -11,6 +11,9 @@ public class RangeEnemyHP : MonoBehaviour
     [HideInInspector] public DamagePopupPooler popupPool;
     [HideInInspector] public EnemyPooler enemyPooler;
 
+    [Header("# Effects")]
+    public GameObject executeFx;
+
     [Header("체력바 UI")]
     public Slider enemyHpBar;
     [SerializeField] private int maxHealth = 100;
@@ -84,7 +87,7 @@ public class RangeEnemyHP : MonoBehaviour
         if (collision.CompareTag("Attack"))
         {
             addStack.Attack();
-            rangeEnemyAI.ApplyKnockback(collision.transform.position);
+            rangeEnemyAI.ApplyKnockback(collision.transform.position, 0.7f);
         }
     }
 
@@ -96,16 +99,26 @@ public class RangeEnemyHP : MonoBehaviour
     //    gameObject.layer = orginLayer;
     //}
 
+    //#. 월도 아이템 있는지 확인
+    bool HasItem(string id)
+    {
+        var inv = PlayerManager.instance?.playerInventory;
+        if (inv?.items == null) return false;
+        for (int i = 0; i < inv.items.Count; i++)
+        {
+            var it = inv.items[i];
+            if (it != null && it.itmeId == id) return true;
+        }
+        return false;
+    }
+
     public void TakeDamge(int damge)
     {
         currentHealth -= damge;
         SoundManager.instance.SoundPlayer(SoundType.EnemyHit);
 
-        //#. 죽음
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
+        // 체력 퍼센트 계산
+        float hpPercent = (float)currentHealth / maxHealth;
 
         currentHealth = Mathf.Max(0, currentHealth);
         enemyHpBar.value = currentHealth;
@@ -115,6 +128,23 @@ public class RangeEnemyHP : MonoBehaviour
         timer = 0;
 
         ShowDamageText_OnEnemy(damge);
+
+        // --- 처형 판정 ---
+        if (HasItem("32")) // 아이템 32 보유 여부
+        {
+            bool canExecute = Random.value < 0.02f && hpPercent <= 0.3f;
+            if (canExecute && executeFx != null)
+            {
+                executeFx.SetActive(true);  // 처형 이펙트 활성화만
+                Invoke("Die", 0.75f);
+            }
+        }
+
+        //#. 죽음
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
     }
 
     //#. 적 데미지 팝업

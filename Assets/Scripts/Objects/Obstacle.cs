@@ -35,7 +35,6 @@ public class Obstacle : MonoBehaviour
 
     void PlayerTakeDamage(Collider2D collision)
     {
-        Debug.Log("Player");
         Player player = collision.GetComponent<Player>();
         PlayerHP playerHP = collision.GetComponent<PlayerHP>();
 
@@ -47,7 +46,6 @@ public class Obstacle : MonoBehaviour
 
     void MeleeTakeDamage(Collider2D collision)
     {
-        Debug.Log("Melee");
         MeleeEnemyAI meleeEnemy = collision.GetComponent<MeleeEnemyAI>();
         MeleeEnemyHP meleeEnemyHP = collision.GetComponent<MeleeEnemyHP>();
 
@@ -59,7 +57,6 @@ public class Obstacle : MonoBehaviour
 
     void RangeTakeDamage(Collider2D collision)
     {
-        Debug.Log("Range");
         RangeEnemyAI rangeEnemy = collision.GetComponent<RangeEnemyAI>();
         RangeEnemyHP rangeEnemyHP = collision.GetComponent<RangeEnemyHP>();
 
@@ -71,7 +68,6 @@ public class Obstacle : MonoBehaviour
 
     void BigTakeDamage(Collider2D collision)
     {
-        Debug.Log("Range");
         BigEnemyAI bigEnemy = collision.GetComponent<BigEnemyAI>();
         BigEnemyHP bigEnemyHP = collision.GetComponent<BigEnemyHP>();
 

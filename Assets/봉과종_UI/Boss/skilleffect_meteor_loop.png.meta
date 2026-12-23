@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 14912c170bb86c74c9f094f59307bf5a
+guid: 6f50bb27834ab684c9fa12436690a284
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 15
+  spritePixelsToUnits: 30
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -110,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MagicBall_0
+      name: skilleffect_meteor_loop_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 23
+        width: 64
+        height: 61
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -124,41 +124,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3513dfeb6be1f2d48ab1d2c206eb7233
-      internalID: 1795526145
+      spriteID: b981acc021ce87a40bf1625df2af83a6
+      internalID: 966512298
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MagicBall_1
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 0
-        width: 32
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95d46f59036034840a36ccf02bdd9b97
-      internalID: -594977425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MagicBall_2
+      name: skilleffect_meteor_loop_1
       rect:
         serializedVersion: 2
         x: 64
         y: 0
-        width: 32
-        height: 23
+        width: 64
+        height: 61
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -166,20 +145,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ffed7ad24085d114f86de46e16f63112
-      internalID: -1813370283
+      spriteID: d850a0429f24a1142b7532b507129f4f
+      internalID: 1675196490
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MagicBall_3
+      name: skilleffect_meteor_loop_2
       rect:
         serializedVersion: 2
-        x: 96
+        x: 128
         y: 0
-        width: 32
-        height: 23
+        width: 64
+        height: 61
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,8 +166,29 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 822f244e4fbbafb4c91c2f06a68512c8
-      internalID: -1298567046
+      spriteID: 7b746d692cc47f4479586c1d0e099152
+      internalID: 2104465690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skilleffect_meteor_loop_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8adedeeec6d03874fb20eac29ca23cc5
+      internalID: 713581414
       vertices: []
       indices: 
       edges: []
@@ -204,10 +204,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      MagicBall_0: 1795526145
-      MagicBall_1: -594977425
-      MagicBall_2: -1813370283
-      MagicBall_3: -1298567046
+      skilleffect_meteor_loop_0: 966512298
+      skilleffect_meteor_loop_1: 1675196490
+      skilleffect_meteor_loop_2: 2104465690
+      skilleffect_meteor_loop_3: 713581414
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
